@@ -138,10 +138,14 @@ export async function registrarRotasDaCuradoria(
     return { data: await contestacoes.listar(user, ator, status) };
   });
 
-  app.post<ComId>("/contestacoes/:id/analise", async (request) => {
-    const { user, ator } = await contexto(request);
-    return { data: await contestacoes.analisar(user, ator, idValido(request.params.id)) };
-  });
+  app.post<ComId>(
+    "/contestacoes/:id/analise",
+    { bodyLimit: LIMITE_DO_CORPO_BYTES },
+    async (request) => {
+      const { user, ator } = await contexto(request);
+      return { data: await contestacoes.analisar(user, ator, idValido(request.params.id)) };
+    }
+  );
 
   app.post<ComId>(
     "/contestacoes/:id/decisao",

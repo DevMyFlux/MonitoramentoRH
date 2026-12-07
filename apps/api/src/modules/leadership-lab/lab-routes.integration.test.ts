@@ -668,6 +668,16 @@ describe.skipIf(!integrationEnabled)("rotas do Leadership Lab", () => {
       expect(r.statusCode).toBe(413);
     });
 
+    it("a análise de contestação também tem teto de corpo, como as demais escritas", async () => {
+      const u = await participante();
+      const caminho = `/contestacoes/${crypto.randomUUID()}/analise`;
+      const grande = await http(u.token, "POST", caminho, { lixo: "x".repeat(20_000) });
+      expect(grande.statusCode).toBe(413);
+      // Sem corpo, o teto não interfere: quem responde é a autorização (nunca 413).
+      const normal = await http(u.token, "POST", caminho);
+      expect(normal.statusCode).not.toBe(413);
+    });
+
     it("JSON malformado é 400, não 500", async () => {
       const u = await participante();
       const r = await app.inject({
