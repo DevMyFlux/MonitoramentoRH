@@ -244,20 +244,29 @@ export class TrilhaDeCenarios {
   // Cenários aprovados e escolha
   // -------------------------------------------------------------------------
 
-  /** A versão aprovada MAIS NOVA de cada cenário aprovado do público (o resto não existe para o teste). */
+  /**
+   * A versão aprovada MAIS NOVA de cada cenário aprovado do público (o resto não existe para o teste).
+   * A mais nova vem PRIMEIRO, de todas as aprovadas do cenário, e só depois se filtra o público: se a
+   * versão nova mudou o cenário de público, a antiga não continua sendo servida ao público antigo.
+   */
   private async aprovadosDoPublico(db: Db | Tx, publico: TreinoPublico) {
     const versoes = await db.treinoCenarioVersao.findMany({
-      where: {
-        aprovadoEm: { not: null },
-        cenario: { status: "aprovado" },
-        conteudo: { path: ["publico"], equals: publico }
-      },
+      where: { aprovadoEm: { not: null }, cenario: { status: "aprovado" } },
       orderBy: [{ cenarioId: "asc" }, { numero: "desc" }],
       select: { id: true, cenarioId: true, numero: true }
     });
     const maisNovas = new Map<string, { id: string; cenarioId: string; numero: number }>();
     for (const v of versoes) if (!maisNovas.has(v.cenarioId)) maisNovas.set(v.cenarioId, v);
-    return [...maisNovas.values()];
+    if (maisNovas.size === 0) return [];
+    const doPublico = await db.treinoCenarioVersao.findMany({
+      where: {
+        id: { in: [...maisNovas.values()].map((v) => v.id) },
+        conteudo: { path: ["publico"], equals: publico }
+      },
+      select: { id: true }
+    });
+    const ids = new Set(doPublico.map((v) => v.id));
+    return [...maisNovas.values()].filter((v) => ids.has(v.id));
   }
 
   /**

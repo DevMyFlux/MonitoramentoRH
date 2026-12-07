@@ -538,6 +538,46 @@ describe.skipIf(!integrationEnabled)("o teste do Lab por cenários (a trilha)", 
     for (const s of outros) expect(t1.slugs).toContain(s);
   });
 
+  it("cenário que mudou de público: só vale a versão aprovada mais nova, e ela já não serve ao público antigo", async () => {
+    const cenarioId = crypto.randomUUID();
+    const conteudo = (publico: string) =>
+      JSON.stringify({ slug: "teste-mudou-de-publico", publico });
+    await sql(
+      `INSERT INTO treinamentos.cenario (id, slug, area, publico, titulo, status)
+       VALUES ($1, 'teste-mudou-de-publico', 'administrativo', 'administrativo-geral', 'Mudou de público', 'aprovado')`,
+      [cenarioId]
+    );
+    try {
+      // v1 foi aprovada para o coordenador; a v2, também aprovada, passou o cenário a outro público.
+      for (const [numero, publico] of [
+        [1, "coordenador-administrativo"],
+        [2, "administrativo-geral"]
+      ] as const) {
+        await sql(
+          `INSERT INTO treinamentos.cenario_versao
+             (cenario_id, numero, conteudo, scene_pack, aprovado_em, aprovado_por)
+           VALUES ($1, $2, $3::jsonb, 'padrao', now(), $4)`,
+          [cenarioId, numero, conteudo(publico), admin.id]
+        );
+      }
+      const coord = await pessoa("COMUM", { nivel: "coordenador", area: "administrativo" });
+      expect((await lab(coord, "GET", "/teste/proxima")).json().data).toMatchObject({
+        podeIniciar: false,
+        motivo: "sem-cenarios",
+        publico: "coordenador-administrativo"
+      });
+      const r = await lab(coord, "POST", "/teste", {});
+      expect(r.statusCode).toBe(409);
+      expect(r.json().code).toBe("LAB_SEM_CENARIOS");
+    } finally {
+      // Versão aprovada é imutável (nem some); tira-se o cenário do sorteio arquivando-o.
+      await sql(
+        `UPDATE treinamentos.cenario SET status = 'arquivado', arquivado_em = now() WHERE id = $1`,
+        [cenarioId]
+      );
+    }
+  });
+
   // -------------------------------------------------------------------------
   // Origem: participante x interno
   // -------------------------------------------------------------------------
