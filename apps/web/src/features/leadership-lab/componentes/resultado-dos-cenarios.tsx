@@ -2,7 +2,7 @@
 // (decisões cumpridas), a agilidade, o resumo e, por cenário, as 3 saídas, as 5 decisões (cumprida ou
 // não, com o procedimento de referência) e o que a pessoa escolheu em cada pergunta. O gabarito só
 // aparece aqui, depois de concluir.
-import type { LabResultadoDosCenarios } from "@my-flux/shared";
+import { LAB_TEMPO_DE_REFERENCIA_S, type LabResultadoDosCenarios } from "@my-flux/shared";
 import { ArrowLeft, Check, X } from "lucide-react";
 import {
   Badge,
@@ -91,7 +91,7 @@ export function ResultadoDosCenarios({ resultado }: { resultado: LabResultadoDos
           rotulo="Agilidade"
           valor={<NumeroAnimado valor={resultado.agilidade} formatar={comoPorcentagem} />}
           anel={{ valor: resultado.agilidade, tom: "info" }}
-          detalhe="Quão rápido você decidiu"
+          detalhe={`Seu tempo de resposta frente à referência de ${LAB_TEMPO_DE_REFERENCIA_S} s por pergunta`}
         />
         <Estatistica rotulo="Cenários" valor={resultado.cenarios.length} />
       </section>

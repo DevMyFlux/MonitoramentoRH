@@ -373,6 +373,27 @@ describe("painel do participante", () => {
       expect(within(indicadores).getByText("88,3%")).toBeTruthy();
       expect(within(indicadores).getByText("02/03/2026")).toBeTruthy();
     });
+
+    it("no teste por cenários, a agilidade fala da referência por pergunta (não de um limite de tempo)", async () => {
+      api.painel.mockResolvedValue(painel({ modoDoTeste: "cenarios" }));
+      abrir();
+      const indicadores = await screen.findByRole("region", { name: "Indicadores" });
+      expect(
+        within(indicadores).getByText(
+          "Seu tempo de resposta frente à referência de 60 s por pergunta"
+        )
+      ).toBeTruthy();
+      expect(within(indicadores).queryByText(/dentro do tempo/)).toBeNull();
+    });
+
+    it("no teste legado, mantém o texto da agilidade dentro do tempo da situação", async () => {
+      api.painel.mockResolvedValue(painel({ modoDoTeste: "legado" }));
+      abrir();
+      const indicadores = await screen.findByRole("region", { name: "Indicadores" });
+      expect(
+        within(indicadores).getByText("Quão rápido você decide, dentro do tempo")
+      ).toBeTruthy();
+    });
   });
 
   describe("evolução", () => {
