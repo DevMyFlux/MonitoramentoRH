@@ -789,16 +789,28 @@ export class ServicoDeTreinamentos {
           criadoEm: agora
         }
       });
-      await tx.treinoCenario.update({
-        where: { id: cenarioId },
-        data: {
-          titulo: cenario.title,
-          area: cenario.area,
-          publico: cenario.publico ?? null,
-          alteradoPor: ator.userId,
-          alteradoEm: agora
-        }
+      // Título, área e público do cenário descrevem o que está EM USO. Enquanto não há versão aprovada,
+      // seguem o rascunho mais recente; depois, só mudam quando uma versão nova é aprovada.
+      const emUso = await tx.treinoCenarioVersao.count({
+        where: { cenarioId, aprovadoEm: { not: null } }
       });
+      if (emUso === 0) {
+        await tx.treinoCenario.update({
+          where: { id: cenarioId },
+          data: {
+            titulo: cenario.title,
+            area: cenario.area,
+            publico: cenario.publico ?? null,
+            alteradoPor: ator.userId,
+            alteradoEm: agora
+          }
+        });
+      } else {
+        await tx.treinoCenario.update({
+          where: { id: cenarioId },
+          data: { alteradoPor: ator.userId, alteradoEm: agora }
+        });
+      }
       await this.auditar(
         tx,
         ator,
@@ -806,7 +818,9 @@ export class ServicoDeTreinamentos {
         "treinamentos.cenario",
         cenarioId,
         { titulo: existente.titulo, area: existente.area },
-        { titulo: cenario.title, area: cenario.area, versao: numero }
+        emUso === 0
+          ? { titulo: cenario.title, area: cenario.area, versao: numero }
+          : { titulo: existente.titulo, area: existente.area, versao: numero }
       );
       return { id: cenarioId, versaoId: versao.id, numero };
     });
@@ -822,7 +836,7 @@ export class ServicoDeTreinamentos {
     if (versao.aprovadoEm)
       throw new HttpError(409, "TREINO_VERSAO_JA_APROVADA", "Esta versão já foi aprovada.");
     // O conteúdo gravado é revalidado: uma versão inválida nunca é aprovada.
-    this.validoOuErro(versao.conteudo);
+    const conteudo = this.validoOuErro(versao.conteudo);
     return this.db.$transaction(async (tx) => {
       const agora = this.agora();
       const alteradas = await tx.treinoCenarioVersao.updateMany({
@@ -831,9 +845,25 @@ export class ServicoDeTreinamentos {
       });
       if (alteradas.count === 0)
         throw new HttpError(409, "TREINO_VERSAO_JA_APROVADA", "Esta versão já foi aprovada.");
+      // Título, área e público passam a refletir a versão aprovada MAIS NOVA (aprovar uma antiga, quando
+      // já existe uma aprovada mais nova, não os muda).
+      const maisNovaAprovada = await tx.treinoCenarioVersao.count({
+        where: { cenarioId, aprovadoEm: { not: null }, numero: { gt: versao.numero } }
+      });
       await tx.treinoCenario.update({
         where: { id: cenarioId },
-        data: { status: "aprovado", alteradoPor: ator.userId, alteradoEm: agora }
+        data: {
+          status: "aprovado",
+          ...(maisNovaAprovada === 0
+            ? {
+                titulo: conteudo.title,
+                area: conteudo.area,
+                publico: conteudo.publico ?? null
+              }
+            : {}),
+          alteradoPor: ator.userId,
+          alteradoEm: agora
+        }
       });
       await this.auditar(tx, ator, "APPROVE", "treinamentos.cenario_versao", versaoId, null, {
         cenarioId,
