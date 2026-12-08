@@ -165,3 +165,13 @@ Integração com banco real (`trilha/trilha.integration.test.ts`), tela (`lab-tr
 fluxo por teclado no Chromium: `LAB_E2E=1 pnpm --filter @my-flux/api test:e2e`
 (`leadership-lab/e2e/trilha.e2e.test.ts`). O acompanhamento e as contestações têm integração própria
 (`acompanhamento/acompanhamento.integration.test.ts`) e testes de tela (`lab-acompanhamento.test.tsx`).
+
+## Rampa de dificuldade (formato 2)
+
+Cada cenário do formato 2 traz `dificuldade`: **1 = comum, 2 = média, 3 = difícil** (opcional; sem ele, vale 2). A trilha sobe de nível a cada cenário: com 3 cenários, o 1º é comum, o 2º médio e o 3º difícil.
+
+- **Escolha** (`apps/api/src/modules/leadership-lab/trilha/rampa.ts`): cada posição tem um nível-alvo (3 cenários: 1, 2, 3; 1 cenário: 1; 2: 1 e 3). Os inéditos vêm antes dos já feitos; entre os candidatos vale o nível mais perto do alvo (empate: sorteio nos inéditos, o feito há mais tempo nos já feitos). Se faltar cenário do nível-alvo, a trilha usa o mais próximo e **sai sempre em ordem crescente de nível**.
+- **Formato 1:** não muda. Sem nível, todos valem 2 e a escolha é a de sempre.
+- **O nível não vai ao navegador** e **não pesa na nota**: a aderência continua sendo aderentes ÷ 5 × 100.
+- **Atribuição de nível:** em `docs/cenarios-lab-v2/cenarios_leadership.json` (campo `dificuldade`); a classificação e os critérios estão em `scripts/vies/dificuldade.mjs`. Distribuição atual: por público, 3 comuns, 4 médios e 3 difíceis.
+- O validador de importação (`node scripts/importar-cenarios-v2.mjs <arquivo>`) mostra a distribuição por público e avisa quando falta algum nível.

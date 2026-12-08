@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const RAIZ = resolve(import.meta.dirname, "..");
 const origem = JSON.parse(
-  readFileSync(resolve(RAIZ, "docs/cenarios-lab-v2/cenarios_leadership.json"), "utf8")
+  readFileSync(resolve(RAIZ, "docs/cenarios-lab-v2/original/cenarios_leadership.v1.0.json"), "utf8")
 );
 const saida = process.argv[2];
 if (!saida) {

@@ -55,6 +55,7 @@ import { assertAcesso, LAB_NAO_ENCONTRADO } from "../lab-access.js";
 import { carregarParticipantesDasTurmas } from "../lab-actor.js";
 import type { ConfigDoMotor } from "../motor/config.js";
 import { inicioDoDia } from "../motor/tempo-do-dia.js";
+import { escolherEmRampa, nivelDoConteudo } from "./rampa.js";
 
 type Db = PrismaClient;
 type Tx = Prisma.TransactionClient;
@@ -304,15 +305,21 @@ export class TrilhaDeCenarios {
       select: { id: true, conteudo: true }
     });
     // Uma trilha usa um formato só: o do ambiente. Cenário do outro formato, mesmo aprovado, não entra.
-    const ids = new Set(
-      doPublico.filter((v) => formatoDoConteudo(v.conteudo) === this.formato).map((v) => v.id)
+    const niveis = new Map(
+      doPublico
+        .filter((v) => formatoDoConteudo(v.conteudo) === this.formato)
+        .map((v) => [v.id, nivelDoConteudo(v.conteudo)] as const)
     );
-    return [...maisNovas.values()].filter((v) => ids.has(v.id));
+    // O nível (dificuldade) acompanha a versão: é o que monta a rampa da trilha.
+    return [...maisNovas.values()]
+      .filter((v) => niveis.has(v.id))
+      .map((v) => ({ ...v, nivel: niveis.get(v.id)! }));
   }
 
   /**
    * Escolhe os cenários: os INÉDITOS para a pessoa, sorteados; se não bastarem, completa com os que
-   * ela fez há mais tempo (o ciclo recomeça). Nunca repete um cenário na mesma trilha.
+   * ela fez há mais tempo (o ciclo recomeça). Nunca repete um cenário na mesma trilha. A trilha sai em
+   * rampa de dificuldade (veja `rampa.ts`): comum, depois média, depois difícil.
    */
   private async escolher(
     db: Db | Tx,
@@ -340,14 +347,11 @@ export class TrilhaDeCenarios {
       ultima.set(id, Math.max(ultima.get(id) ?? 0, f.concluidaEm?.getTime() ?? 0));
     }
     const ineditos = pool.filter((v) => !ultima.has(v.cenarioId));
-    const escolhidos = this.embaralhar(ineditos).slice(0, quantos);
-    if (escolhidos.length < quantos) {
-      const jaFeitos = pool
-        .filter((v) => ultima.has(v.cenarioId))
-        .sort((a, b) => (ultima.get(a.cenarioId) ?? 0) - (ultima.get(b.cenarioId) ?? 0));
-      escolhidos.push(...jaFeitos.slice(0, quantos - escolhidos.length));
-    }
-    return escolhidos;
+    const jaFeitos = pool
+      .filter((v) => ultima.has(v.cenarioId))
+      .sort((a, b) => (ultima.get(a.cenarioId) ?? 0) - (ultima.get(b.cenarioId) ?? 0));
+    // Em rampa de dificuldade: o 1º cenário é o mais simples e o último, o mais difícil.
+    return escolherEmRampa({ ineditos, jaFeitos, quantos, embaralhar: this.embaralhar });
   }
 
   // -------------------------------------------------------------------------

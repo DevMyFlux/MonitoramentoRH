@@ -64,13 +64,34 @@ describe("os 40 cenários do formato 2 (docs/cenarios-lab-v2)", () => {
     });
   });
 
-  it("o aviso de tamanho aparece como aviso e não bloqueia nenhum cenário", () => {
+  it("o pacote está reequilibrado: nenhum cenário traz o aviso de tamanho", () => {
     const relatorio = validarEnvelopeV2(envelope());
     if (!relatorio.ok) throw new Error("envelope recusado");
-    const comAviso = relatorio.itens.filter((i) => i.ok && i.avisos.length > 0);
-    // O conteúdo atual tem o viés (desenho da Fase 5, D7): o teste fixa que é aviso, não erro.
-    expect(comAviso.length).toBeGreaterThan(0);
+    expect(relatorio.itens.filter((i) => i.ok && i.avisos.length > 0)).toEqual([]);
     expect(relatorio.invalidos).toBe(0);
+  });
+
+  it("o aviso de tamanho continua sendo aviso (não bloqueia) quando a certa é sempre a maior", () => {
+    const bruto = structuredClone((envelope().cenarios as Obj[])[0]) as Obj;
+    for (const p of bruto.perguntas as Obj[])
+      for (const a of p.alternativas as Obj[])
+        if (a.a) a.t = `${a.t} ${"e ainda explicar o motivo ".repeat(4)}`;
+    const r = validarCenarioV2Importado(bruto);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.avisos[0]).toMatchObject({ codigo: "aderente-mais-longa" });
+  });
+
+  it("todo cenário tem dificuldade (1 a 3) e cada público cobre os três níveis, 3 comuns / 4 médios / 3 difíceis", () => {
+    const porPublico = new Map<string, number[]>();
+    for (const bruto of envelope().cenarios as Obj[]) {
+      const r = validarCenarioV2Importado(bruto);
+      if (!r.ok) throw new Error("cenário recusado");
+      expect([1, 2, 3]).toContain(r.cenario.dificuldade);
+      porPublico.set(r.cenario.publico, [...(porPublico.get(r.cenario.publico) ?? []), r.cenario.dificuldade!]);
+    }
+    expect(porPublico.size).toBe(4);
+    for (const niveis of porPublico.values())
+      expect([1, 2, 3].map((n) => niveis.filter((x) => x === n).length)).toEqual([3, 4, 3]);
   });
 });
 

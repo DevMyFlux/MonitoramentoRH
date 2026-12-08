@@ -233,6 +233,12 @@ function ReiniciarTeste() {
 
 type Intervalo = LabConclusaoDoCenario;
 
+type CenarioDaTrilha = LabCenarioEmAndamento["cenario"];
+
+/** O cenário do formato 2 traz `formato: 2`; o do formato 1 não traz o campo (por isso o guarda de tipo). */
+const ehFormato2 = (c: CenarioDaTrilha): c is Extract<CenarioDaTrilha, { formato: 2 }> =>
+  (c as { formato?: number }).formato === 2;
+
 function Trilha({ emAndamento }: { emAndamento: LabCenarioEmAndamento }) {
   const cliente = useQueryClient();
   const navegar = useNavigate();
@@ -329,7 +335,7 @@ function Trilha({ emAndamento }: { emAndamento: LabCenarioEmAndamento }) {
       </ol>
       {trilha.origem === "interno" ? <ReiniciarTeste /> : null}
 
-      {cenario.formato === 2 ? (
+      {ehFormato2(cenario) ? (
         // Formato 2: cartão neutro, sem cena animada (veja docs/leadership-lab-teste-por-cenarios.md).
         <CenarioFormato2
           key={tentativa.id}

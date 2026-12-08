@@ -164,3 +164,22 @@ describe("avisos de autoria (não bloqueiam)", () => {
     if (resultado.ok) expect(avisosDoCenarioV2(resultado.cenario)).toEqual([]);
   });
 });
+
+describe("dificuldade do cenário", () => {
+  it("é opcional (sem ela, o cenário vale como médio) e aceita 1, 2 ou 3", () => {
+    expect(validarCenarioV2(cenario())).toMatchObject({ ok: true });
+    for (const nivel of [1, 2, 3]) {
+      const r = validarCenarioV2({ ...cenario(), dificuldade: nivel });
+      expect(r).toMatchObject({ ok: true });
+      if (r.ok) expect(r.cenario.dificuldade).toBe(nivel);
+    }
+  });
+
+  it("recusa nível fora de 1 a 3, fracionário ou em texto, com o caminho", () => {
+    for (const ruim of [0, 4, 1.5, "difícil", null]) {
+      const r = validarCenarioV2({ ...cenario(), dificuldade: ruim });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.problemas.some((p) => p.caminho === "dificuldade")).toBe(true);
+    }
+  });
+});

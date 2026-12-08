@@ -240,6 +240,29 @@ describe.skipIf(!integrationEnabled)("o teste do Lab por cenários — formato 2
     expect(proxima.json().data).toMatchObject({ tipo: "sem-teste", podeIniciar: true, total: 3 });
   });
 
+  it("a trilha sobe de dificuldade: 1º cenário comum, 2º médio, 3º difícil — sem repetir e sem mostrar o nível", async () => {
+    const nivelDe = (slug: string) => porSlug.get(slug)!.dificuldade;
+    const vistos = new Set<string>();
+    for (let n = 0; n < 3; n++) {
+      const quem = await pessoa();
+      const estado = await iniciar(quem);
+      expect(estado.trilha.total).toBe(3);
+      // O nível não vai ao navegador: ele só organiza a trilha.
+      expect(JSON.stringify(estado)).not.toContain("dificuldade");
+      expect(nivelDe(estado.cenario.slug)).toBe(1);
+      const { slugs } = await jogarTrilha(quem, (p) => aderente(p));
+      expect(slugs).toHaveLength(3);
+      expect(slugs.map(nivelDe)).toEqual([1, 2, 3]);
+      for (const slug of slugs) vistos.add(slug);
+    }
+    // Quem já fez a trilha não recebe de novo o que já fez enquanto houver inédito do nível.
+    const lis = await pessoa();
+    const primeira = await jogarTrilha(lis, (p) => aderente(p));
+    const segunda = await jogarTrilha(lis, (p) => aderente(p));
+    expect(segunda.slugs.map(nivelDe)).toEqual([1, 2, 3]);
+    expect(segunda.slugs.some((s) => primeira.slugs.includes(s))).toBe(false);
+  }, 120_000);
+
   it("só formato 2 aprovado no público: o ambiente padrão (formato 1) não o serve", async () => {
     // Isola: um público sem cenário do formato 1, mas com um do formato 2 aprovado.
     const cenarioId = crypto.randomUUID();

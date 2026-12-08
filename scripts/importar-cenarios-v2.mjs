@@ -61,6 +61,19 @@ console.log(`  válidos: ${relatorio.validos} · inválidos: ${relatorio.invalid
 console.log(
   `  por público: ${[...porPublico].map(([p, n]) => `${p}=${n}`).join(", ") || "(nenhum)"}`
 );
+// A trilha sobe de dificuldade (1 comum, 2 média, 3 difícil): cada público precisa dos três níveis.
+const niveis = new Map();
+for (const item of relatorio.itens)
+  if (item.ok) {
+    const n = niveis.get(item.cenario.publico) ?? { 1: 0, 2: 0, 3: 0, sem: 0 };
+    n[item.cenario.dificuldade ?? "sem"]++;
+    niveis.set(item.cenario.publico, n);
+  }
+for (const [publico, n] of niveis) {
+  console.log(`  dificuldade ${publico}: comum=${n[1]} média=${n[2]} difícil=${n[3]} sem nível=${n.sem}`);
+  if (!n[1] || !n[2] || !n[3])
+    console.log(`  AVISO: ${publico} não tem os três níveis; a trilha completa com o nível mais próximo.`);
+}
 const comAviso = relatorio.itens.filter((i) => i.ok && i.avisos.length > 0).length;
 console.log(`  com aviso de viés de tamanho (não bloqueia): ${comAviso}`);
 for (const item of relatorio.itens)

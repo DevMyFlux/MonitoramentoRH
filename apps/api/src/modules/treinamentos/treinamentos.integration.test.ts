@@ -556,14 +556,22 @@ describe.skipIf(!integrationEnabled)("rotas dos Treinamentos Interativos", () =>
     ) as { cenarios: Record<string, unknown>[] };
     const [a, b] = pacote.cenarios as [Record<string, unknown>, Record<string, unknown>];
 
-    // validar: aceita o item do pacote e avisa do viés de tamanho (aviso, não erro)
+    // validar: aceita o item do pacote (reequilibrado: sem aviso de viés de tamanho)
     const v = await chamar(admin, "POST", "/cenarios/validar", { conteudo: a });
     expect(v.statusCode, v.body).toBe(200);
     expect(v.json().data).toMatchObject({
       valido: true,
       resumo: { formato: 2, slug: "adm-01", publico: "administrativo-geral", decisoes: 5 }
     });
-    expect(v.json().data.resumo.avisos[0]).toMatchObject({ codigo: "aderente-mais-longa" });
+    expect(v.json().data.resumo.avisos).toEqual([]);
+    // ...e avisa do viés (aviso, não erro) quando a certa é sempre a mais longa
+    const enviesado = structuredClone(a) as { perguntas: { alternativas: { t: string; a: boolean }[] }[] };
+    for (const p of enviesado.perguntas)
+      for (const alt of p.alternativas) if (alt.a) alt.t = `${alt.t} ${"e ainda explicar o motivo ".repeat(4)}`;
+    const venv = await chamar(admin, "POST", "/cenarios/validar", { conteudo: enviesado });
+    expect(venv.statusCode, venv.body).toBe(200);
+    expect(venv.json().data).toMatchObject({ valido: true });
+    expect(venv.json().data.resumo.avisos[0]).toMatchObject({ codigo: "aderente-mais-longa" });
 
     // importar: cria como rascunho, repetido é "já existe", inválido traz o caminho
     const ruim = { ...b, publico: "XXX" };

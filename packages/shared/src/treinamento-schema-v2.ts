@@ -15,6 +15,13 @@ import { treinoPublicos } from "./treinamento-schema.js";
 
 export const TREINO_V2_PERGUNTAS = 5;
 export const TREINO_V2_ALTERNATIVAS = 3;
+/**
+ * A dificuldade do cenário: 1 = comum, 2 = média, 3 = difícil. O teste monta a trilha em rampa (o 1º
+ * cenário é o mais simples e o último, o mais difícil). Opcional: cenário sem nível entra como médio.
+ */
+export const TREINO_V2_DIFICULDADES = [1, 2, 3] as const;
+export type TreinoV2Dificuldade = (typeof TREINO_V2_DIFICULDADES)[number];
+export const TREINO_V2_DIFICULDADE_PADRAO: TreinoV2Dificuldade = 2;
 export const treinoV2IdsDeAlternativa = ["A", "B", "C"] as const;
 export type TreinoV2IdDeAlternativa = (typeof treinoV2IdsDeAlternativa)[number];
 
@@ -59,6 +66,8 @@ const cenarioV2BaseSchema = z.strictObject({
   area: slug,
   title: texto(160),
   tema: texto(120),
+  /** 1 = comum, 2 = média, 3 = difícil (a trilha sobe de nível a cada cenário). Ausente = média. */
+  dificuldade: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   /** Descrição visual do cenário (legenda do cartão). Só texto. */
   visual: texto(300),
   intro: texto(600),

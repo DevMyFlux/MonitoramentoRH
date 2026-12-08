@@ -1,5 +1,5 @@
 // Gera o arquivo de PROPOSTA de reequilíbrio de tamanho dos 40 cenários (formato 2), juntando os mapas
-// de reescrita de scripts/vies/lote-*.mjs. O original (docs/cenarios-lab-v2/cenarios_leadership.json)
+// de reescrita de scripts/vies/lote-*.mjs. O original (docs/cenarios-lab-v2/original/cenarios_leadership.v1.0.json)
 // NUNCA é alterado: a proposta sai num arquivo à parte, para revisão do RH.
 // Uso: node scripts/gerar-proposta-vies.mjs <saida.json>
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const RAIZ = resolve(import.meta.dirname, "..");
 const origem = JSON.parse(
-  readFileSync(resolve(RAIZ, "docs/cenarios-lab-v2/cenarios_leadership.json"), "utf8")
+  readFileSync(resolve(RAIZ, "docs/cenarios-lab-v2/original/cenarios_leadership.v1.0.json"), "utf8")
 );
 const saida = process.argv[2];
 if (!saida) {
