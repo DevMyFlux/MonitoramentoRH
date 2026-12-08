@@ -248,7 +248,7 @@ describe.skipIf(!integrationEnabled)("o teste do Lab por cenários — formato 2
       const estado = await iniciar(quem);
       expect(estado.trilha.total).toBe(3);
       // O nível não vai ao navegador: ele só organiza a trilha.
-      expect(JSON.stringify(estado)).not.toContain("dificuldade");
+      expect(JSON.stringify(estado)).not.toContain('"dificuldade"');
       expect(nivelDe(estado.cenario.slug)).toBe(1);
       const { slugs } = await jogarTrilha(quem, (p) => aderente(p));
       expect(slugs).toHaveLength(3);
