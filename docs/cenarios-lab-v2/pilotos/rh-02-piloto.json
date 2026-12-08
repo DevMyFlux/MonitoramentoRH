@@ -1,0 +1,675 @@
+{
+  "formato": 2,
+  "slug": "rh-02-piloto",
+  "area": "rh",
+  "title": "Dois colegas, uma crise",
+  "tema": "Mediação de conflitos",
+  "dificuldade": 2,
+  "visual": "Duas cores que se chocam e formam um redemoinho; câmera suave circundando a mesa de mediação.",
+  "intro": "Rafael e Camila, da mesma equipe, deixaram de se falar após uma discussão. A equipe sente o clima.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O pedido de ajuda do gestor.",
+      "pergunta": "Como começar a mediação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Reuni-los de imediato, para resolver tudo na mesma conversa.",
+          "reacao": "A discussão volta.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "forte",
+            "colegaA": "irritado",
+            "colegaB": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir ao gestor que decida quem tem razão e encerrar o caso.",
+          "reacao": "Há um perdedor.",
+          "aderente": false,
+          "efeito": {
+            "colegaB": "irritado",
+            "equipe": "tensa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Conversar com cada um separadamente, sem julgar.",
+          "reacao": "Cada um expõe sua versão.",
+          "aderente": true,
+          "efeito": {
+            "redemoinho": "calmo",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Interesses.",
+      "pergunta": "Como conduzir a conversa conjunta?",
+      "ponte": {
+        "A": "Uma das versões mostra um episódio de desrespeito.",
+        "B": "As versões são diferentes.",
+        "C": "As duas versões revelam um mal-entendido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Falar pelos dois, resumindo o que cada um sente.",
+          "reacao": "Perde a autoria da solução.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "forte",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Combinar regras de respeito e focar em interesses e fatos.",
+          "reacao": "A conversa evolui.",
+          "aderente": true,
+          "efeito": {
+            "mesa": "regras",
+            "redemoinho": "calmo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar que falem à vontade, sem regras, para desabafarem.",
+          "reacao": "Voltam as acusações.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "forte",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sala de mediação. As duas versões revelam um mal-entendido.",
+          "pergunta": "Como conduzir a conversa conjunta?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Combinar regras de respeito e focar em interesses e fatos.",
+              "reacao": "A conversa evolui.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "regras",
+                "redemoinho": "calmo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Falar pelos dois, resumindo o que cada um sente.",
+              "reacao": "Os dois perdem a autoria da solução.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar que falem à vontade, sem regras, para desabafarem.",
+              "reacao": "Voltam as acusações.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Sala de mediação. Rafael chega na defensiva e Camila, de braços cruzados.",
+          "pergunta": "Como abrir a conversa conjunta?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Começar pelas acusações mais graves, para resolver logo.",
+              "reacao": "A tensão sobe de imediato.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar que cada um fale sem regras, para desabafarem.",
+              "reacao": "As acusações voltam.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir regras de respeito e que cada um diga o que precisa, antes de qualquer acusação.",
+              "reacao": "A conversa ganha um chão comum.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "regras",
+                "redemoinho": "calmo",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Construindo acordos.",
+      "pergunta": "Como firmar?",
+      "ponte": {
+        "A": "A conversa se esgota.",
+        "B": "Há acordos possíveis.",
+        "C": "Um ainda resiste."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar acordos objetivos e uma data de acompanhamento.",
+          "reacao": "Ambos se comprometem.",
+          "aderente": true,
+          "efeito": {
+            "mesa": "acordo",
+            "redemoinho": "fio",
+            "colegaA": "ok",
+            "colegaB": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Impor um acordo que o RH considera justo, sem ouvir os dois.",
+          "reacao": "Cumprimento fraco.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "forte",
+            "colegaA": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir um aperto de mãos e encerrar, para fechar o clima.",
+          "reacao": "A paz é superficial.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "forte",
+            "colegaA": "irritado",
+            "clima": "critico"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sala de mediação. Há acordos possíveis.",
+          "pergunta": "Como firmar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir um aperto de mão e encerrar, para fechar o clima.",
+              "reacao": "A paz é superficial.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar acordos objetivos e uma data de acompanhamento.",
+              "reacao": "Os dois se comprometem.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "redemoinho": "fio",
+                "colegaA": "ok",
+                "colegaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Impor o acordo que o RH considera justo, sem ouvir os dois.",
+              "reacao": "O cumprimento é fraco.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Sala de mediação. Camila aceita; Rafael ainda resiste.",
+          "pergunta": "Como avançar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ouvir a resistência de Rafael e ajustar o acordo a algo que ele possa cumprir.",
+              "reacao": "O acordo passa a servir aos dois.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "redemoinho": "fio",
+                "colegaA": "ok",
+                "colegaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fechar o acordo só com o que Camila aceitou.",
+              "reacao": "Rafael não se sente parte.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pressionar Rafael a assinar para encerrar logo.",
+              "reacao": "A assinatura vale pouco.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de mediação. As acusações voltaram e ninguém quer ceder.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar a reunião e pedir que o gestor resolva.",
+              "reacao": "O conflito volta ao gestor.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pausar, retomar as regras de respeito e remarcar uma conversa mais curta, sobre um ponto só.",
+              "reacao": "A pausa devolve o controle da conversa.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "redemoinho": "fio",
+                "colegaA": "ok",
+                "colegaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Insistir até saírem com algum acordo.",
+              "reacao": "O acordo forçado não se sustenta.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "forte",
+                "colegaA": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Acompanhamento.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Há melhora inicial.",
+        "B": "O gestor pergunta como está.",
+        "C": "Há uma recaída."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Acompanhar com conversas curtas e reforçar o que funciona.",
+          "reacao": "A relação se estabiliza.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "redemoinho": "fio",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Não acompanhar, para não parecer que falta confiança neles.",
+          "reacao": "O problema volta.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "volta",
+            "equipe": "tensa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Expor o caso à equipe como exemplo do que não se faz.",
+          "reacao": "Prejudica ambos.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "volta",
+            "equipe": "tensa",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Duas semanas depois. Há melhora inicial.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Não acompanhar, para não parecer falta de confiança.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Expor o caso à equipe como exemplo do que não se faz.",
+              "reacao": "Prejudica os dois.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Acompanhar com conversas curtas e reforçar o que funciona.",
+              "reacao": "A relação se estabiliza.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Duas semanas depois. O gestor pergunta como está.",
+          "pergunta": "Como responder ao gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dar um retrato honesto do que melhorou e do que falta, sem expor detalhes dos dois.",
+              "reacao": "O gestor age com informação certa.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer que está tudo resolvido.",
+              "reacao": "O que falta fica escondido.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Contar o que cada um disse nas conversas.",
+              "reacao": "A confidência é quebrada.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Duas semanas depois. Houve uma recaída e a equipe percebeu.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Transferir um dos dois de área.",
+              "reacao": "O problema só muda de lugar.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar para não piorar.",
+              "reacao": "A recaída cresce.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Retomar o acompanhamento com os dois, revisar o acordo e orientar a equipe a manter o foco no trabalho.",
+              "reacao": "O acordo é refeito e a equipe se reorganiza.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Aprendizado.",
+      "pergunta": "Como encerrar?",
+      "ponte": {
+        "A": "O conflito foi resolvido.",
+        "B": "O conflito foi contido.",
+        "C": "O conflito reapareceu."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Transferir um deles de área para evitar novo conflito entre os dois.",
+          "reacao": "Foge do problema.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "volta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Propor ao gestor práticas de comunicação para a equipe.",
+          "reacao": "Previne novos conflitos.",
+          "aderente": true,
+          "efeito": {
+            "mesa": "acordo",
+            "equipe": "ok",
+            "redemoinho": "fio",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Encerrar o caso sem tirar aprendizado para a equipe.",
+          "reacao": "Outro conflito surgirá.",
+          "aderente": false,
+          "efeito": {
+            "redemoinho": "volta",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Fim do ciclo. O conflito foi resolvido.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o caso sem tirar aprendizado para a equipe.",
+              "reacao": "Outro conflito surgirá.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Propor ao gestor práticas de comunicação para a equipe.",
+              "reacao": "Previne novos conflitos.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Transferir um deles para evitar novo conflito.",
+              "reacao": "Foge do problema.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Fim do ciclo. O conflito foi contido, mas pode voltar.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Propor ao gestor práticas de comunicação e um ponto de acompanhamento.",
+              "reacao": "A prevenção entra na rotina.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Considerar o caso encerrado.",
+              "reacao": "O risco de recaída fica.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que a equipe evite o assunto.",
+              "reacao": "O silêncio não resolve.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do ciclo. O conflito reapareceu.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aceitar que os dois não se entendem.",
+              "reacao": "A equipe segue dividida.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Encerrar sem tirar aprendizado.",
+              "reacao": "Outro conflito surgirá.",
+              "aderente": false,
+              "efeito": {
+                "redemoinho": "volta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar o processo com o gestor, ajustar a mediação e propor práticas de comunicação para a equipe.",
+              "reacao": "A mediação melhora para o próximo caso.",
+              "aderente": true,
+              "efeito": {
+                "mesa": "acordo",
+                "equipe": "ok",
+                "redemoinho": "fio",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você mediou com escuta, acordos e acompanhamento.",
+    "medio": "Você reduziu o conflito, mas faltou estrutura.",
+    "baixo": "O conflito foi empurrado; reveja mediação e acompanhamento."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-redemoinho"
+}

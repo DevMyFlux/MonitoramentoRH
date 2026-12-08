@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "rh-07-ramificado",
+  "area": "rh",
+  "title": "Banco de horas no limite",
+  "tema": "Gestão de pessoas e legislação",
+  "dificuldade": 2,
+  "visual": "Relógio com ponteiros que se multiplicam em camadas; gráfico circular que avança até a zona vermelha.",
+  "intro": "O banco de horas de vários colaboradores ultrapassou o limite e a escala está pressionada. Os gestores pedem flexibilidade.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Relatório do banco de horas.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ignorar até o fim do mês, quando fecha.",
+          "reacao": "O risco aumenta.",
+          "aderente": false,
+          "efeito": {
+            "banco": "estourado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir que cada gestor resolva a sua área.",
+          "reacao": "Falta coordenação.",
+          "aderente": false,
+          "efeito": {
+            "areas": "estouradas",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levantar quem ultrapassou, em que áreas e o risco legal.",
+          "reacao": "Os casos críticos ficam claros.",
+          "aderente": true,
+          "efeito": {
+            "banco": "mapeado",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Gestores pedindo flexibilidade.",
+      "pergunta": "Como responder?",
+      "ponte": {
+        "A": "O problema está concentrado em duas áreas.",
+        "B": "Os gestores não têm dados.",
+        "C": "Há 12 casos críticos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Autorizar além do limite legal para não parar a operação.",
+          "reacao": "Risco trabalhista.",
+          "aderente": false,
+          "efeito": {
+            "banco": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Negar o pedido de horas extras sem apresentar alternativa.",
+          "reacao": "Resistência e improviso.",
+          "aderente": false,
+          "efeito": {
+            "gestores": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Explicar os limites e montar um plano de compensação.",
+          "reacao": "Os gestores colaboram.",
+          "aderente": true,
+          "efeito": {
+            "gestores": "ok",
+            "banco": "controlado",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala dos gestores, 10h. A escala está no limite e cada um defende a sua área.",
+          "pergunta": "Como responder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Autorizar além do limite legal para não parar a operação.",
+              "reacao": "Risco trabalhista.",
+              "aderente": false,
+              "efeito": {
+                "banco": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Negar o pedido de horas extras sem apresentar alternativa.",
+              "reacao": "Resistência e improviso.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar os limites e montar um plano de compensação.",
+              "reacao": "Os gestores colaboram.",
+              "aderente": true,
+              "efeito": {
+                "gestores": "ok",
+                "banco": "controlado",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Colaboradores.",
+      "pergunta": "Como comunicar à equipe?",
+      "ponte": {
+        "A": "Há conflitos de escala.",
+        "B": "Há resistência da equipe.",
+        "C": "Há um plano de compensação."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar o motivo, as regras e as opções de compensação.",
+          "reacao": "A equipe aceita.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Comunicar por uma circular curta, só com as regras novas.",
+          "reacao": "Cresce o boato.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Impor a regra nova sem explicar o motivo à equipe.",
+          "reacao": "Gera desconfiança.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Refeitório, 12h. Os rumores sobre perda de horas já circulam entre os colaboradores.",
+          "pergunta": "Como comunicar à equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar o motivo, as regras e as opções de compensação.",
+              "reacao": "A equipe aceita.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Comunicar por uma circular curta, só com as regras novas.",
+              "reacao": "Cresce o boato.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Impor a regra nova sem explicar o motivo à equipe.",
+              "reacao": "Gera desconfiança.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Refeitório, 12h. Há quem diga que vão cortar o banco de horas de todos.",
+          "pergunta": "Como comunicar à equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar o motivo, as regras e as opções de compensação.",
+              "reacao": "A equipe aceita.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Comunicar por uma circular curta, só com as regras novas.",
+              "reacao": "Cresce o boato.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Impor a regra nova sem explicar o motivo à equipe.",
+              "reacao": "Gera desconfiança.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Equidade.",
+      "pergunta": "Como garantir justiça?",
+      "ponte": {
+        "A": "A compensação começou.",
+        "B": "Há dúvidas sobre equidade.",
+        "C": "Há queixas pontuais."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Decidir caso a caso, por afinidade.",
+          "reacao": "Há favorecimento.",
+          "aderente": false,
+          "efeito": {
+            "justica": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar cada gestor decidir do seu jeito.",
+          "reacao": "Há desigualdade.",
+          "aderente": false,
+          "efeito": {
+            "justica": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aplicar critérios iguais e publicar as regras.",
+          "reacao": "A percepção de justiça cresce.",
+          "aderente": true,
+          "efeito": {
+            "justica": "ok",
+            "areas": "equilibradas",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sexta, 14h. Alguns pedem tratamento especial e há quem se sinta preterido.",
+          "pergunta": "Como garantir justiça?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Decidir caso a caso, por afinidade.",
+              "reacao": "Há favorecimento.",
+              "aderente": false,
+              "efeito": {
+                "justica": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar cada gestor decidir do seu jeito.",
+              "reacao": "Há desigualdade.",
+              "aderente": false,
+              "efeito": {
+                "justica": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar critérios iguais e publicar as regras.",
+              "reacao": "A percepção de justiça cresce.",
+              "aderente": true,
+              "efeito": {
+                "justica": "ok",
+                "areas": "equilibradas",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sexta, 14h. Duas áreas já fazem de um jeito e a terceira acusa favorecimento.",
+          "pergunta": "Como garantir justiça?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Decidir caso a caso, por afinidade.",
+              "reacao": "Há favorecimento.",
+              "aderente": false,
+              "efeito": {
+                "justica": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar cada gestor decidir do seu jeito.",
+              "reacao": "Há desigualdade.",
+              "aderente": false,
+              "efeito": {
+                "justica": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar critérios iguais e publicar as regras.",
+              "reacao": "A percepção de justiça cresce.",
+              "aderente": true,
+              "efeito": {
+                "justica": "ok",
+                "areas": "equilibradas",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prevenção.",
+      "pergunta": "O que fazer a longo prazo?",
+      "ponte": {
+        "A": "O banco melhora em parte.",
+        "B": "O banco ainda é crítico.",
+        "C": "O banco normaliza."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Acompanhar indicadores mensais e rever o dimensionamento.",
+          "reacao": "O problema é prevenido.",
+          "aderente": true,
+          "efeito": {
+            "indicadores": "ok",
+            "banco": "controlado",
+            "areas": "equilibradas",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Esperar o próximo estouro para só então tomar providências.",
+          "reacao": "O ciclo se repete.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Contratar mais gente de imediato, sem analisar a causa.",
+          "reacao": "Custo sem causa tratada.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Três meses depois. O banco voltou ao limite, mas o dimensionamento continua apertado.",
+          "pergunta": "O que fazer a longo prazo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar indicadores mensais e rever o dimensionamento.",
+              "reacao": "O problema é prevenido.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "banco": "controlado",
+                "areas": "equilibradas",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar o próximo estouro para só então tomar providências.",
+              "reacao": "O ciclo se repete.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Contratar mais gente de imediato, sem analisar a causa.",
+              "reacao": "Custo sem causa tratada.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Três meses depois. O banco estourou de novo e a diretoria pergunta o que mudou.",
+          "pergunta": "O que fazer a longo prazo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar indicadores mensais e rever o dimensionamento.",
+              "reacao": "O problema é prevenido.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "banco": "controlado",
+                "areas": "equilibradas",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar o próximo estouro para só então tomar providências.",
+              "reacao": "O ciclo se repete.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Contratar mais gente de imediato, sem analisar a causa.",
+              "reacao": "Custo sem causa tratada.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você equilibrou legislação, justiça e operação.",
+    "medio": "Você tratou o risco imediato, mas faltou prevenção.",
+    "baixo": "O risco ficou à solta; reveja dados e regras."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-banco-horas"
+}

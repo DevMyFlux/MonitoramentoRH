@@ -1,0 +1,488 @@
+{
+  "formato": 2,
+  "slug": "sup-06-ramificado",
+  "area": "manutencao",
+  "title": "Auditoria sem aviso",
+  "tema": "Conformidade e transparência",
+  "dificuldade": 2,
+  "visual": "Prancheta luminosa varrendo a sala como um scanner; documentos flutuando em camadas; tons de verde e cinza.",
+  "intro": "Um auditor chega sem aviso e pede os registros das últimas manutenções preventivas e laudos de segurança.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Auditor na porta.",
+      "pergunta": "Como recebê-lo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que o auditor volte outro dia, quando tudo estiver pronto.",
+          "reacao": "Isso gera desconfiança.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir tempo para organizar tudo antes de recebê-lo.",
+          "reacao": "Parece que você esconde algo.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Recebê-lo com cordialidade, acompanhar e apresentar o escopo.",
+          "reacao": "A auditoria começa em bom clima.",
+          "aderente": true,
+          "efeito": {
+            "auditor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Arquivo com lacunas.",
+      "pergunta": "Dois laudos estão faltando. O que fazer?",
+      "ponte": {
+        "A": "Ele estranha a pressa e pede os mais antigos.",
+        "B": "Ele acompanha você até o arquivo.",
+        "C": "O auditor pede os laudos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dizer que o sistema perdeu os laudos e não há o que fazer.",
+          "reacao": "A justificativa não se sustenta.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Informar a lacuna, explicar o contexto e propor um prazo.",
+          "reacao": "O auditor registra como oportunidade de melhoria.",
+          "aderente": true,
+          "efeito": {
+            "laudos": "lacuna",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Tentar reconstruir os laudos faltantes antes que ele perceba.",
+          "reacao": "Isso é fraude documental.",
+          "aderente": false,
+          "efeito": {
+            "laudos": "fraude",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Arquivo, 10h. O auditor percorre as pastas e para diante dos laudos de segurança.",
+          "pergunta": "Dois laudos estão faltando. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer que o sistema perdeu os laudos e não há o que fazer.",
+              "reacao": "A justificativa não se sustenta.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar a lacuna, explicar o contexto e propor um prazo.",
+              "reacao": "O auditor registra como oportunidade de melhoria.",
+              "aderente": true,
+              "efeito": {
+                "laudos": "lacuna",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Tentar reconstruir os laudos faltantes antes que ele perceba.",
+              "reacao": "Isso é fraude documental.",
+              "aderente": false,
+              "efeito": {
+                "laudos": "fraude",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Visita à área técnica.",
+      "pergunta": "Ele encontra um extintor vencido. E agora?",
+      "ponte": {
+        "A": "O auditor pede uma visita à área técnica.",
+        "B": "Houve boa recepção da transparência.",
+        "C": "O auditor ficou mais rígido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dizer ao auditor que extintor não é da sua área.",
+          "reacao": "A responsabilidade volta para você.",
+          "aderente": false,
+          "efeito": {
+            "extintor": "ignorado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Reconhecer, abrir ação corretiva imediata e anotar a troca.",
+          "reacao": "A ação é registrada e acompanhada.",
+          "aderente": true,
+          "efeito": {
+            "extintor": "corretiva",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Trocar às pressas o lacre sem trocar o equipamento.",
+          "reacao": "A adulteração agrava a situação.",
+          "aderente": false,
+          "efeito": {
+            "extintor": "adulterado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Área técnica, 11h. Ele aponta um extintor vencido, e a lacuna nos laudos ainda está aberta.",
+          "pergunta": "Ele encontra um extintor vencido. E agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer ao auditor que extintor não é da sua área.",
+              "reacao": "A responsabilidade volta para você.",
+              "aderente": false,
+              "efeito": {
+                "extintor": "ignorado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reconhecer, abrir ação corretiva imediata e anotar a troca.",
+              "reacao": "A ação é registrada e acompanhada.",
+              "aderente": true,
+              "efeito": {
+                "extintor": "corretiva",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Trocar às pressas o lacre sem trocar o equipamento.",
+              "reacao": "A adulteração agrava a situação.",
+              "aderente": false,
+              "efeito": {
+                "extintor": "adulterado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Área técnica, 11h. Ele já anotou duas não conformidades e olha para o extintor em silêncio.",
+          "pergunta": "Ele encontra um extintor vencido. E agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer ao auditor que extintor não é da sua área.",
+              "reacao": "A responsabilidade volta para você.",
+              "aderente": false,
+              "efeito": {
+                "extintor": "ignorado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reconhecer, abrir ação corretiva imediata e anotar a troca.",
+              "reacao": "A ação é registrada e acompanhada.",
+              "aderente": true,
+              "efeito": {
+                "extintor": "corretiva",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Trocar às pressas o lacre sem trocar o equipamento.",
+              "reacao": "A adulteração agrava a situação.",
+              "aderente": false,
+              "efeito": {
+                "extintor": "adulterado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Equipe nervosa.",
+      "pergunta": "Como lidar com sua equipe durante a auditoria?",
+      "ponte": {
+        "A": "A equipe observa de longe.",
+        "B": "O auditor valorizou a ação.",
+        "C": "Há tensão no ambiente."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que combinem uma versão única das respostas.",
+          "reacao": "As respostas se contradizem.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "tensa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Orientar a responder com a verdade e apenas o que sabem.",
+          "reacao": "As respostas ficam consistentes.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Afastar a equipe da área durante a visita do auditor.",
+          "reacao": "O auditor estranha a ausência.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "tensa",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Corredor, 14h. A equipe sente que a auditoria está difícil e começa a ficar nervosa.",
+          "pergunta": "Como lidar com sua equipe durante a auditoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que combinem uma versão única das respostas.",
+              "reacao": "As respostas se contradizem.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Orientar a responder com a verdade e apenas o que sabem.",
+              "reacao": "As respostas ficam consistentes.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Afastar a equipe da área durante a visita do auditor.",
+              "reacao": "O auditor estranha a ausência.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Corredor, 14h. Alguém da equipe já deu uma resposta que não bate com o arquivo.",
+          "pergunta": "Como lidar com sua equipe durante a auditoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que combinem uma versão única das respostas.",
+              "reacao": "As respostas se contradizem.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Orientar a responder com a verdade e apenas o que sabem.",
+              "reacao": "As respostas ficam consistentes.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Afastar a equipe da área durante a visita do auditor.",
+              "reacao": "O auditor estranha a ausência.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "tensa",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Reunião de encerramento.",
+      "pergunta": "Qual será sua postura final?",
+      "ponte": {
+        "A": "Termina com não conformidades graves.",
+        "B": "A auditoria termina com recomendações.",
+        "C": "Termina com observações simples."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Contestar cada ponto apontado, sem aceitar nenhuma correção.",
+          "reacao": "O relacionamento fica difícil.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aceitar tudo sem discutir os prazos que o auditor propôs.",
+          "reacao": "Você se compromete com prazos irreais.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Assumir o plano de ação com prazos e responsáveis.",
+          "reacao": "A auditoria se transforma em melhoria.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "auditor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de encerramento, 17h. O auditor lista as constatações e espera a sua resposta.",
+          "pergunta": "Qual será sua postura final?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contestar cada ponto apontado, sem aceitar nenhuma correção.",
+              "reacao": "O relacionamento fica difícil.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aceitar tudo sem discutir os prazos que o auditor propôs.",
+              "reacao": "Você se compromete com prazos irreais.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Assumir o plano de ação com prazos e responsáveis.",
+              "reacao": "A auditoria se transforma em melhoria.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "auditor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de encerramento, 17h. O relatório sai pesado e o auditor pergunta se há algo a acrescentar.",
+          "pergunta": "Qual será sua postura final?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contestar cada ponto apontado, sem aceitar nenhuma correção.",
+              "reacao": "O relacionamento fica difícil.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aceitar tudo sem discutir os prazos que o auditor propôs.",
+              "reacao": "Você se compromete com prazos irreais.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Assumir o plano de ação com prazos e responsáveis.",
+              "reacao": "A auditoria se transforma em melhoria.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "auditor": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você transformou a auditoria em oportunidade com transparência.",
+    "medio": "Você lidou bem em parte; reveja a postura diante das falhas.",
+    "baixo": "A defensiva atrapalhou; reveja transparência e integridade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-auditoria-surpresa"
+}

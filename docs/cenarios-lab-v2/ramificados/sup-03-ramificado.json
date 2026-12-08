@@ -1,0 +1,489 @@
+{
+  "formato": 2,
+  "slug": "sup-03-ramificado",
+  "area": "manutencao",
+  "title": "A terceirizada que atrasa",
+  "tema": "Gestão de fornecedores",
+  "dificuldade": 2,
+  "visual": "Linha do tempo de um cronograma em cascata, barras que se deslocam e escorregam; fundo azul-petróleo.",
+  "intro": "A empresa terceirizada de manutenção de ar-condicionado atrasou três preventivas e justifica falta de pessoal. A auditoria é na semana que vem.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Relatório de atrasos.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ameaçar rescisão de contrato imediatamente, sem ouvir a empresa.",
+          "reacao": "A relação azeda e o atraso piora.",
+          "aderente": false,
+          "efeito": {
+            "terceira": "irritado",
+            "cronograma": "parado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fazer o serviço internamente, sem avisar a terceirizada nem a gestão.",
+          "reacao": "Resolve parte, mas o contrato fica sem controle.",
+          "aderente": false,
+          "efeito": {
+            "dossie": "lacuna",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ligar para o responsável, mostrar os dados e pedir plano com datas.",
+          "reacao": "Ele reconhece o problema e promete um plano.",
+          "aderente": true,
+          "efeito": {
+            "terceira": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Plano com datas imprecisas.",
+      "pergunta": "O que exigir?",
+      "ponte": {
+        "A": "A terceirizada se defende e culpa a falta de acesso.",
+        "B": "Você assume a tarefa e fica sobrecarregado.",
+        "C": "O plano chega, mas com datas vagas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aceitar o plano como está, sem datas nem responsável.",
+          "reacao": "Os prazos escorregam novamente.",
+          "aderente": false,
+          "efeito": {
+            "cronograma": "parado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cronograma com dias, equipe e responsável, validado por e-mail.",
+          "reacao": "As datas ficam rastreáveis.",
+          "aderente": true,
+          "efeito": {
+            "cronograma": "plano",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Rejeitar tudo o que ela propuser e exigir multa já.",
+          "reacao": "O processo trava.",
+          "aderente": false,
+          "efeito": {
+            "terceira": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Telefone, 9h. O responsável promete resolver, mas as datas continuam vagas.",
+          "pergunta": "O que exigir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aceitar o plano como está, sem datas nem responsável.",
+              "reacao": "Os prazos escorregam novamente.",
+              "aderente": false,
+              "efeito": {
+                "cronograma": "parado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cronograma com dias, equipe e responsável, validado por e-mail.",
+              "reacao": "As datas ficam rastreáveis.",
+              "aderente": true,
+              "efeito": {
+                "cronograma": "plano",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Rejeitar tudo o que ela propuser e exigir multa já.",
+              "reacao": "O processo trava.",
+              "aderente": false,
+              "efeito": {
+                "terceira": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Conflito de agenda com a UTI.",
+      "pergunta": "Como resolver o acesso?",
+      "ponte": {
+        "A": "Sem clareza, a equipe interna não sabe quando liberar áreas.",
+        "B": "Com o cronograma, surgem dois conflitos de acesso à área crítica.",
+        "C": "As áreas estão prontas para receber a terceirizada."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Adiar a manutenção para depois da auditoria.",
+          "reacao": "Você chega à auditoria sem as preventivas.",
+          "aderente": false,
+          "efeito": {
+            "cronograma": "parado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Alinhar janelas com a área clínica antecipadamente.",
+          "reacao": "O acesso é liberado sem surpresas.",
+          "aderente": true,
+          "efeito": {
+            "acesso": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Liberar o acesso sem consultar ninguém.",
+          "reacao": "A área clínica reclama.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "conflito",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala clínica, 11h. O cronograma pede acesso à UTI justo na hora de maior ocupação.",
+          "pergunta": "Como resolver o acesso?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Adiar a manutenção para depois da auditoria.",
+              "reacao": "Você chega à auditoria sem as preventivas.",
+              "aderente": false,
+              "efeito": {
+                "cronograma": "parado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Alinhar janelas com a área clínica antecipadamente.",
+              "reacao": "O acesso é liberado sem surpresas.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Liberar o acesso sem consultar ninguém.",
+              "reacao": "A área clínica reclama.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "conflito",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala clínica, 11h. A equipe clínica não foi avisada e a terceirizada já está na porta.",
+          "pergunta": "Como resolver o acesso?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Adiar a manutenção para depois da auditoria.",
+              "reacao": "Você chega à auditoria sem as preventivas.",
+              "aderente": false,
+              "efeito": {
+                "cronograma": "parado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Alinhar janelas com a área clínica antecipadamente.",
+              "reacao": "O acesso é liberado sem surpresas.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Liberar o acesso sem consultar ninguém.",
+              "reacao": "A área clínica reclama.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "conflito",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Evidências da execução.",
+      "pergunta": "O que fazer com os registros?",
+      "ponte": {
+        "A": "Nada foi executado hoje.",
+        "B": "A primeira preventiva foi feita no prazo.",
+        "C": "Uma preventiva foi feita, mas sem checklist preenchido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Preencher o checklist você mesmo para agilizar o fechamento.",
+          "reacao": "Cria-se um risco de integridade dos registros.",
+          "aderente": false,
+          "efeito": {
+            "dossie": "forjado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Conferir checklist, fotos e assinatura antes de aceitar.",
+          "reacao": "O dossiê da auditoria fica completo.",
+          "aderente": true,
+          "efeito": {
+            "dossie": "completo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aceitar o serviço pela palavra da empresa, que tem bom histórico.",
+          "reacao": "A auditoria encontra lacunas.",
+          "aderente": false,
+          "efeito": {
+            "dossie": "lacuna",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, quinta. Faltam fotos e assinaturas em duas preventivas.",
+          "pergunta": "O que fazer com os registros?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Preencher o checklist você mesmo para agilizar o fechamento.",
+              "reacao": "Cria-se um risco de integridade dos registros.",
+              "aderente": false,
+              "efeito": {
+                "dossie": "forjado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Conferir checklist, fotos e assinatura antes de aceitar.",
+              "reacao": "O dossiê da auditoria fica completo.",
+              "aderente": true,
+              "efeito": {
+                "dossie": "completo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar o serviço pela palavra da empresa, que tem bom histórico.",
+              "reacao": "A auditoria encontra lacunas.",
+              "aderente": false,
+              "efeito": {
+                "dossie": "lacuna",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, quinta. Os registros chegam desencontrados e a auditoria é na segunda.",
+          "pergunta": "O que fazer com os registros?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Preencher o checklist você mesmo para agilizar o fechamento.",
+              "reacao": "Cria-se um risco de integridade dos registros.",
+              "aderente": false,
+              "efeito": {
+                "dossie": "forjado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Conferir checklist, fotos e assinatura antes de aceitar.",
+              "reacao": "O dossiê da auditoria fica completo.",
+              "aderente": true,
+              "efeito": {
+                "dossie": "completo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar o serviço pela palavra da empresa, que tem bom histórico.",
+              "reacao": "A auditoria encontra lacunas.",
+              "aderente": false,
+              "efeito": {
+                "dossie": "lacuna",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Véspera da auditoria.",
+      "pergunta": "Como se apresentar à auditoria?",
+      "ponte": {
+        "A": "A situação é crítica a dois dias da auditoria.",
+        "B": "O dossiê está completo.",
+        "C": "Há lacunas pontuais para explicar."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Mostrar o histórico com transparência e o plano de correção.",
+          "reacao": "O auditor reconhece a gestão ativa.",
+          "aderente": true,
+          "efeito": {
+            "auditor": "ok",
+            "dossie": "completo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Esconder os atrasos da terceirizada para não prejudicar a imagem.",
+          "reacao": "A omissão é descoberta e piora a nota.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Culpar a terceirizada por todos os problemas encontrados.",
+          "reacao": "O auditor cobra a sua gestão do contrato.",
+          "aderente": false,
+          "efeito": {
+            "auditor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Auditoria, segunda. O auditor pede o histórico do contrato e olha para as datas.",
+          "pergunta": "Como se apresentar à auditoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mostrar o histórico com transparência e o plano de correção.",
+              "reacao": "O auditor reconhece a gestão ativa.",
+              "aderente": true,
+              "efeito": {
+                "auditor": "ok",
+                "dossie": "completo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esconder os atrasos da terceirizada para não prejudicar a imagem.",
+              "reacao": "A omissão é descoberta e piora a nota.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar a terceirizada por todos os problemas encontrados.",
+              "reacao": "O auditor cobra a sua gestão do contrato.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Auditoria, segunda. O auditor já encontrou lacunas e cobra explicações.",
+          "pergunta": "Como se apresentar à auditoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mostrar o histórico com transparência e o plano de correção.",
+              "reacao": "O auditor reconhece a gestão ativa.",
+              "aderente": true,
+              "efeito": {
+                "auditor": "ok",
+                "dossie": "completo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esconder os atrasos da terceirizada para não prejudicar a imagem.",
+              "reacao": "A omissão é descoberta e piora a nota.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar a terceirizada por todos os problemas encontrados.",
+              "reacao": "O auditor cobra a sua gestão do contrato.",
+              "aderente": false,
+              "efeito": {
+                "auditor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você gerenciou o fornecedor com dados, prazos e transparência.",
+    "medio": "Você controlou parte do risco; reveja formalização e acompanhamento.",
+    "baixo": "O contrato ficou sem gestão; reveja como cobrar com evidências."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-terceirizada-atrasa"
+}

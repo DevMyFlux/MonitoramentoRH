@@ -1,0 +1,501 @@
+{
+  "formato": 2,
+  "slug": "adm-06-ramificado",
+  "area": "gestao",
+  "title": "O pagamento fora do fluxo",
+  "tema": "Ética e integridade",
+  "dificuldade": 3,
+  "visual": "Fluxograma em linhas luminosas com uma linha tentando desviar; cadeados acendendo.",
+  "intro": "Um fornecedor pede que você antecipe um pagamento sem passar pela aprovação, alegando urgência e relacionamento antigo.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O pedido.",
+      "pergunta": "Como responder?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Responder que vai ver e deixar o pedido sem resposta por alguns dias.",
+          "reacao": "Ele insiste.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Antecipar o pagamento só desta vez, pela urgência e pelo histórico dele.",
+          "reacao": "Quebra de controle.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "aprovacao": "pendente",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Explicar que só segue o fluxo e oferecer ajuda para acelerá-lo.",
+          "reacao": "Ele entende.",
+          "aderente": true,
+          "efeito": {
+            "fluxo": "regular",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pressão.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Ele ameaça suspender o fornecimento.",
+        "B": "Ele insiste, citando o gestor.",
+        "C": "Ele aceita seguir o fluxo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Liberar o pagamento hoje, já que ele tem bom histórico.",
+          "reacao": "Risco financeiro.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Resolver com o financeiro, sem levar ao gestor.",
+          "reacao": "Sem alçada.",
+          "aderente": false,
+          "efeito": {
+            "chefia": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Consultar o gestor e a área responsável formalmente.",
+          "reacao": "A decisão é tomada com alçada.",
+          "aderente": true,
+          "efeito": {
+            "chefia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Telefone, 10h. O fornecedor ligou de novo, mais firme, e citou o gestor de outra área.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Liberar o pagamento hoje, já que ele tem bom histórico.",
+              "reacao": "Risco financeiro.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Resolver com o financeiro, sem levar ao gestor.",
+              "reacao": "Sem alçada.",
+              "aderente": false,
+              "efeito": {
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Consultar o gestor e a área responsável formalmente.",
+              "reacao": "A decisão é tomada com alçada.",
+              "aderente": true,
+              "efeito": {
+                "chefia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Aprovação.",
+      "pergunta": "Como proceder?",
+      "ponte": {
+        "A": "O gestor desconhece o pedido.",
+        "B": "O gestor pede detalhes.",
+        "C": "O gestor confirma a urgência."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pagar agora e formalizar o pedido de urgência depois, com calma.",
+          "reacao": "Sem rastro.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Registrar a urgência e acionar o fluxo de exceção, se existir.",
+          "reacao": "O pagamento sai com aprovação.",
+          "aderente": true,
+          "efeito": {
+            "aprovacao": "feita",
+            "registro": "ok",
+            "fluxo": "regular",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Negar o pedido, pois o fluxo não prevê nenhuma exceção.",
+          "reacao": "Gera impasse.",
+          "aderente": false,
+          "efeito": {
+            "aprovacao": "pendente",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do financeiro, 11h. A pressão cresceu e há quem sugira abrir uma exceção só desta vez.",
+          "pergunta": "Como proceder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pagar agora e formalizar o pedido de urgência depois, com calma.",
+              "reacao": "Sem rastro.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar a urgência e acionar o fluxo de exceção, se existir.",
+              "reacao": "O pagamento sai com aprovação.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "feita",
+                "registro": "ok",
+                "fluxo": "regular",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Negar o pedido, pois o fluxo não prevê nenhuma exceção.",
+              "reacao": "Gera impasse.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "pendente",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala do financeiro, 11h. O fornecedor ameaça suspender a entrega e a chefia quer uma solução hoje.",
+          "pergunta": "Como proceder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pagar agora e formalizar o pedido de urgência depois, com calma.",
+              "reacao": "Sem rastro.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar a urgência e acionar o fluxo de exceção, se existir.",
+              "reacao": "O pagamento sai com aprovação.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "feita",
+                "registro": "ok",
+                "fluxo": "regular",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Negar o pedido, pois o fluxo não prevê nenhuma exceção.",
+              "reacao": "Gera impasse.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "pendente",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Relação.",
+      "pergunta": "Como manter o relacionamento?",
+      "ponte": {
+        "A": "O pagamento aguarda aprovação.",
+        "B": "O pagamento foi feito corretamente.",
+        "C": "O fornecedor reclama."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Deixar o fornecedor falar só com o financeiro até a situação esfriar.",
+          "reacao": "Piora a relação.",
+          "aderente": false,
+          "efeito": {
+            "chefia": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Oferecer prioridade nas próximas compras para compensar a demora.",
+          "reacao": "Risco ético.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Comunicar prazos e manter canal claro com o fornecedor.",
+          "reacao": "A relação segue boa.",
+          "aderente": true,
+          "efeito": {
+            "chefia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Tarde. O pagamento está no fluxo, mas o fornecedor continua desconfiado.",
+          "pergunta": "Como manter o relacionamento?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o fornecedor falar só com o financeiro até a situação esfriar.",
+              "reacao": "Piora a relação.",
+              "aderente": false,
+              "efeito": {
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Oferecer prioridade nas próximas compras para compensar a demora.",
+              "reacao": "Risco ético.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comunicar prazos e manter canal claro com o fornecedor.",
+              "reacao": "A relação segue boa.",
+              "aderente": true,
+              "efeito": {
+                "chefia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Tarde. A relação azedou e o fornecedor procura outro caminho.",
+          "pergunta": "Como manter o relacionamento?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o fornecedor falar só com o financeiro até a situação esfriar.",
+              "reacao": "Piora a relação.",
+              "aderente": false,
+              "efeito": {
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Oferecer prioridade nas próximas compras para compensar a demora.",
+              "reacao": "Risco ético.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comunicar prazos e manter canal claro com o fornecedor.",
+              "reacao": "A relação segue boa.",
+              "aderente": true,
+              "efeito": {
+                "chefia": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prevenção.",
+      "pergunta": "O que propor?",
+      "ponte": {
+        "A": "O caso deixou dúvidas.",
+        "B": "O caso gerou atrito.",
+        "C": "O caso foi resolvido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Definir um fluxo de exceção claro para urgências legítimas.",
+          "reacao": "Evita pressão futura.",
+          "aderente": true,
+          "efeito": {
+            "fluxo": "regular",
+            "registro": "ok",
+            "aprovacao": "feita",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Permitir que gestores autorizem urgências, caso a caso.",
+          "reacao": "Fragiliza o controle.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "desvio",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Seguir igual, já que urgências assim são raras.",
+          "reacao": "Nova pressão.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de revisão. Outro pedido parecido já circula pela empresa.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir um fluxo de exceção claro para urgências legítimas.",
+              "reacao": "Evita pressão futura.",
+              "aderente": true,
+              "efeito": {
+                "fluxo": "regular",
+                "registro": "ok",
+                "aprovacao": "feita",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Permitir que gestores autorizem urgências, caso a caso.",
+              "reacao": "Fragiliza o controle.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir igual, já que urgências assim são raras.",
+              "reacao": "Nova pressão.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de revisão. Duas áreas já tentaram pagar por fora do fluxo neste mês.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir um fluxo de exceção claro para urgências legítimas.",
+              "reacao": "Evita pressão futura.",
+              "aderente": true,
+              "efeito": {
+                "fluxo": "regular",
+                "registro": "ok",
+                "aprovacao": "feita",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Permitir que gestores autorizem urgências, caso a caso.",
+              "reacao": "Fragiliza o controle.",
+              "aderente": false,
+              "efeito": {
+                "fluxo": "desvio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir igual, já que urgências assim são raras.",
+              "reacao": "Nova pressão.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você manteve o controle e foi parceiro do fornecedor.",
+    "medio": "Você manteve a integridade, com lacunas de processo.",
+    "baixo": "O controle ficou frágil; reveja integridade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-pagamento-fora-do-fluxo"
+}

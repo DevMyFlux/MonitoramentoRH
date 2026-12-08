@@ -1,0 +1,491 @@
+{
+  "formato": 2,
+  "slug": "rh-04-ramificado",
+  "area": "rh",
+  "title": "O talento que quer sair",
+  "tema": "Retenção e desenvolvimento",
+  "dificuldade": 2,
+  "visual": "Uma escada luminosa com degraus faltando; uma figura hesita no último degrau; luz dourada ao fundo.",
+  "intro": "André, um dos melhores analistas, avisou que recebeu uma proposta externa e pensa em sair. O gestor está surpreso.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "A notícia.",
+      "pergunta": "Qual é a primeira postura?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Conversar com André para entender as motivações antes de oferecer.",
+          "reacao": "Ele revela que busca crescimento.",
+          "aderente": true,
+          "efeito": {
+            "andre": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aceitar a saída dele sem conversar, para respeitar a decisão.",
+          "reacao": "Perde-se um talento sem tentar.",
+          "aderente": false,
+          "efeito": {
+            "andre": "saindo",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Fazer uma contraproposta salarial imediata, sem ouvir os motivos dele.",
+          "reacao": "Ele sente que só valeu depois da ameaça.",
+          "aderente": false,
+          "efeito": {
+            "andre": "hesita",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Opções.",
+      "pergunta": "O que propor?",
+      "ponte": {
+        "A": "Ele busca crescimento e desafio.",
+        "B": "Ele quer apenas dinheiro.",
+        "C": "Ele se sente desvalorizado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dizer que o mercado está difícil e que ficar aqui é mais seguro para ele.",
+          "reacao": "Soa como ameaça.",
+          "aderente": false,
+          "efeito": {
+            "andre": "hesita",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Prometer uma promoção sem prazo para ele aceitar ficar.",
+          "reacao": "Promessa vazia.",
+          "aderente": false,
+          "efeito": {
+            "escada": "promessa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Plano de desenvolvimento com novas responsabilidades e carreira.",
+          "reacao": "Ele se interessa.",
+          "aderente": true,
+          "efeito": {
+            "escada": "plano",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 10h. André ouve, mas olha para o celular, onde está a proposta de fora.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer que o mercado está difícil e que ficar aqui é mais seguro para ele.",
+              "reacao": "Soa como ameaça.",
+              "aderente": false,
+              "efeito": {
+                "andre": "hesita",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer uma promoção sem prazo para ele aceitar ficar.",
+              "reacao": "Promessa vazia.",
+              "aderente": false,
+              "efeito": {
+                "escada": "promessa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Plano de desenvolvimento com novas responsabilidades e carreira.",
+              "reacao": "Ele se interessa.",
+              "aderente": true,
+              "efeito": {
+                "escada": "plano",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Alinhamento com o gestor.",
+      "pergunta": "Como envolver o gestor?",
+      "ponte": {
+        "A": "Ele aceita conversar com o gestor.",
+        "B": "Ele quer garantias.",
+        "C": "Ele pede tempo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Deixar o gestor improvisar a conversa, sem preparação nem orientação.",
+          "reacao": "A conversa fica rasa.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Preparar o gestor para ouvir e assumir ações concretas.",
+          "reacao": "A conversa tem credibilidade.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Excluir o gestor da conversa para não constranger André.",
+          "reacao": "Ele perde a influência.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do gestor, 11h. O gestor ainda não sabe o que dizer a André.",
+          "pergunta": "Como envolver o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o gestor improvisar a conversa, sem preparação nem orientação.",
+              "reacao": "A conversa fica rasa.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Preparar o gestor para ouvir e assumir ações concretas.",
+              "reacao": "A conversa tem credibilidade.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Excluir o gestor da conversa para não constranger André.",
+              "reacao": "Ele perde a influência.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala do gestor, 11h. O gestor acha que a saída é questão de dinheiro e quer ligar para André já.",
+          "pergunta": "Como envolver o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o gestor improvisar a conversa, sem preparação nem orientação.",
+              "reacao": "A conversa fica rasa.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Preparar o gestor para ouvir e assumir ações concretas.",
+              "reacao": "A conversa tem credibilidade.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Excluir o gestor da conversa para não constranger André.",
+              "reacao": "Ele perde a influência.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prazo.",
+      "pergunta": "Como tratar o prazo?",
+      "ponte": {
+        "A": "Ainda há dúvidas.",
+        "B": "O plano está acordado.",
+        "C": "André quer ver ações."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pressionar André por uma resposta imediata sobre ficar.",
+          "reacao": "Ele se afasta.",
+          "aderente": false,
+          "efeito": {
+            "andre": "saindo",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Definir marcos claros em 30, 60 e 90 dias.",
+          "reacao": "As ações são mensuráveis.",
+          "aderente": true,
+          "efeito": {
+            "marcos": "ok",
+            "escada": "plano",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar o prazo em aberto para ele decidir sem pressão.",
+          "reacao": "A ansiedade cresce.",
+          "aderente": false,
+          "efeito": {
+            "marcos": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 16h. André quer pensar, mas o prazo da proposta externa vence na sexta.",
+          "pergunta": "Como tratar o prazo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pressionar André por uma resposta imediata sobre ficar.",
+              "reacao": "Ele se afasta.",
+              "aderente": false,
+              "efeito": {
+                "andre": "saindo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Definir marcos claros em 30, 60 e 90 dias.",
+              "reacao": "As ações são mensuráveis.",
+              "aderente": true,
+              "efeito": {
+                "marcos": "ok",
+                "escada": "plano",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar o prazo em aberto para ele decidir sem pressão.",
+              "reacao": "A ansiedade cresce.",
+              "aderente": false,
+              "efeito": {
+                "marcos": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 16h. André está irritado com a pressão e a proposta externa vence amanhã.",
+          "pergunta": "Como tratar o prazo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pressionar André por uma resposta imediata sobre ficar.",
+              "reacao": "Ele se afasta.",
+              "aderente": false,
+              "efeito": {
+                "andre": "saindo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Definir marcos claros em 30, 60 e 90 dias.",
+              "reacao": "As ações são mensuráveis.",
+              "aderente": true,
+              "efeito": {
+                "marcos": "ok",
+                "escada": "plano",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar o prazo em aberto para ele decidir sem pressão.",
+              "reacao": "A ansiedade cresce.",
+              "aderente": false,
+              "efeito": {
+                "marcos": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Desfecho.",
+      "pergunta": "Como encerrar?",
+      "ponte": {
+        "A": "André decide sair.",
+        "B": "André decide ficar.",
+        "C": "André decide sair em bons termos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Esquecer o caso depois que ele decidir, seja qual for.",
+          "reacao": "Outros talentos podem sair.",
+          "aderente": false,
+          "efeito": {
+            "retencao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Agradecer, registrar aprendizados e rever a retenção de talentos.",
+          "reacao": "A organização aprende.",
+          "aderente": true,
+          "efeito": {
+            "retencao": "ok",
+            "andre": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Comentar com a equipe que a decisão dele foi precipitada.",
+          "reacao": "Reputação prejudicada.",
+          "aderente": false,
+          "efeito": {
+            "andre": "saindo",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do trimestre. André decidiu, e a equipe observa para ver como a empresa reage.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esquecer o caso depois que ele decidir, seja qual for.",
+              "reacao": "Outros talentos podem sair.",
+              "aderente": false,
+              "efeito": {
+                "retencao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Agradecer, registrar aprendizados e rever a retenção de talentos.",
+              "reacao": "A organização aprende.",
+              "aderente": true,
+              "efeito": {
+                "retencao": "ok",
+                "andre": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comentar com a equipe que a decisão dele foi precipitada.",
+              "reacao": "Reputação prejudicada.",
+              "aderente": false,
+              "efeito": {
+                "andre": "saindo",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do trimestre. Outro bom analista começa a perguntar o que a empresa faz para reter gente.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esquecer o caso depois que ele decidir, seja qual for.",
+              "reacao": "Outros talentos podem sair.",
+              "aderente": false,
+              "efeito": {
+                "retencao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Agradecer, registrar aprendizados e rever a retenção de talentos.",
+              "reacao": "A organização aprende.",
+              "aderente": true,
+              "efeito": {
+                "retencao": "ok",
+                "andre": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comentar com a equipe que a decisão dele foi precipitada.",
+              "reacao": "Reputação prejudicada.",
+              "aderente": false,
+              "efeito": {
+                "andre": "saindo",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você escutou, propôs caminhos concretos e aprendeu com o caso.",
+    "medio": "Você tratou o caso, mas faltou aprofundar motivações.",
+    "baixo": "A reação foi reativa; reveja retenção e desenvolvimento."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-talento-quer-sair"
+}

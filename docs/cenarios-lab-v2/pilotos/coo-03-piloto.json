@@ -1,0 +1,654 @@
+{
+  "formato": 2,
+  "slug": "coo-03-piloto",
+  "area": "gestao",
+  "title": "Duas áreas, um recurso",
+  "tema": "Mediação e priorização",
+  "dificuldade": 2,
+  "visual": "Duas mãos disputando uma esfera luminosa que se divide ao meio; paleta quente e fria se encontrando.",
+  "intro": "Manutenção e Compras pedem o mesmo veículo no mesmo dia. Cada uma diz que o seu pedido é inadiável.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Dois pedidos, um veículo.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dar o veículo a quem pediu primeiro, pois é o critério mais simples.",
+          "reacao": "A outra área se sente injustiçada.",
+          "aderente": false,
+          "efeito": {
+            "esfera": "lado",
+            "areaB": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Entender a necessidade real e o impacto de cada pedido.",
+          "reacao": "Os fatos mostram que um deles é mais flexível.",
+          "aderente": true,
+          "efeito": {
+            "esfera": "inteira",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mandar as duas áreas resolverem entre si, sem interferir.",
+          "reacao": "O conflito escala.",
+          "aderente": false,
+          "efeito": {
+            "esfera": "rachada",
+            "areaA": "irritada",
+            "areaB": "irritada",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Alternativas.",
+      "pergunta": "Que solução propor?",
+      "ponte": {
+        "A": "As áreas se acusam mutuamente.",
+        "B": "Compras tem flexibilidade de horário.",
+        "C": "Cada área se fecha em sua posição."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dividir o uso em janelas e buscar alternativa para o excedente.",
+          "reacao": "As duas áreas conseguem atender.",
+          "aderente": true,
+          "efeito": {
+            "esfera": "dividida",
+            "areaA": "ok",
+            "areaB": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cancelar os dois pedidos até as áreas chegarem a um acordo.",
+          "reacao": "Todos perdem.",
+          "aderente": false,
+          "efeito": {
+            "esfera": "rachada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Decidir a favor da área com mais peso político na empresa.",
+          "reacao": "Gera ressentimento.",
+          "aderente": false,
+          "efeito": {
+            "esfera": "lado",
+            "areaB": "irritada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sala dos coordenadores. Os fatos mostram que Compras tem horário flexível.",
+          "pergunta": "Que solução propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dividir o uso do veículo em janelas e buscar alternativa para o que sobrar.",
+              "reacao": "As duas áreas conseguem atender.",
+              "aderente": true,
+              "efeito": {
+                "esfera": "dividida",
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cancelar os dois pedidos até as áreas chegarem a um acordo.",
+              "reacao": "Todos perdem o dia.",
+              "aderente": false,
+              "efeito": {
+                "esfera": "rachada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dar o veículo à área com mais peso político na empresa.",
+              "reacao": "O ressentimento fica para depois.",
+              "aderente": false,
+              "efeito": {
+                "esfera": "lado",
+                "areaB": "irritada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Pátio, 8h. Manutenção e Compras discutem diante do veículo parado.",
+          "pergunta": "Como destravar o impasse?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mandar os dois se acertarem e ir embora.",
+              "reacao": "O impasse continua e piora.",
+              "aderente": false,
+              "efeito": {
+                "esfera": "lado",
+                "areaA": "irritada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Entrar na discussão, ouvir cada lado e propor janelas de uso com apoio extra.",
+              "reacao": "As áreas se sentem ouvidas e há saída.",
+              "aderente": true,
+              "efeito": {
+                "esfera": "dividida",
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dar o veículo a quem estiver mais calmo, para encerrar a cena.",
+              "reacao": "Premia a calma, não a necessidade.",
+              "aderente": false,
+              "efeito": {
+                "esfera": "lado",
+                "areaB": "irritada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Regra para o futuro.",
+      "pergunta": "Como evitar que se repita?",
+      "ponte": {
+        "A": "A solução foi aceita.",
+        "B": "O clima ainda está tenso.",
+        "C": "Uma área reclama de perda."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Criar uma agenda compartilhada e critérios de prioridade.",
+          "reacao": "Os conflitos diminuem.",
+          "aderente": true,
+          "efeito": {
+            "agenda": "ok",
+            "esfera": "dividida",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ignorar, porque conflitos assim são raros e se resolvem sozinhos.",
+          "reacao": "Volta a acontecer.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Decidir caso a caso, conforme quem pedir com mais insistência.",
+          "reacao": "Cada conflito vira disputa.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sexta, 17h. A semana fechou sem conflitos.",
+          "pergunta": "Como evitar que se repita?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ignorar: conflitos assim são raros.",
+              "reacao": "Volta a acontecer.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Decidir caso a caso, conforme quem insistir mais.",
+              "reacao": "Cada caso vira disputa.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Criar uma agenda compartilhada e critérios de prioridade.",
+              "reacao": "Os conflitos diminuem.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Segunda, 9h. Compras ainda reclama da perda de ontem.",
+          "pergunta": "O que fazer com o clima?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mostrar os critérios usados e propor uma agenda compartilhada às duas áreas.",
+              "reacao": "A transparência desarma a queixa.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer que já passou e seguir em frente.",
+              "reacao": "A queixa fica sem resposta.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Compensar Compras com um favor fora da regra.",
+              "reacao": "A regra perde o valor.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Segunda, 9h. As duas áreas deixaram de se falar e o veículo está parado.",
+          "pergunta": "Por onde recomeçar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aguardar que as áreas se acertem sozinhas.",
+              "reacao": "O silêncio continua.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Impor uma escala de uso, sem ouvir ninguém.",
+              "reacao": "A imposição gera resistência.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reunir as duas, reconhecer o que falhou e construir juntos uma agenda e critérios.",
+              "reacao": "O diálogo reabre.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Exceção urgente.",
+      "pergunta": "Como tratar uma exceção?",
+      "ponte": {
+        "A": "A agenda funciona.",
+        "B": "A agenda tem resistência.",
+        "C": "Surge um pedido urgente."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Negar a exceção sem explicar, para não abrir precedente.",
+          "reacao": "Ruído e insatisfação.",
+          "aderente": false,
+          "efeito": {
+            "areaA": "irritada",
+            "areaB": "irritada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aplicar o critério combinado e avisar quem será afetado.",
+          "reacao": "A regra se legitima.",
+          "aderente": true,
+          "efeito": {
+            "areaA": "ok",
+            "areaB": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Abrir exceção para o colega de quem você é mais próximo.",
+          "reacao": "A regra perde valor.",
+          "aderente": false,
+          "efeito": {
+            "areaA": "irritada",
+            "areaB": "irritada",
+            "clima": "critico"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Quarta, 14h. A agenda funciona e chega um pedido urgente da diretoria.",
+          "pergunta": "Como tratar a exceção?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Negar a exceção sem explicar, para não abrir precedente.",
+              "reacao": "Gera ruído e insatisfação.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aplicar o critério combinado e avisar quem será afetado.",
+              "reacao": "A regra se legitima.",
+              "aderente": true,
+              "efeito": {
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Abrir exceção para o colega de quem você é mais próximo.",
+              "reacao": "A regra perde o valor.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Quarta, 14h. A agenda tem resistência e chega um pedido urgente.",
+          "pergunta": "Como tratar o pedido?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aprovar logo, para não gerar mais atrito com a diretoria.",
+              "reacao": "A regra é furada na primeira pressão.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Negar sem explicar.",
+              "reacao": "Aumenta o ruído.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar o critério, explicar à diretoria e avisar as áreas afetadas.",
+              "reacao": "A regra se sustenta e todos entendem.",
+              "aderente": true,
+              "efeito": {
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quarta, 14h. Sem agenda e sem critério, três pedidos urgentes chegam juntos.",
+          "pergunta": "O que fazer primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Listar os três pedidos com impacto e prazo e decidir com as áreas por um critério claro.",
+              "reacao": "Nasce o primeiro critério.",
+              "aderente": true,
+              "efeito": {
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Atender o de quem insistir mais.",
+              "reacao": "Vence quem pressiona mais.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Recusar todos até a situação se acalmar.",
+              "reacao": "Todos ficam sem resposta.",
+              "aderente": false,
+              "efeito": {
+                "areaA": "irritada",
+                "areaB": "irritada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Revisão.",
+      "pergunta": "Como encerrar?",
+      "ponte": {
+        "A": "Há bom clima.",
+        "B": "O sistema se firma.",
+        "C": "Ainda há ajustes."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Voltar ao método antigo, que cada área já sabia usar.",
+          "reacao": "Retorna o conflito.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar como está, já que a regra nova funcionou nesta vez.",
+          "reacao": "Problemas ficam acumulados.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Revisar a regra com as áreas e ajustar com a experiência.",
+          "reacao": "A regra evolui.",
+          "aderente": true,
+          "efeito": {
+            "agenda": "ok",
+            "esfera": "dividida",
+            "areaA": "ok",
+            "areaB": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Fim do mês. Há bom clima e um registro de uso.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Voltar ao método antigo, que cada área já sabia usar.",
+              "reacao": "O conflito retorna.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar como está, a regra funcionou desta vez.",
+              "reacao": "Os problemas se acumulam.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar a regra com as áreas e ajustar com a experiência.",
+              "reacao": "A regra evolui.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Fim do mês. O sistema se firmou, mas ainda há ajustes.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reunir as áreas para revisar a regra e registrar os ajustes.",
+              "reacao": "A regra amadurece com as áreas.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter tudo como está até alguém reclamar.",
+              "reacao": "Os ajustes ficam para a próxima crise.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Trocar a regra por outra, sem consultar ninguém.",
+              "reacao": "A nova regra nasce sem apoio.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. O conflito diminuiu, mas a confiança ainda é frágil.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dar o assunto por encerrado.",
+              "reacao": "A fragilidade fica escondida.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Revisar a regra com as áreas e marcar um novo acompanhamento.",
+              "reacao": "A confiança se reconstrói aos poucos.",
+              "aderente": true,
+              "efeito": {
+                "agenda": "ok",
+                "esfera": "dividida",
+                "areaA": "ok",
+                "areaB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Voltar ao método antigo para evitar novas discussões.",
+              "reacao": "O conflito antigo volta.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você mediou com fatos, critérios e foco na regra.",
+    "medio": "Você resolveu o caso, mas faltou consolidar regras.",
+    "baixo": "O conflito foi decidido por poder; reveja mediação e critérios."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-esfera-disputada"
+}

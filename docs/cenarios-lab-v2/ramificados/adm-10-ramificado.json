@@ -1,0 +1,502 @@
+{
+  "formato": 2,
+  "slug": "adm-10-ramificado",
+  "area": "gestao",
+  "title": "Cadastro duplicado",
+  "tema": "Qualidade de dados",
+  "dificuldade": 2,
+  "visual": "Dois cartões de cadastro idênticos que se sobrepõem; linhas de dados que se fundem com cuidado.",
+  "intro": "Você descobre vários cadastros duplicados de colaboradores no sistema, com informações ligeiramente diferentes.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "A descoberta.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ignorar, porque os duplicados não atrapalham o dia a dia.",
+          "reacao": "Os erros se propagam.",
+          "aderente": false,
+          "efeito": {
+            "responsavel": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Levantar os casos, identificar o registro correto e o impacto de cada.",
+          "reacao": "Você entende a extensão.",
+          "aderente": true,
+          "efeito": {
+            "cadastro": "",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apagar um dos dois registros logo para limpar a base.",
+          "reacao": "Perde-se histórico.",
+          "aderente": false,
+          "efeito": {
+            "cadastro": "apagado",
+            "historico": "perdido",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Tratamento.",
+      "pergunta": "Como tratar?",
+      "ponte": {
+        "A": "Há casos com documentos diferentes.",
+        "B": "Há 18 casos.",
+        "C": "Há casos com histórico de ponto."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Unificar todos de uma vez, sem validar caso a caso.",
+          "reacao": "Risco de perda de dados.",
+          "aderente": false,
+          "efeito": {
+            "cadastro": "apagado",
+            "historico": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir que cada colaborador corrija o próprio cadastro quando perceber o erro.",
+          "reacao": "Fora do fluxo.",
+          "aderente": false,
+          "efeito": {
+            "responsavel": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Validar com o responsável e unificar de forma controlada, com backup.",
+          "reacao": "Os dados ficam consistentes.",
+          "aderente": true,
+          "efeito": {
+            "cadastro": "unificado",
+            "historico": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de dados, 9h. Já são doze duplicados e um deles gerou um pagamento em dobro.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Unificar todos de uma vez, sem validar caso a caso.",
+              "reacao": "Risco de perda de dados.",
+              "aderente": false,
+              "efeito": {
+                "cadastro": "apagado",
+                "historico": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir que cada colaborador corrija o próprio cadastro quando perceber o erro.",
+              "reacao": "Fora do fluxo.",
+              "aderente": false,
+              "efeito": {
+                "responsavel": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Validar com o responsável e unificar de forma controlada, com backup.",
+              "reacao": "Os dados ficam consistentes.",
+              "aderente": true,
+              "efeito": {
+                "cadastro": "unificado",
+                "historico": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Divergência.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Há um caso divergente.",
+        "B": "Há um erro inesperado.",
+        "C": "A unificação começou."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ignorar o caso e deixar como está até alguém reclamar.",
+          "reacao": "Fica pendente.",
+          "aderente": false,
+          "efeito": {
+            "cadastro": "apagado",
+            "historico": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Parar, avaliar e consultar o responsável pelo sistema.",
+          "reacao": "O erro é evitado.",
+          "aderente": true,
+          "efeito": {
+            "responsavel": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Forçar a unificação no banco para resolver de vez o problema.",
+          "reacao": "Corrompe dados.",
+          "aderente": false,
+          "efeito": {
+            "cadastro": "apagado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de dados, 11h. Um dos casos tem dados diferentes nos dois cadastros e ninguém sabe qual vale.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ignorar o caso e deixar como está até alguém reclamar.",
+              "reacao": "Fica pendente.",
+              "aderente": false,
+              "efeito": {
+                "cadastro": "apagado",
+                "historico": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Parar, avaliar e consultar o responsável pelo sistema.",
+              "reacao": "O erro é evitado.",
+              "aderente": true,
+              "efeito": {
+                "responsavel": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Forçar a unificação no banco para resolver de vez o problema.",
+              "reacao": "Corrompe dados.",
+              "aderente": false,
+              "efeito": {
+                "cadastro": "apagado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de dados, 11h. Um caso unificado sem conferência trouxe de volta um endereço antigo.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ignorar o caso e deixar como está até alguém reclamar.",
+              "reacao": "Fica pendente.",
+              "aderente": false,
+              "efeito": {
+                "cadastro": "apagado",
+                "historico": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Parar, avaliar e consultar o responsável pelo sistema.",
+              "reacao": "O erro é evitado.",
+              "aderente": true,
+              "efeito": {
+                "responsavel": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Forçar a unificação no banco para resolver de vez o problema.",
+              "reacao": "Corrompe dados.",
+              "aderente": false,
+              "efeito": {
+                "cadastro": "apagado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Causa.",
+      "pergunta": "Como evitar duplicidades?",
+      "ponte": {
+        "A": "Houve aprendizado.",
+        "B": "O caso foi resolvido.",
+        "C": "Houve ajuste de sistema."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Bloquear novos cadastros até a base ficar limpa por completo.",
+          "reacao": "Atrapalha a operação.",
+          "aderente": false,
+          "efeito": {
+            "regra": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir mais cuidado a quem cadastra, sem mudar o sistema.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "regra": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Definir chave única, validação no cadastro e um responsável.",
+          "reacao": "As duplicidades diminuem.",
+          "aderente": true,
+          "efeito": {
+            "regra": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Tarde. A base está limpa, mas dois cadastros novos acabam de chegar duplicados.",
+          "pergunta": "Como evitar duplicidades?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Bloquear novos cadastros até a base ficar limpa por completo.",
+              "reacao": "Atrapalha a operação.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais cuidado a quem cadastra, sem mudar o sistema.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Definir chave única, validação no cadastro e um responsável.",
+              "reacao": "As duplicidades diminuem.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Tarde. O problema voltou e as áreas dizem que não sabem de quem é a responsabilidade.",
+          "pergunta": "Como evitar duplicidades?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Bloquear novos cadastros até a base ficar limpa por completo.",
+              "reacao": "Atrapalha a operação.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais cuidado a quem cadastra, sem mudar o sistema.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Definir chave única, validação no cadastro e um responsável.",
+              "reacao": "As duplicidades diminuem.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Registro.",
+      "pergunta": "Como encerrar?",
+      "ponte": {
+        "A": "Há trabalho contínuo.",
+        "B": "Os dados estão melhores.",
+        "C": "Os dados estão limpos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Documentar o que foi feito e avisar as áreas que usam os dados.",
+          "reacao": "A mudança é transparente.",
+          "aderente": true,
+          "efeito": {
+            "cadastro": "unificado",
+            "historico": "ok",
+            "regra": "ok",
+            "responsavel": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Apagar o histórico do caso para a base ficar limpa.",
+          "reacao": "Sem rastro.",
+          "aderente": false,
+          "efeito": {
+            "historico": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Não comunicar, já que o problema foi resolvido por dentro.",
+          "reacao": "Surpresas.",
+          "aderente": false,
+          "efeito": {
+            "responsavel": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do dia. Há dúvidas sobre o que foi alterado e quem precisa ser avisado.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Documentar o que foi feito e avisar as áreas que usam os dados.",
+              "reacao": "A mudança é transparente.",
+              "aderente": true,
+              "efeito": {
+                "cadastro": "unificado",
+                "historico": "ok",
+                "regra": "ok",
+                "responsavel": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apagar o histórico do caso para a base ficar limpa.",
+              "reacao": "Sem rastro.",
+              "aderente": false,
+              "efeito": {
+                "historico": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não comunicar, já que o problema foi resolvido por dentro.",
+              "reacao": "Surpresas.",
+              "aderente": false,
+              "efeito": {
+                "responsavel": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do dia. Três áreas descobriram a mudança sozinhas e cobram explicação.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Documentar o que foi feito e avisar as áreas que usam os dados.",
+              "reacao": "A mudança é transparente.",
+              "aderente": true,
+              "efeito": {
+                "cadastro": "unificado",
+                "historico": "ok",
+                "regra": "ok",
+                "responsavel": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apagar o histórico do caso para a base ficar limpa.",
+              "reacao": "Sem rastro.",
+              "aderente": false,
+              "efeito": {
+                "historico": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não comunicar, já que o problema foi resolvido por dentro.",
+              "reacao": "Surpresas.",
+              "aderente": false,
+              "efeito": {
+                "responsavel": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você tratou os dados com cuidado, validação e prevenção.",
+    "medio": "Você limpou, mas faltou prevenir ou comunicar.",
+    "baixo": "A limpeza foi arriscada; reveja cuidado com dados."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-cadastro-duplicado"
+}

@@ -1,0 +1,503 @@
+{
+  "formato": 2,
+  "slug": "adm-03-ramificado",
+  "area": "gestao",
+  "title": "A planilha enviada errada",
+  "tema": "Responsabilidade e correção",
+  "dificuldade": 2,
+  "visual": "Um e-mail que voa e se multiplica em cópias; um alerta aparecendo no canto da tela.",
+  "intro": "Você percebe que enviou a diretores uma planilha com um valor errado. A reunião é amanhã.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O erro descoberto.",
+      "pergunta": "O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Esperar uns dias para ver se alguém percebe o erro.",
+          "reacao": "Alguém percebe na reunião.",
+          "aderente": false,
+          "efeito": {
+            "envio": "espalhado",
+            "gestor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Avisar quem recebeu, corrigir e reenviar com a explicação.",
+          "reacao": "A correção é aceita.",
+          "aderente": true,
+          "efeito": {
+            "envio": "contido",
+            "aviso": "ok",
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Trocar o arquivo em silêncio no servidor para corrigir sem alarde.",
+          "reacao": "Quem leu o antigo fica confuso.",
+          "aderente": false,
+          "efeito": {
+            "envio": "espalhado",
+            "aviso": "atrasado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Impacto.",
+      "pergunta": "Como avaliar o impacto?",
+      "ponte": {
+        "A": "Um diretor já tinha usado o dado.",
+        "B": "Os diretores agradecem a rapidez.",
+        "C": "Você ainda não sabe quem leu."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Verificar quem usou o dado e orientar a atualização.",
+          "reacao": "O impacto é contido.",
+          "aderente": true,
+          "efeito": {
+            "envio": "contido",
+            "aviso": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Considerar que o impacto foi pequeno e não investigar.",
+          "reacao": "Decisões erradas.",
+          "aderente": false,
+          "efeito": {
+            "envio": "espalhado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que o erro veio da fonte dos dados, não de você.",
+          "reacao": "Desculpa fraca.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 9h. Um diretor já respondeu perguntando sobre o valor e o arquivo errado segue circulando.",
+          "pergunta": "Como avaliar o impacto?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Verificar quem usou o dado e orientar a atualização.",
+              "reacao": "O impacto é contido.",
+              "aderente": true,
+              "efeito": {
+                "envio": "contido",
+                "aviso": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Considerar que o impacto foi pequeno e não investigar.",
+              "reacao": "Decisões erradas.",
+              "aderente": false,
+              "efeito": {
+                "envio": "espalhado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que o erro veio da fonte dos dados, não de você.",
+              "reacao": "Desculpa fraca.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Causa.",
+      "pergunta": "Como identificar a causa?",
+      "ponte": {
+        "A": "O impacto foi pequeno.",
+        "B": "O impacto foi moderado.",
+        "C": "O impacto foi relevante."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Assumir que foi só distração e seguir em frente.",
+          "reacao": "Sem aprendizado.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Revisar o processo para achar onde o erro entrou.",
+          "reacao": "A origem aparece.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apontar o colega que mexeu na planilha por último.",
+          "reacao": "Injustiça.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 10h. O impacto ainda não está claro e a equipe começa a cochichar sobre quem errou.",
+          "pergunta": "Como identificar a causa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assumir que foi só distração e seguir em frente.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Revisar o processo para achar onde o erro entrou.",
+              "reacao": "A origem aparece.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apontar o colega que mexeu na planilha por último.",
+              "reacao": "Injustiça.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, 10h. Duas decisões foram tomadas com o valor errado e a equipe procura um culpado.",
+          "pergunta": "Como identificar a causa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assumir que foi só distração e seguir em frente.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Revisar o processo para achar onde o erro entrou.",
+              "reacao": "A origem aparece.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apontar o colega que mexeu na planilha por último.",
+              "reacao": "Injustiça.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Melhoria.",
+      "pergunta": "O que implantar?",
+      "ponte": {
+        "A": "A causa foi uma fórmula quebrada.",
+        "B": "A causa foi um dado desatualizado.",
+        "C": "A causa foi a falta de revisão."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Parar de enviar relatórios até ter certeza de que estão certos.",
+          "reacao": "Impraticável.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "aviso": "atrasado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Uma checagem simples antes do envio e segunda revisão nos críticos.",
+          "reacao": "O risco cai.",
+          "aderente": true,
+          "efeito": {
+            "conferencia": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Prometer mais atenção da próxima vez, sem mudar o processo.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim da manhã. A causa ainda está nebulosa e a diretoria quer uma resposta.",
+          "pergunta": "O que implantar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Parar de enviar relatórios até ter certeza de que estão certos.",
+              "reacao": "Impraticável.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "aviso": "atrasado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Uma checagem simples antes do envio e segunda revisão nos críticos.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Prometer mais atenção da próxima vez, sem mudar o processo.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim da manhã. Ninguém sabe onde o erro entrou e o clima azedou.",
+          "pergunta": "O que implantar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Parar de enviar relatórios até ter certeza de que estão certos.",
+              "reacao": "Impraticável.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "aviso": "atrasado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Uma checagem simples antes do envio e segunda revisão nos críticos.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Prometer mais atenção da próxima vez, sem mudar o processo.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Aprendizado.",
+      "pergunta": "Como compartilhar?",
+      "ponte": {
+        "A": "O processo ficou lento.",
+        "B": "O processo melhorou.",
+        "C": "O processo melhorou em parte."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Contar o caso à equipe como aprendizado, sem culpar.",
+          "reacao": "Todos reforçam o cuidado.",
+          "aderente": true,
+          "efeito": {
+            "conferencia": "ok",
+            "gestor": "ok",
+            "envio": "contido",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Guardar para si, já que o erro foi corrigido a tempo.",
+          "reacao": "Outros podem errar igual.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Seguir como se nada tivesse acontecido, para não expor o erro.",
+          "reacao": "Perde-se o aprendizado.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de equipe, 16h. O caso virou assunto de corredor e a conversa pode ir para o lado da culpa.",
+          "pergunta": "Como compartilhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contar o caso à equipe como aprendizado, sem culpar.",
+              "reacao": "Todos reforçam o cuidado.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "gestor": "ok",
+                "envio": "contido",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Guardar para si, já que o erro foi corrigido a tempo.",
+              "reacao": "Outros podem errar igual.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir como se nada tivesse acontecido, para não expor o erro.",
+              "reacao": "Perde-se o aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de equipe, 16h. O erro virou assunto proibido e outros já começaram a esconder os seus.",
+          "pergunta": "Como compartilhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contar o caso à equipe como aprendizado, sem culpar.",
+              "reacao": "Todos reforçam o cuidado.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "gestor": "ok",
+                "envio": "contido",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Guardar para si, já que o erro foi corrigido a tempo.",
+              "reacao": "Outros podem errar igual.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir como se nada tivesse acontecido, para não expor o erro.",
+              "reacao": "Perde-se o aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você assumiu o erro, corrigiu rápido e melhorou o processo.",
+    "medio": "Você corrigiu, mas faltou aprofundar causas.",
+    "baixo": "O erro foi acomodado; reveja transparência."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-planilha-errada"
+}

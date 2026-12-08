@@ -3,6 +3,8 @@
 // "mundo" em SVG fica em mundos.tsx. Pacote desconhecido cai no genérico: fundo escuro, legenda e
 // painel, nunca quebra.
 import { ESCRITORIO_GESTAO } from "@my-flux/shared";
+import { pacoteDeDecl } from "./declarativo";
+import { mundosDeclarativos } from "./mundos-decl";
 import type { EstadoDaCena } from "../fluxo";
 
 /** Ponto que a câmera centraliza (no viewBox 1600×900) e o zoom. */
@@ -215,10 +217,169 @@ export const escritorioGestao: PacoteDeCena = {
   }
 };
 
+/**
+ * "Dois chefes, duas urgências" (piloto da narrativa ramificada): o relógio disputado por dois ponteiros,
+ * os cartões de tarefa e os dois chefes. Os planos seguem a ordem das 5 perguntas do cenário.
+ */
+export const admDoisChefes: PacoteDeCena = {
+  id: "adm-dois-chefes",
+  planos: {
+    relogio: { cx: 800, cy: 300, escala: 1.9 },
+    chefes: { cx: 800, cy: 600, escala: 1.25 },
+    cartoes: { cx: 800, cy: 700, escala: 1.6 },
+    chefea: { cx: 250, cy: 600, escala: 2.2 },
+    canal: { cx: 800, cy: 790, escala: 1.9 }
+  },
+  estadoInicial: { ponteiros: "disputa", cartoes: "", chefeA: "", chefeB: "", clima: "tenso", canal: "" },
+  descrever: (e) =>
+    [
+      "Um relógio enorme com dois ponteiros, o azul de Paulo e o violeta de Renata, e a marca vermelha das 16 horas.",
+      e.ponteiros === "alinhados"
+        ? "Os dois ponteiros estão lado a lado, apontando o mesmo prazo."
+        : e.ponteiros === "domina"
+          ? "O ponteiro de Paulo domina o relógio e empurra o de Renata."
+          : "Os dois ponteiros disputam o mesmo relógio.",
+      e.cartoes === "fila"
+        ? "Os cartões de tarefa estão organizados em fila, com marca de conferido."
+        : e.cartoes === "rachados"
+          ? "Os cartões de tarefa estão rachados, com aviso de atenção."
+          : e.cartoes === "caindo"
+            ? "Os cartões de tarefa estão caindo, marcados com erro."
+            : "Os cartões de tarefa flutuam soltos.",
+      e.chefeA === "ok"
+        ? "Paulo está satisfeito."
+        : e.chefeA === "irritado"
+          ? "Paulo está irritado."
+          : "Paulo espera na sua mesa.",
+      e.chefeB === "ok"
+        ? "Renata está satisfeita."
+        : e.chefeB === "irritado"
+          ? "Renata está irritada."
+          : "Renata espera na sua mesa.",
+      e.canal === "ok" ? "Um canal único de pedidos está ativo." : ""
+    ]
+      .filter(Boolean)
+      .join(" "),
+  particulas: (e) => (e.clima === "critico" ? "brasas" : "poeira"),
+  indicadores: (e) => [
+    {
+      rotulo: "Clima",
+      valor: e.clima === "calmo" ? "Calmo" : e.clima === "critico" ? "Crítico" : "Tenso",
+      tom: e.clima === "calmo" ? "ok" : e.clima === "critico" ? "risco" : "atencao"
+    }
+  ]
+};
+
+const climaIndicador = (e: EstadoDaCena): IndicadorDoHud[] => [
+  {
+    rotulo: "Clima",
+    valor: e.clima === "calmo" ? "Calmo" : e.clima === "critico" ? "Crítico" : "Tenso",
+    tom: e.clima === "calmo" ? "ok" : e.clima === "critico" ? "risco" : "atencao"
+  }
+];
+
+/** "Duas áreas, um recurso" (piloto): a esfera luminosa (o veículo) disputada por Manutenção e Compras. */
+export const cooEsfera: PacoteDeCena = {
+  id: "coo-esfera-disputada",
+  planos: {
+    pedidos: { cx: 800, cy: 470, escala: 1.7 },
+    janelas: { cx: 800, cy: 450, escala: 2.2 },
+    agenda: { cx: 800, cy: 720, escala: 1.8 },
+    excecao: { cx: 1300, cy: 300, escala: 2.1 },
+    revisao: { cx: 800, cy: 450, escala: 1.15 }
+  },
+  estadoInicial: { esfera: "inteira", areaA: "", areaB: "", agenda: "", clima: "tenso" },
+  descrever: (e) =>
+    [
+      "Uma esfera luminosa com um veículo, disputada por duas mãos: a laranja da Manutenção e a azul de Compras.",
+      e.esfera === "dividida"
+        ? "A esfera se dividiu em duas metades, uma para cada área."
+        : e.esfera === "lado"
+          ? "A esfera ficou toda do lado da Manutenção."
+          : e.esfera === "rachada"
+            ? "A esfera está rachada, com sinal de erro."
+            : "As duas áreas empurram a esfera, cada uma para o seu lado.",
+      e.areaA === "irritada" ? "A Manutenção está irritada." : e.areaA === "ok" ? "A Manutenção está satisfeita." : "",
+      e.areaB === "irritada" ? "Compras está irritada." : e.areaB === "ok" ? "Compras está satisfeita." : "",
+      e.agenda === "ok" ? "Uma agenda compartilhada da semana está ativa." : ""
+    ]
+      .filter(Boolean)
+      .join(" "),
+  particulas: (e) => (e.esfera === "rachada" || e.clima === "critico" ? "faiscas" : "poeira"),
+  indicadores: climaIndicador
+};
+
+/** "Dois colegas, uma crise" (piloto): o redemoinho de duas cores sobre a mesa de mediação. */
+export const rhRedemoinho: PacoteDeCena = {
+  id: "rh-redemoinho",
+  planos: {
+    redemoinho: { cx: 800, cy: 380, escala: 1.5 },
+    mesa: { cx: 800, cy: 700, escala: 1.5 },
+    acordo: { cx: 800, cy: 640, escala: 1.5 },
+    equipe: { cx: 800, cy: 200, escala: 2 },
+    fecho: { cx: 800, cy: 420, escala: 1.2 }
+  },
+  estadoInicial: { redemoinho: "forte", mesa: "", colegaA: "", colegaB: "", equipe: "", clima: "tenso" },
+  descrever: (e) =>
+    [
+      "Um redemoinho de duas cores, a rosa de Rafael e a ciano de Camila, sobre a mesa de mediação.",
+      e.redemoinho === "calmo"
+        ? "O redemoinho desacelerou."
+        : e.redemoinho === "fio"
+          ? "As duas cores viraram um fio só."
+          : e.redemoinho === "volta"
+            ? "O redemoinho voltou, com um aro de alerta."
+            : "O redemoinho gira forte.",
+      e.mesa === "regras" ? "Sobre a mesa, as regras de respeito." : e.mesa === "acordo" ? "Sobre a mesa, o acordo assinado pelos dois." : "",
+      e.colegaA === "irritado" ? "Rafael está irritado." : e.colegaA === "ok" ? "Rafael está tranquilo." : "",
+      e.colegaB === "irritado" ? "Camila está irritada." : e.colegaB === "ok" ? "Camila está tranquila." : "",
+      e.equipe === "tensa" ? "A equipe, ao fundo, está tensa." : e.equipe === "ok" ? "A equipe, ao fundo, está tranquila." : ""
+    ]
+      .filter(Boolean)
+      .join(" "),
+  particulas: (e) => (e.redemoinho === "volta" || e.clima === "critico" ? "brasas" : "poeira"),
+  indicadores: climaIndicador
+};
+
+/** "Preventiva ou corretiva?" (piloto): o kanban em camadas com as OS, o diretor e a equipe. */
+export const supKanban: PacoteDeCena = {
+  id: "sup-kanban-3d",
+  planos: {
+    fila: { cx: 800, cy: 520, escala: 1.15 },
+    diretor: { cx: 1380, cy: 200, escala: 2.2 },
+    equipe: { cx: 800, cy: 900, escala: 1.6 },
+    emergencia: { cx: 580, cy: 500, escala: 1.4 },
+    registro: { cx: 1300, cy: 740, escala: 1.9 }
+  },
+  estadoInicial: { fila: "", emergencia: "", diretor: "", equipe: "", registro: "", clima: "tenso" },
+  descrever: (e) =>
+    [
+      "Um quadro kanban com três raias, crítica, urgente e preventiva, e dez ordens de serviço.",
+      e.fila === "ordenada"
+        ? "As ordens de serviço estão organizadas por raia, as críticas no alto."
+        : e.fila === "furada"
+          ? "Um cartão preventivo furou a fila e passou na frente das críticas."
+          : "As ordens de serviço estão espalhadas, fora das suas raias.",
+      e.emergencia === "sim" ? "Uma emergência acabou de cair no meio do quadro." : e.emergencia === "absorvida" ? "A emergência foi absorvida na fila." : "",
+      e.diretor === "irritado" ? "O diretor está irritado." : e.diretor === "ok" ? "O diretor aceitou o prazo." : "",
+      e.equipe === "cansada" ? "A equipe de quatro técnicos está cansada." : e.equipe === "ok" ? "A equipe de quatro técnicos está em bom ritmo." : "",
+      e.registro === "ok" ? "A fila de amanhã está ajustada e registrada." : ""
+    ]
+      .filter(Boolean)
+      .join(" "),
+  particulas: (e) => (e.clima === "critico" ? "brasas" : "poeira"),
+  indicadores: climaIndicador
+};
+
 const pacotes: Readonly<Record<string, PacoteDeCena>> = {
+  [cooEsfera.id]: cooEsfera,
+  [rhRedemoinho.id]: rhRedemoinho,
+  [supKanban.id]: supKanban,
+  [admDoisChefes.id]: admDoisChefes,
   [hospitalEnergia.id]: hospitalEnergia,
   [hospitalEscala.id]: hospitalEscala,
-  [escritorioGestao.id]: escritorioGestao
+  [escritorioGestao.id]: escritorioGestao,
+  ...Object.fromEntries(Object.values(mundosDeclarativos).map((m) => [m.id, pacoteDeDecl(m)]))
 };
 
 /** O pacote pelo id; desconhecido = genérico. */

@@ -14,7 +14,7 @@ conduzido pela IA continua no código, atrás de uma chave, para reverter.
 
 **Formato dos cenários.** O formato 1 é o dos 40 cenários de `docs/cenarios-lab/` (4 alternativas, cena
 animada, acontecimentos e resultados). O formato 2 é o dos 40 cenários de `docs/cenarios-lab-v2/` (3
-alternativas, 1 aderente por pergunta, ponte pela resposta anterior, encerramento por faixa de
+alternativas, no Palco animado do pacote de cena (a câmera e os objetos reagem ao tom da resposta), 1 aderente por pergunta, ponte pela resposta anterior, encerramento por faixa de
 aderentes; só cartão de texto). Uma trilha usa **um formato só**, o do ambiente: um cenário aprovado do
 outro formato **não é servido**. Por isso aprovar cenários do formato 2 não muda nada para os
 participantes até `LAB_TESTE_FORMATO=2` ser ligado (e voltar a `1` desfaz). No formato 2, a aderência

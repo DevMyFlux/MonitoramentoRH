@@ -1,0 +1,495 @@
+{
+  "formato": 2,
+  "slug": "coo-05-ramificado",
+  "area": "gestao",
+  "title": "Fechamento do mês",
+  "tema": "Carga de trabalho da equipe",
+  "dificuldade": 1,
+  "visual": "Ampulheta cheia de pequenos documentos; barras de carga por pessoa que sobem e mudam de cor.",
+  "intro": "Faltam quatro dias para o fechamento e a equipe está com 40% mais trabalho por afastamentos. Dois colaboradores já estão no limite.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Quadro de tarefas.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Mapear tarefas por prioridade e capacidade da equipe.",
+          "reacao": "Fica claro o que é crítico.",
+          "aderente": true,
+          "efeito": {
+            "carga": "equilibrada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir que todos se esforcem mais e fiquem até tarde.",
+          "reacao": "O cansaço aumenta.",
+          "aderente": false,
+          "efeito": {
+            "carga": "estourada",
+            "equipe": "cansada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dividir tudo igualmente, sem olhar a capacidade.",
+          "reacao": "Os já sobrecarregados afundam.",
+          "aderente": false,
+          "efeito": {
+            "carga": "estourada",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Prazos.",
+      "pergunta": "O que fazer com o que não é crítico?",
+      "ponte": {
+        "A": "Há 30% das tarefas não críticas.",
+        "B": "A pressão aumenta.",
+        "C": "A divisão uniforme gera reclamações."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Negociar prazo com os interessados e avisar o que será adiado.",
+          "reacao": "A carga cai para algo viável.",
+          "aderente": true,
+          "efeito": {
+            "prazos": "negociado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar o que não é crítico para depois, sem avisar os interessados.",
+          "reacao": "Surgem surpresas.",
+          "aderente": false,
+          "efeito": {
+            "prazos": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Tentar entregar tudo no prazo, mesmo com a equipe no limite.",
+          "reacao": "Cresce o risco de erros.",
+          "aderente": false,
+          "efeito": {
+            "carga": "estourada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, terça. Dois já estão no limite e o que não é crítico continua na fila.",
+          "pergunta": "O que fazer com o que não é crítico?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Negociar prazo com os interessados e avisar o que será adiado.",
+              "reacao": "A carga cai para algo viável.",
+              "aderente": true,
+              "efeito": {
+                "prazos": "negociado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar o que não é crítico para depois, sem avisar os interessados.",
+              "reacao": "Surgem surpresas.",
+              "aderente": false,
+              "efeito": {
+                "prazos": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Tentar entregar tudo no prazo, mesmo com a equipe no limite.",
+              "reacao": "Cresce o risco de erros.",
+              "aderente": false,
+              "efeito": {
+                "carga": "estourada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Quem está no limite.",
+      "pergunta": "Como apoiar?",
+      "ponte": {
+        "A": "A carga está viável.",
+        "B": "A equipe fez questão de ajudar.",
+        "C": "Alguns ainda estão no limite."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Redistribuir tarefas e ajudar nas mais difíceis.",
+          "reacao": "Eles sentem apoio.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "carga": "equilibrada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cobrar mais da equipe, o prazo é inegociável.",
+          "reacao": "Risco de afastamento.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que todo fechamento é assim mesmo.",
+          "reacao": "Desmotivação.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quarta, 17h. Duas pessoas estão pálidas diante das telas e o prazo não recua.",
+          "pergunta": "Como apoiar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Redistribuir tarefas e ajudar nas mais difíceis.",
+              "reacao": "Eles sentem apoio.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "carga": "equilibrada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cobrar mais da equipe, o prazo é inegociável.",
+              "reacao": "Risco de afastamento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que todo fechamento é assim mesmo.",
+              "reacao": "Desmotivação.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quarta, 17h. Uma pessoa foi ao médico e a carga dela caiu sobre os outros.",
+          "pergunta": "Como apoiar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Redistribuir tarefas e ajudar nas mais difíceis.",
+              "reacao": "Eles sentem apoio.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "carga": "equilibrada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cobrar mais da equipe, o prazo é inegociável.",
+              "reacao": "Risco de afastamento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que todo fechamento é assim mesmo.",
+              "reacao": "Desmotivação.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Erro no meio do caminho.",
+      "pergunta": "Como reagir?",
+      "ponte": {
+        "A": "O ritmo estabiliza.",
+        "B": "A equipe cumpre os prazos.",
+        "C": "Um erro aparece por cansaço."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Repreender o responsável em público para evitar repetição.",
+          "reacao": "Medo de errar.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Corrigir sem culpar e rever o processo e a conferência.",
+          "reacao": "O erro vira aprendizado.",
+          "aderente": true,
+          "efeito": {
+            "erro": "corrigido",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esconder o erro da diretoria para não comprometer a equipe.",
+          "reacao": "Aparece depois.",
+          "aderente": false,
+          "efeito": {
+            "erro": "escondido",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 11h. Um erro apareceu num lançamento e a equipe olha para você.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Repreender o responsável em público para evitar repetição.",
+              "reacao": "Medo de errar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir sem culpar e rever o processo e a conferência.",
+              "reacao": "O erro vira aprendizado.",
+              "aderente": true,
+              "efeito": {
+                "erro": "corrigido",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esconder o erro da diretoria para não comprometer a equipe.",
+              "reacao": "Aparece depois.",
+              "aderente": false,
+              "efeito": {
+                "erro": "escondido",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 11h. Outro erro aparece e ninguém quer ser o próximo a errar.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Repreender o responsável em público para evitar repetição.",
+              "reacao": "Medo de errar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir sem culpar e rever o processo e a conferência.",
+              "reacao": "O erro vira aprendizado.",
+              "aderente": true,
+              "efeito": {
+                "erro": "corrigido",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esconder o erro da diretoria para não comprometer a equipe.",
+              "reacao": "Aparece depois.",
+              "aderente": false,
+              "efeito": {
+                "erro": "escondido",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pós-fechamento.",
+      "pergunta": "Como encerrar?",
+      "ponte": {
+        "A": "Concluído com atraso mínimo.",
+        "B": "O fechamento é concluído.",
+        "C": "Concluído com sacrifício."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Reconhecer o esforço, compensar e planejar para evitar o gargalo.",
+          "reacao": "A equipe se sente valorizada.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "prazos": "negociado",
+            "carga": "equilibrada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Prometer folga e reconhecimento que você sabe que não conseguirá dar.",
+          "reacao": "Quebra de confiança.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Seguir adiante sem comentar, já que o mês terminou bem.",
+          "reacao": "Ressentimento.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Segunda, 9h. O mês fechou e a equipe espera um sinal seu.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reconhecer o esforço, compensar e planejar para evitar o gargalo.",
+              "reacao": "A equipe se sente valorizada.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "prazos": "negociado",
+                "carga": "equilibrada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer folga e reconhecimento que você sabe que não conseguirá dar.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir adiante sem comentar, já que o mês terminou bem.",
+              "reacao": "Ressentimento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Segunda, 9h. O mês fechou, mas a equipe está esgotada e há quem pense em sair.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reconhecer o esforço, compensar e planejar para evitar o gargalo.",
+              "reacao": "A equipe se sente valorizada.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "prazos": "negociado",
+                "carga": "equilibrada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer folga e reconhecimento que você sabe que não conseguirá dar.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir adiante sem comentar, já que o mês terminou bem.",
+              "reacao": "Ressentimento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você protegeu as pessoas e os prazos com planejamento e apoio.",
+    "medio": "Você entregou, com algum custo humano evitável.",
+    "baixo": "A entrega custou saúde da equipe; reveja priorização e apoio."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-fechamento-mes"
+}

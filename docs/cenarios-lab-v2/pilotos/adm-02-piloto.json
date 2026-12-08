@@ -1,0 +1,647 @@
+{
+  "formato": 2,
+  "slug": "adm-02-piloto",
+  "area": "gestao",
+  "title": "Dois chefes, duas urgências",
+  "tema": "Priorização e comunicação",
+  "dificuldade": 2,
+  "visual": "Dois ponteiros disputando o mesmo relógio; tarefas em cartões luminosos que se reorganizam.",
+  "intro": "Dois gestores pedem a você, ao mesmo tempo, relatórios diferentes para hoje às 16h. Você só consegue entregar um com qualidade.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Duas urgências, 14h.",
+      "pergunta": "O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Alinhar a urgência real de cada um e decidir com os dois.",
+          "reacao": "Surge uma prioridade clara.",
+          "aderente": true,
+          "efeito": {
+            "ponteiros": "alinhados",
+            "cartoes": "fila",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fazer os dois pela metade para não desagradar nenhum dos chefes.",
+          "reacao": "Qualidade ruim.",
+          "aderente": false,
+          "efeito": {
+            "cartoes": "rachados",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Escolher o pedido do chefe de quem você mais gosta, para evitar conflito.",
+          "reacao": "Injustiça.",
+          "aderente": false,
+          "efeito": {
+            "ponteiros": "domina",
+            "chefeB": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Negociação.",
+      "pergunta": "Como negociar?",
+      "ponte": {
+        "A": "Um dos prazos pode ser amanhã.",
+        "B": "Você não conseguiu falar com eles.",
+        "C": "Ambos insistem que é hoje."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Propor entrega parcial do segundo com prazo definido.",
+          "reacao": "Ambos aceitam.",
+          "aderente": true,
+          "efeito": {
+            "ponteiros": "alinhados",
+            "chefeA": "ok",
+            "chefeB": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir que a chefia imediata decida a prioridade, sem explicar o contexto.",
+          "reacao": "Confusão.",
+          "aderente": false,
+          "efeito": {
+            "chefeA": "",
+            "chefeB": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Prometer entregar os dois no prazo para ninguém ficar insatisfeito.",
+          "reacao": "Descumprimento.",
+          "aderente": false,
+          "efeito": {
+            "chefeA": "",
+            "chefeB": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sala de reunião, 14h40. Paulo e Renata ouvem, abertos.",
+          "pergunta": "Como negociar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Propor a entrega parcial de um relatório hoje e o restante com data fechada.",
+              "reacao": "Os dois aceitam, com a ressalva combinada.",
+              "aderente": true,
+              "efeito": {
+                "ponteiros": "alinhados",
+                "chefeA": "ok",
+                "chefeB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir que a chefia imediata decida a prioridade, sem explicar o contexto.",
+              "reacao": "Chega a decisão, mas sem o contexto.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "",
+                "chefeB": "irritado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Prometer entregar os dois no prazo para ninguém ficar insatisfeito.",
+              "reacao": "A promessa não cabe no relógio.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "",
+                "chefeB": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Corredor, 14h40. Paulo cruza os braços; Renata já escreveu duas vezes.",
+          "pergunta": "Como retomar a conversa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reconhecer a falha, mostrar a fila real e propor prazos separados a cada um.",
+              "reacao": "A fila real desarma a discussão.",
+              "aderente": true,
+              "efeito": {
+                "ponteiros": "alinhados",
+                "chefeA": "ok",
+                "chefeB": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir desculpas aos dois e prometer recuperar o tempo perdido até as 16h.",
+              "reacao": "A promessa aumenta a pressão.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "",
+                "chefeB": "irritado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Defender a decisão tomada e pedir que os chefes entendam.",
+              "reacao": "A defesa soa como desculpa.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "",
+                "chefeB": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Execução.",
+      "pergunta": "Como trabalhar?",
+      "ponte": {
+        "A": "O acordo está feito.",
+        "B": "Um deles se sente prejudicado.",
+        "C": "Há tensão entre os gestores."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pular a revisão dos dados para dar conta dos dois prazos.",
+          "reacao": "Erros passam.",
+          "aderente": false,
+          "efeito": {
+            "cartoes": "rachados",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Focar no principal, revisar dados e sinalizar riscos.",
+          "reacao": "A entrega sai com qualidade.",
+          "aderente": true,
+          "efeito": {
+            "cartoes": "fila",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Trabalhar quieto e só avisar os chefes se der problema.",
+          "reacao": "Surpresas.",
+          "aderente": false,
+          "efeito": {
+            "cartoes": "rachados",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Mesa, 15h. Os cartões estão em fila; o relógio ainda corre.",
+          "pergunta": "Como trabalhar até as 16h?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Focar no entregável principal, revisar os dados e avisar cedo qualquer risco.",
+              "reacao": "A entrega ganha qualidade e ninguém é surpreendido.",
+              "aderente": true,
+              "efeito": {
+                "cartoes": "fila",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Adiantar o segundo relatório e deixar a revisão do primeiro para o fim.",
+              "reacao": "A revisão fica para o último minuto.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "rachados",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Trabalhar em silêncio e só avisar os chefes se der problema.",
+              "reacao": "Os riscos aparecem tarde demais.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "rachados",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Mesa, 15h. Um dos chefes liga a cada dez minutos; os cartões se acumulam.",
+          "pergunta": "Como segurar a execução?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pular a revisão para dar conta dos dois prazos.",
+              "reacao": "Os erros passam sem ninguém ver.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "rachados",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Atender as ligações na hora e entregar o que der depois.",
+              "reacao": "O tempo de trabalho some nas ligações.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "rachados",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Combinar um horário de retorno aos chefes e proteger o tempo de revisão.",
+              "reacao": "A fila anda e os chefes sabem quando serão atendidos.",
+              "aderente": true,
+              "efeito": {
+                "cartoes": "fila",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, 15h20. Os dois chefes na porta; relatórios incompletos e o relógio apertando.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Parar, dizer o que dá para entregar com qualidade e renegociar o resto com os dois.",
+              "reacao": "A renegociação evita o pior e devolve o controle.",
+              "aderente": true,
+              "efeito": {
+                "cartoes": "fila",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Entregar tudo como está e avisar dos problemas depois.",
+              "reacao": "Os problemas chegam junto com a entrega.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "caindo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir ajuda a um colega sem explicar o que falta e seguir no mesmo ritmo.",
+              "reacao": "A ajuda sem contexto não resolve.",
+              "aderente": false,
+              "efeito": {
+                "cartoes": "caindo",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Comunicação.",
+      "pergunta": "Como entregar?",
+      "ponte": {
+        "A": "A entrega atrasou um pouco.",
+        "B": "A entrega saiu.",
+        "C": "A entrega saiu com ressalvas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Entregar com resumo, limitações e próximos passos.",
+          "reacao": "O gestor entende o que recebe.",
+          "aderente": true,
+          "efeito": {
+            "ponteiros": "alinhados",
+            "chefeA": "ok",
+            "chefeB": "ok"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Entregar culpando a pressão do prazo.",
+          "reacao": "Desgaste.",
+          "aderente": false,
+          "efeito": {
+            "chefeA": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Enviar o arquivo pronto, sem texto.",
+          "reacao": "Dúvidas posteriores.",
+          "aderente": false,
+          "efeito": {
+            "chefeA": "irritado",
+            "clima": "critico"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Entrega, 15h50. O principal está pronto e revisado.",
+          "pergunta": "Como entregar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar com um resumo, as limitações e os próximos passos.",
+              "reacao": "O gestor entende exatamente o que recebe.",
+              "aderente": true,
+              "efeito": {
+                "ponteiros": "alinhados",
+                "chefeA": "ok",
+                "chefeB": "ok"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar o arquivo pronto, sem texto.",
+              "reacao": "Ficam dúvidas que voltam depois.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Entregar dizendo que foi corrido, mas que está tudo bem.",
+              "reacao": "A fala não informa nada.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Entrega, 16h. Há uma ressalva nos dados e um chefe espera resposta.",
+          "pergunta": "Como entregar com a ressalva?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar sem mencionar a ressalva, para não gerar dúvida.",
+              "reacao": "A ressalva aparece depois, pior.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Entregar destacando a ressalva, o impacto e quando será corrigida.",
+              "reacao": "O chefe decide sabendo o que tem em mãos.",
+              "aderente": true,
+              "efeito": {
+                "ponteiros": "alinhados",
+                "chefeA": "ok",
+                "chefeB": "ok"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar o prazo apertado pela ressalva.",
+              "reacao": "O desgaste cresce.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Entrega, 16h10. Passou do prazo e um erro apareceu no segundo relatório.",
+          "pergunta": "Como assumir a entrega?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Culpar a pressão dos prazos e pedir compreensão.",
+              "reacao": "O desgaste só aumenta.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar uma versão corrigida de madrugada, sem avisar.",
+              "reacao": "A mudança silenciosa gera desconfiança.",
+              "aderente": false,
+              "efeito": {
+                "chefeA": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Assumir o erro, enviar a versão correta com data e explicar o que mudou.",
+              "reacao": "A transparência recupera parte da confiança.",
+              "aderente": true,
+              "efeito": {
+                "ponteiros": "alinhados",
+                "chefeA": "ok",
+                "chefeB": "ok"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prevenção.",
+      "pergunta": "O que propor?",
+      "ponte": {
+        "A": "Tudo foi entregue.",
+        "B": "Há aprendizado.",
+        "C": "Há pendências."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Seguir como está, o problema é raro.",
+          "reacao": "Repete.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Criar um canal único de pedidos com prazo e prioridade.",
+          "reacao": "Os conflitos diminuem.",
+          "aderente": true,
+          "efeito": {
+            "canal": "ok",
+            "cartoes": "fila",
+            "ponteiros": "alinhados",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reclamar com a diretoria dos gestores.",
+          "reacao": "Sem solução.",
+          "aderente": false,
+          "efeito": {
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Fim do dia, 17h. Os dois agradecem; a fila está clara.",
+          "pergunta": "O que propor para não repetir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir como está, o problema é raro.",
+              "reacao": "O problema volta no próximo mês.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reclamar com a diretoria dos gestores.",
+              "reacao": "A queixa não resolve nada.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Criar um canal único de pedidos, com prazo e prioridade.",
+              "reacao": "Os conflitos de prioridade diminuem.",
+              "aderente": true,
+              "efeito": {
+                "canal": "ok",
+                "cartoes": "fila",
+                "ponteiros": "alinhados",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Fim do dia, 17h. A tensão baixou, mas um chefe segue desconfiado.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Propor um canal único de pedidos e uma conversa curta com os dois sobre prazos.",
+              "reacao": "O canal e a conversa reconstroem a confiança.",
+              "aderente": true,
+              "efeito": {
+                "canal": "ok",
+                "cartoes": "fila",
+                "ponteiros": "alinhados",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir que os chefes se entendam sozinhos da próxima vez.",
+              "reacao": "O mesmo conflito volta, sem mediação.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Evitar atender pedidos diretos dos dois por um tempo.",
+              "reacao": "O afastamento piora o clima.",
+              "aderente": false,
+              "efeito": {
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do dia, 17h30. Dois chefes insatisfeitos e uma entrega com ressalvas.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esperar que as coisas se acalmem sozinhas.",
+              "reacao": "Nada muda sem uma conversa.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reunir os dois, assumir o que falhou e propor um canal único de pedidos com prioridade.",
+              "reacao": "Assumir e propor um fluxo reabre o diálogo.",
+              "aderente": true,
+              "efeito": {
+                "canal": "ok",
+                "cartoes": "fila",
+                "ponteiros": "alinhados",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir para sair do atendimento a esses dois chefes.",
+              "reacao": "O problema só muda de mãos.",
+              "aderente": false,
+              "efeito": {
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você priorizou com diálogo e criou um fluxo melhor.",
+    "medio": "Você entregou, com lacunas de comunicação.",
+    "baixo": "Você ficou refém das urgências; reveja alinhamento de prioridades."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-dois-chefes"
+}

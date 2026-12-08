@@ -1,0 +1,502 @@
+{
+  "formato": 2,
+  "slug": "adm-09-ramificado",
+  "area": "gestao",
+  "title": "O colega sobrecarregado",
+  "tema": "Colaboração",
+  "dificuldade": 1,
+  "visual": "Pilhas de papéis em 3D que crescem sobre uma mesa; mãos que ajudam e a pilha se divide.",
+  "intro": "Seu colega Paulo está atrasado nas tarefas e visivelmente exausto. Você tem alguma folga, mas também tem demandas.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "A mesa de Paulo.",
+      "pergunta": "O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fingir que não viu, para não se meter na vida do colega.",
+          "reacao": "Ele continua sozinho.",
+          "aderente": false,
+          "efeito": {
+            "colega": "cansado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Perguntar como ele está e como pode ajudar.",
+          "reacao": "Ele se abre.",
+          "aderente": true,
+          "efeito": {
+            "colega": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reclamar com o gestor que Paulo está atrasando a equipe.",
+          "reacao": "Quebra a confiança.",
+          "aderente": false,
+          "efeito": {
+            "colega": "cansado",
+            "gestor": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Ajuda.",
+      "pergunta": "Como ajudar?",
+      "ponte": {
+        "A": "Ele agradece mas recusa.",
+        "B": "Ele explica que há tarefas acumuladas.",
+        "C": "Ele pede ajuda com tarefas específicas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Assumir todas as tarefas dele e trabalhar além do horário para compensar.",
+          "reacao": "Você também se sobrecarrega.",
+          "aderente": false,
+          "efeito": {
+            "carga": "aumenta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Combinar quais tarefas assumir e avisar o gestor da redistribuição.",
+          "reacao": "A ajuda é transparente.",
+          "aderente": true,
+          "efeito": {
+            "carga": "dividida",
+            "ajuda": "ok",
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Assumir parte das tarefas em silêncio, sem avisar o gestor.",
+          "reacao": "Ninguém vê a sobrecarga real.",
+          "aderente": false,
+          "efeito": {
+            "ajuda": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 10h. Paulo ainda recusa ajuda e a pilha de pedidos já não cabe na mesa.",
+          "pergunta": "Como ajudar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assumir todas as tarefas dele e trabalhar além do horário para compensar.",
+              "reacao": "Você também se sobrecarrega.",
+              "aderente": false,
+              "efeito": {
+                "carga": "aumenta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Combinar quais tarefas assumir e avisar o gestor da redistribuição.",
+              "reacao": "A ajuda é transparente.",
+              "aderente": true,
+              "efeito": {
+                "carga": "dividida",
+                "ajuda": "ok",
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Assumir parte das tarefas em silêncio, sem avisar o gestor.",
+              "reacao": "Ninguém vê a sobrecarga real.",
+              "aderente": false,
+              "efeito": {
+                "ajuda": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Gestor.",
+      "pergunta": "Como conversar com o gestor?",
+      "ponte": {
+        "A": "O gestor quer entender o volume.",
+        "B": "O gestor entende a situação.",
+        "C": "O gestor pergunta o motivo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Reclamar da carga da equipe sem trazer nenhuma proposta.",
+          "reacao": "Sem solução.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dizer ao gestor que Paulo é lento e precisa melhorar.",
+          "reacao": "Injustiça.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar dados do volume e propor ajuste de prioridades.",
+          "reacao": "O gestor revê a distribuição.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "carga": "dividida",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do gestor, 14h. Você vai conversar com a pilha de Paulo ainda crescendo.",
+          "pergunta": "Como conversar com o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reclamar da carga da equipe sem trazer nenhuma proposta.",
+              "reacao": "Sem solução.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer ao gestor que Paulo é lento e precisa melhorar.",
+              "reacao": "Injustiça.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar dados do volume e propor ajuste de prioridades.",
+              "reacao": "O gestor revê a distribuição.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "carga": "dividida",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala do gestor, 14h. Paulo faltou hoje e a carga caiu toda em cima de você.",
+          "pergunta": "Como conversar com o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reclamar da carga da equipe sem trazer nenhuma proposta.",
+              "reacao": "Sem solução.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer ao gestor que Paulo é lento e precisa melhorar.",
+              "reacao": "Injustiça.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar dados do volume e propor ajuste de prioridades.",
+              "reacao": "O gestor revê a distribuição.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "carga": "dividida",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Nova rotina.",
+      "pergunta": "O que combinar?",
+      "ponte": {
+        "A": "O gestor pede um plano.",
+        "B": "O gestor pede mais tempo.",
+        "C": "O gestor ajusta a carga."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Seguir como está, pois cada um dá conta do seu trabalho.",
+          "reacao": "O ciclo volta.",
+          "aderente": false,
+          "efeito": {
+            "carga": "aumenta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Criar um quadro compartilhado de tarefas e revisão semanal.",
+          "reacao": "A carga fica visível.",
+          "aderente": true,
+          "efeito": {
+            "ajuda": "ok",
+            "carga": "dividida",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Cobrar mais de Paulo para ele reagir e entregar no prazo.",
+          "reacao": "Piora o cansaço.",
+          "aderente": false,
+          "efeito": {
+            "colega": "cansado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quarta, 17h. A redistribuição aliviou, mas ninguém sabe quem faz o quê.",
+          "pergunta": "O que combinar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir como está, pois cada um dá conta do seu trabalho.",
+              "reacao": "O ciclo volta.",
+              "aderente": false,
+              "efeito": {
+                "carga": "aumenta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criar um quadro compartilhado de tarefas e revisão semanal.",
+              "reacao": "A carga fica visível.",
+              "aderente": true,
+              "efeito": {
+                "ajuda": "ok",
+                "carga": "dividida",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar mais de Paulo para ele reagir e entregar no prazo.",
+              "reacao": "Piora o cansaço.",
+              "aderente": false,
+              "efeito": {
+                "colega": "cansado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quarta, 17h. Paulo está de novo atolado e o resto da equipe começa a reclamar.",
+          "pergunta": "O que combinar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir como está, pois cada um dá conta do seu trabalho.",
+              "reacao": "O ciclo volta.",
+              "aderente": false,
+              "efeito": {
+                "carga": "aumenta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criar um quadro compartilhado de tarefas e revisão semanal.",
+              "reacao": "A carga fica visível.",
+              "aderente": true,
+              "efeito": {
+                "ajuda": "ok",
+                "carga": "dividida",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar mais de Paulo para ele reagir e entregar no prazo.",
+              "reacao": "Piora o cansaço.",
+              "aderente": false,
+              "efeito": {
+                "colega": "cansado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Aprendizado.",
+      "pergunta": "O que fazer a seguir?",
+      "ponte": {
+        "A": "Há melhora gradual.",
+        "B": "A equipe respira.",
+        "C": "Há agradecimento."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Esquecer o caso, agora que a situação foi resolvida.",
+          "reacao": "O problema volta.",
+          "aderente": false,
+          "efeito": {
+            "carga": "aumenta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Manter o hábito de checar a carga da equipe com frequência.",
+          "reacao": "A colaboração vira hábito.",
+          "aderente": true,
+          "efeito": {
+            "colega": "ok",
+            "ajuda": "ok",
+            "carga": "dividida",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Cobrar reciprocidade de Paulo quando for sua vez de precisar.",
+          "reacao": "Desgasta.",
+          "aderente": false,
+          "efeito": {
+            "colega": "cansado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Duas semanas depois. As coisas melhoraram, mas o aperto pode voltar.",
+          "pergunta": "O que fazer a seguir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esquecer o caso, agora que a situação foi resolvida.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "carga": "aumenta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter o hábito de checar a carga da equipe com frequência.",
+              "reacao": "A colaboração vira hábito.",
+              "aderente": true,
+              "efeito": {
+                "colega": "ok",
+                "ajuda": "ok",
+                "carga": "dividida",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar reciprocidade de Paulo quando for sua vez de precisar.",
+              "reacao": "Desgasta.",
+              "aderente": false,
+              "efeito": {
+                "colega": "cansado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Duas semanas depois. Paulo pede afastamento e a equipe está no limite.",
+          "pergunta": "O que fazer a seguir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esquecer o caso, agora que a situação foi resolvida.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "carga": "aumenta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter o hábito de checar a carga da equipe com frequência.",
+              "reacao": "A colaboração vira hábito.",
+              "aderente": true,
+              "efeito": {
+                "colega": "ok",
+                "ajuda": "ok",
+                "carga": "dividida",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar reciprocidade de Paulo quando for sua vez de precisar.",
+              "reacao": "Desgasta.",
+              "aderente": false,
+              "efeito": {
+                "colega": "cansado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você ajudou com transparência e fortaleceu a equipe.",
+    "medio": "Você ajudou, mas faltou levar o tema à gestão.",
+    "baixo": "A sobrecarga ficou escondida; reveja colaboração e transparência."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-colega-sobrecarregado"
+}

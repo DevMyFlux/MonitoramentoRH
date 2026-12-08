@@ -1,0 +1,668 @@
+{
+  "formato": 2,
+  "slug": "sup-05-piloto",
+  "area": "manutencao",
+  "title": "Preventiva ou corretiva?",
+  "tema": "Priorização",
+  "dificuldade": 2,
+  "visual": "Quadro Kanban em camadas 3D com cartões que sobem e descem; cores por urgência.",
+  "intro": "Chegam 14 ordens de serviço em uma manhã, entre corretivas urgentes, preventivas vencendo e pedidos de diretoria. A equipe tem quatro técnicos.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Catorze ordens de serviço, uma manhã.",
+      "pergunta": "Como priorizar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Classificar por risco ao paciente e à operação, depois por prazo.",
+          "reacao": "A fila ganha lógica clara.",
+          "aderente": true,
+          "efeito": {
+            "fila": "ordenada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Atender por ordem de chegada, que é o critério mais justo e simples.",
+          "reacao": "Uma OS crítica espera atrás de uma trivial.",
+          "aderente": false,
+          "efeito": {
+            "fila": "",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Atender primeiro quem mais pressiona e cobra pelo telefone.",
+          "reacao": "Os mais barulhentos passam na frente.",
+          "aderente": false,
+          "efeito": {
+            "fila": "furada",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pedido de diretoria.",
+      "pergunta": "Como tratar o pedido do diretor?",
+      "ponte": {
+        "A": "Há duas OS críticas e uma equipe só.",
+        "B": "A ordem de chegada trouxe uma crítica em atraso.",
+        "C": "O diretor liga pedindo prioridade ao seu pedido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Passar o pedido do diretor na frente da fila sem avaliar.",
+          "reacao": "Uma crítica fica pendente.",
+          "aderente": false,
+          "efeito": {
+            "fila": "furada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Explicar os critérios, mostrar a fila e propor prazo realista.",
+          "reacao": "O diretor entende e aceita.",
+          "aderente": true,
+          "efeito": {
+            "diretor": "ok",
+            "fila": "ordenada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Negar o pedido do diretor sem dar nenhuma justificativa.",
+          "reacao": "O relacionamento se desgasta.",
+          "aderente": false,
+          "efeito": {
+            "diretor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Sala de controle, 10h. A fila tem lógica e o diretor liga pedindo prioridade.",
+          "pergunta": "Como tratar o pedido do diretor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Passar o pedido na frente da fila, sem avaliar.",
+              "reacao": "Uma OS crítica fica pendente.",
+              "aderente": false,
+              "efeito": {
+                "fila": "furada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Explicar os critérios, mostrar a fila e propor um prazo realista.",
+              "reacao": "O diretor entende e aceita.",
+              "aderente": true,
+              "efeito": {
+                "diretor": "ok",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Negar o pedido sem dar nenhuma justificativa.",
+              "reacao": "O relacionamento se desgasta.",
+              "aderente": false,
+              "efeito": {
+                "diretor": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Sala de controle, 10h. Uma OS crítica atrasou e o diretor liga pedindo prioridade.",
+          "pergunta": "Como tratar o pedido do diretor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mostrar a OS crítica atrasada, explicar o critério de risco e combinar o prazo do pedido.",
+              "reacao": "O diretor enxerga o risco e negocia.",
+              "aderente": true,
+              "efeito": {
+                "diretor": "ok",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Colocar o pedido na frente e torcer para a crítica esperar.",
+              "reacao": "A crítica atrasa ainda mais.",
+              "aderente": false,
+              "efeito": {
+                "diretor": "irritado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que a fila é da equipe e que ele aguarde.",
+              "reacao": "O diretor se sente ignorado.",
+              "aderente": false,
+              "efeito": {
+                "diretor": "irritado",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Equipe no limite.",
+      "pergunta": "Como alocar a equipe?",
+      "ponte": {
+        "A": "A fila está desorganizada.",
+        "B": "O diretor aceitou o prazo.",
+        "C": "Você tem mais OS do que pessoas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Distribuir por competência e pedir apoio externo ao excedente.",
+          "reacao": "A capacidade se ajusta à demanda.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "fila": "ordenada",
+            "clima": "calmo",
+            "emergencia": "sim"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir hora extra a todos da equipe até a fila zerar, sem limite.",
+          "reacao": "O cansaço aumenta o risco.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso",
+            "emergencia": "sim"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reduzir a qualidade do serviço para entregar tudo no prazo.",
+          "reacao": "Retrabalho nos dias seguintes.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso",
+            "emergencia": "sim"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Oficina, 11h. A fila anda, mas há mais OS do que pessoas.",
+          "pergunta": "Como alocar a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir hora extra a todos até a fila zerar.",
+              "reacao": "O cansaço aumenta o risco.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reduzir a qualidade do serviço para entregar tudo.",
+              "reacao": "O retrabalho vem nos dias seguintes.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Distribuir por competência e pedir apoio externo para o excedente.",
+              "reacao": "A capacidade se ajusta à demanda.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo",
+                "emergencia": "sim"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Oficina, 11h. O diretor aceitou o prazo, mas a equipe já está cansada.",
+          "pergunta": "Como alocar a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Redistribuir por competência, dar pausas e pedir apoio externo ao excedente.",
+              "reacao": "O ritmo se sustenta com segurança.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter o ritmo e cobrar foco de todos.",
+              "reacao": "O erro fica mais provável.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir hora extra a todos, sem limite.",
+              "reacao": "A exaustão cobra seu preço.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso",
+                "emergencia": "sim"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Oficina, 11h. Duas OS críticas seguem abertas e dois técnicos estão no limite.",
+          "pergunta": "O que fazer agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir mais ritmo e que ninguém pare.",
+              "reacao": "O limite vira erro.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Priorizar as críticas com os técnicos mais descansados e acionar apoio externo para o resto.",
+              "reacao": "O risco é tratado com quem pode.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo",
+                "emergencia": "sim"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reduzir a qualidade para fechar mais rápido.",
+              "reacao": "O retrabalho aparece.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico",
+                "emergencia": "sim"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Imprevisto no meio do dia.",
+      "pergunta": "Surge uma nova emergência. E agora?",
+      "ponte": {
+        "A": "Com apoio, a fila anda.",
+        "B": "O cansaço gera um erro de execução.",
+        "C": "A equipe mantém o ritmo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ignorar a nova emergência até terminar a fila atual.",
+          "reacao": "O risco cresce.",
+          "aderente": false,
+          "efeito": {
+            "emergencia": "sim",
+            "fila": "furada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Parar tudo para atender só a emergência, sem reavaliar a fila.",
+          "reacao": "As demais ficam sem comunicação.",
+          "aderente": false,
+          "efeito": {
+            "emergencia": "sim",
+            "fila": "furada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reavaliar a fila e avisar o impacto aos solicitantes afetados.",
+          "reacao": "Todos entendem a mudança.",
+          "aderente": true,
+          "efeito": {
+            "emergencia": "absorvida",
+            "fila": "ordenada",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Oficina, 14h. Uma nova emergência entra com a fila sob controle.",
+          "pergunta": "E agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ignorar a emergência até terminar a fila.",
+              "reacao": "O risco cresce.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Parar tudo para atender só a emergência.",
+              "reacao": "As demais ficam sem comunicação.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reavaliar a fila e avisar o impacto aos solicitantes afetados.",
+              "reacao": "Todos entendem a mudança.",
+              "aderente": true,
+              "efeito": {
+                "emergencia": "absorvida",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Oficina, 14h. Uma nova emergência entra e um técnico acabou de errar uma execução.",
+          "pergunta": "O que fazer primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mandar o mesmo técnico corrigir logo, para ganhar tempo.",
+              "reacao": "O cansaço repete o erro.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Trocar o técnico na emergência, tratar o erro e reavaliar a fila avisando os afetados.",
+              "reacao": "O erro é contido e a fila se reorganiza.",
+              "aderente": true,
+              "efeito": {
+                "emergencia": "absorvida",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ignorar o erro agora e tratar depois.",
+              "reacao": "O erro cresce em silêncio.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Oficina, 14h. A emergência chega com a fila já atrasada e todos tensos.",
+          "pergunta": "Como decidir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Atender só a emergência e deixar o resto sem aviso.",
+              "reacao": "Os demais solicitantes ficam no escuro.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar a emergência até limpar a fila.",
+              "reacao": "O risco da emergência cresce.",
+              "aderente": false,
+              "efeito": {
+                "emergencia": "sim",
+                "fila": "furada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Parar, reavaliar a fila com a equipe e avisar quem será afetado e por quanto tempo.",
+              "reacao": "A equipe volta a ter um plano.",
+              "aderente": true,
+              "efeito": {
+                "emergencia": "absorvida",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fim do expediente.",
+      "pergunta": "O que fazer ao final do dia?",
+      "ponte": {
+        "A": "O dia termina com atrasos e reclamações.",
+        "B": "O dia termina com pendências claras.",
+        "C": "O dia termina com a fila sob controle."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ficar até tarde resolvendo tudo sozinho para zerar a fila.",
+          "reacao": "Exaustão e pontos cegos.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Registrar o que foi feito e deixar a fila ajustada para amanhã.",
+          "reacao": "O dia seguinte começa organizado.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "equipe": "ok",
+            "fila": "ordenada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ir embora no horário e ver amanhã o que sobrou na fila.",
+          "reacao": "O dia seguinte começa no escuro.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "favoravel": {
+          "cena": "Fim do expediente, 17h30. A fila está sob controle.",
+          "pergunta": "O que fazer ao final do dia?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar o que foi feito e deixar a fila ajustada para amanhã.",
+              "reacao": "O dia seguinte começa organizado.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ficar até tarde para zerar a fila sozinho.",
+              "reacao": "Exaustão e pontos cegos.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ir embora no horário e ver amanhã o que sobrou.",
+              "reacao": "O dia seguinte começa no escuro.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "tenso": {
+          "cena": "Fim do expediente, 17h30. O dia termina com pendências claras.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ir embora e ver amanhã.",
+              "reacao": "As pendências somem de vista.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar as pendências, avisar os solicitantes e ajustar a fila de amanhã.",
+              "reacao": "Ninguém é pego de surpresa.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ficar até tarde sozinho para zerar tudo.",
+              "reacao": "Exaustão e pontos cegos.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do expediente, 17h30. O dia termina com atrasos e reclamações.",
+          "pergunta": "Como encerrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esperar que amanhã seja melhor.",
+              "reacao": "As reclamações crescem.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ficar até de madrugada para zerar a fila.",
+              "reacao": "A exaustão cobra seu preço.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar tudo, avisar os solicitantes e propor à gestão reforço e revisão dos critérios.",
+              "reacao": "Os atrasos viram aprendizado e plano.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "equipe": "ok",
+                "fila": "ordenada",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você priorizou por risco e comunicou com clareza.",
+    "medio": "Você organizou parte da demanda; reveja critérios e comunicação.",
+    "baixo": "A fila foi guiada por pressão; reveja critérios objetivos."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-kanban-3d"
+}

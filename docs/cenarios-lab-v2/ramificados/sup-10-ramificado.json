@@ -1,0 +1,491 @@
+{
+  "formato": 2,
+  "slug": "sup-10-ramificado",
+  "area": "manutencao",
+  "title": "Feriado com baixa",
+  "tema": "Escala e ausências",
+  "dificuldade": 1,
+  "visual": "Calendário com dias acendendo e apagando; avatares em um painel de escala que trocam de lugar com animação suave.",
+  "intro": "No feriado prolongado, três técnicos faltam por atestado e a cobertura mínima corre risco. A operação precisa seguir.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Escala furada.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Levantar a cobertura mínima e quem está disponível dentro das regras.",
+          "reacao": "O tamanho do buraco fica claro.",
+          "aderente": true,
+          "efeito": {
+            "escala": "parcial",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Assumir tudo você mesmo e dispensar a convocação da equipe.",
+          "reacao": "Você vira gargalo.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Convocar quem for respondendo primeiro, sem checar a cobertura.",
+          "reacao": "A distribuição fica injusta.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Convocação.",
+      "pergunta": "Como convocar?",
+      "ponte": {
+        "A": "O buraco é de dois turnos.",
+        "B": "Você tem poucos disponíveis.",
+        "C": "Alguns ficam sobrecarregados."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Impor a escala do feriado sem consultar ninguém da equipe.",
+          "reacao": "Reclamações e risco trabalhista.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir favor pessoal aos mais próximos, sem registrar as horas.",
+          "reacao": "Cria-se um passivo.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Chamar voluntários com compensação clara e respeitar a lei.",
+          "reacao": "Dois aceitam e o clima se mantém.",
+          "aderente": true,
+          "efeito": {
+            "escala": "coberta",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de escala, 15h. O buraco é maior do que parecia e a equipe resiste a uma convocação.",
+          "pergunta": "Como convocar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Impor a escala do feriado sem consultar ninguém da equipe.",
+              "reacao": "Reclamações e risco trabalhista.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir favor pessoal aos mais próximos, sem registrar as horas.",
+              "reacao": "Cria-se um passivo.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Chamar voluntários com compensação clara e respeitar a lei.",
+              "reacao": "Dois aceitam e o clima se mantém.",
+              "aderente": true,
+              "efeito": {
+                "escala": "coberta",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Turno descoberto.",
+      "pergunta": "Como cobrir o resto?",
+      "ponte": {
+        "A": "Sem acordo, continua faltando.",
+        "B": "A cobertura quase fecha.",
+        "C": "Com voluntários, falta um turno."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Seguir o mesmo plano de sempre, ignorando o que sobrou.",
+          "reacao": "Serviços importantes ficam esquecidos.",
+          "aderente": false,
+          "efeito": {
+            "turno": "vazio",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar o turno vazio, já que é feriado e a demanda tende a ser menor.",
+          "reacao": "Um alarme fica sem resposta.",
+          "aderente": false,
+          "efeito": {
+            "turno": "vazio",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Priorizar os serviços críticos e reprogramar os não essenciais.",
+          "reacao": "A operação segue com risco controlado.",
+          "aderente": true,
+          "efeito": {
+            "turno": "critico",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 20h. Ainda há um turno a descoberto e a demanda do feriado é incerta.",
+          "pergunta": "Como cobrir o resto?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir o mesmo plano de sempre, ignorando o que sobrou.",
+              "reacao": "Serviços importantes ficam esquecidos.",
+              "aderente": false,
+              "efeito": {
+                "turno": "vazio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar o turno vazio, já que é feriado e a demanda tende a ser menor.",
+              "reacao": "Um alarme fica sem resposta.",
+              "aderente": false,
+              "efeito": {
+                "turno": "vazio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Priorizar os serviços críticos e reprogramar os não essenciais.",
+              "reacao": "A operação segue com risco controlado.",
+              "aderente": true,
+              "efeito": {
+                "turno": "critico",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 20h. Dois voluntários desistiram e a cobertura mínima voltou a ficar em risco.",
+          "pergunta": "Como cobrir o resto?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir o mesmo plano de sempre, ignorando o que sobrou.",
+              "reacao": "Serviços importantes ficam esquecidos.",
+              "aderente": false,
+              "efeito": {
+                "turno": "vazio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar o turno vazio, já que é feriado e a demanda tende a ser menor.",
+              "reacao": "Um alarme fica sem resposta.",
+              "aderente": false,
+              "efeito": {
+                "turno": "vazio",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Priorizar os serviços críticos e reprogramar os não essenciais.",
+              "reacao": "A operação segue com risco controlado.",
+              "aderente": true,
+              "efeito": {
+                "turno": "critico",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Meio do feriado.",
+      "pergunta": "Como cuidar da equipe?",
+      "ponte": {
+        "A": "Há cansaço acumulado.",
+        "B": "Há reclamações pontuais.",
+        "C": "O feriado corre bem."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Acompanhar o cansaço, ajustar pausas e agradecer o esforço.",
+          "reacao": "A equipe se sente reconhecida.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ignorar o cansaço para não perder o ritmo do plantão.",
+          "reacao": "Cresce o risco de erro.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Cobrar mais produtividade de quem está presente para compensar a baixa.",
+          "reacao": "A tensão aumenta.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sábado, 14h. A equipe presente está no segundo dia sem folga.",
+          "pergunta": "Como cuidar da equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar o cansaço, ajustar pausas e agradecer o esforço.",
+              "reacao": "A equipe se sente reconhecida.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar o cansaço para não perder o ritmo do plantão.",
+              "reacao": "Cresce o risco de erro.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar mais produtividade de quem está presente para compensar a baixa.",
+              "reacao": "A tensão aumenta.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sábado, 14h. Um técnico quase errou uma manobra por cansaço.",
+          "pergunta": "Como cuidar da equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar o cansaço, ajustar pausas e agradecer o esforço.",
+              "reacao": "A equipe se sente reconhecida.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar o cansaço para não perder o ritmo do plantão.",
+              "reacao": "Cresce o risco de erro.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cobrar mais produtividade de quem está presente para compensar a baixa.",
+              "reacao": "A tensão aumenta.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pós-feriado.",
+      "pergunta": "O que fazer ao final?",
+      "ponte": {
+        "A": "O feriado termina.",
+        "B": "Houve pontos de atenção.",
+        "C": "Foi superado com ajuda."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fechar o registro, compensar as horas e planejar os próximos feriados.",
+          "reacao": "A próxima vez será mais fácil.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "escala": "coberta",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Esquecer o assunto, já que o feriado passou sem problemas graves.",
+          "reacao": "O problema se repete.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reclamar das ausências em público, na reunião da equipe.",
+          "reacao": "A confiança se desfaz.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Terça, 9h. O feriado passou e o próximo já está no calendário.",
+          "pergunta": "O que fazer ao final?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Fechar o registro, compensar as horas e planejar os próximos feriados.",
+              "reacao": "A próxima vez será mais fácil.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "escala": "coberta",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esquecer o assunto, já que o feriado passou sem problemas graves.",
+              "reacao": "O problema se repete.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reclamar das ausências em público, na reunião da equipe.",
+              "reacao": "A confiança se desfaz.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Terça, 9h. A equipe volta esgotada e as horas compensadas ainda não estão registradas.",
+          "pergunta": "O que fazer ao final?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Fechar o registro, compensar as horas e planejar os próximos feriados.",
+              "reacao": "A próxima vez será mais fácil.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "escala": "coberta",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esquecer o assunto, já que o feriado passou sem problemas graves.",
+              "reacao": "O problema se repete.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reclamar das ausências em público, na reunião da equipe.",
+              "reacao": "A confiança se desfaz.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você garantiu cobertura com justiça e cuidado com a equipe.",
+    "medio": "Você segurou a operação, mas deixou pontos de justiça e prevenção.",
+    "baixo": "A operação ficou à mercê do improviso; reveja planejamento de contingência."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-feriado-baixa"
+}

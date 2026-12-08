@@ -1,0 +1,491 @@
+{
+  "formato": 2,
+  "slug": "rh-09-ramificado",
+  "area": "rh",
+  "title": "A pesquisa de clima",
+  "tema": "Clima organizacional",
+  "dificuldade": 1,
+  "visual": "Termômetro 3D com camadas por área; mapa de calor que muda a cada resultado.",
+  "intro": "A pesquisa de clima mostra queda forte na confiança na liderança em uma das áreas. A diretoria pede ação.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Resultados.",
+      "pergunta": "Como interpretar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Atribuir à insatisfação geral com a empresa e não aprofundar.",
+          "reacao": "Perde-se a causa.",
+          "aderente": false,
+          "efeito": {
+            "pesquisa": "diluida",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Culpar o gestor da área pelo resultado ruim da pesquisa.",
+          "reacao": "Conclusão precipitada.",
+          "aderente": false,
+          "efeito": {
+            "pesquisa": "culpa",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Analisar por área e comentários antes de concluir.",
+          "reacao": "Surge um padrão claro.",
+          "aderente": true,
+          "efeito": {
+            "pesquisa": "padrao",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Devolutiva.",
+      "pergunta": "Como devolver?",
+      "ponte": {
+        "A": "O padrão mostra sobrecarga.",
+        "B": "O padrão mostra mudanças mal conduzidas.",
+        "C": "O padrão mostra falta de comunicação."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Divulgar o ranking de gestores para estimular a melhoria.",
+          "reacao": "Cria medo.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "receosa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Apresentar resultados à área e ouvir a visão deles.",
+          "reacao": "A equipe se sente ouvida.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ocultar os números ruins e divulgar só os pontos positivos.",
+          "reacao": "A desconfiança aumenta.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "receosa",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala da diretoria, 10h. Há pressão para mostrar quem são os piores gestores.",
+          "pergunta": "Como devolver?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Divulgar o ranking de gestores para estimular a melhoria.",
+              "reacao": "Cria medo.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apresentar resultados à área e ouvir a visão deles.",
+              "reacao": "A equipe se sente ouvida.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ocultar os números ruins e divulgar só os pontos positivos.",
+              "reacao": "A desconfiança aumenta.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Plano.",
+      "pergunta": "Como montar o plano?",
+      "ponte": {
+        "A": "A equipe se divide.",
+        "B": "A equipe sugere ações.",
+        "C": "A equipe fica cética."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Definir poucas ações concretas, com responsáveis e prazos.",
+          "reacao": "O plano é crível.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Não fazer plano, porque os resultados já são conhecidos.",
+          "reacao": "A pesquisa perde sentido.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Fazer um plano extenso com muitas ações para todas as áreas.",
+          "reacao": "Ninguém acompanha.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala da área, 14h. A equipe ouviu os números e ficou calada, esperando ver se algo muda.",
+          "pergunta": "Como montar o plano?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir poucas ações concretas, com responsáveis e prazos.",
+              "reacao": "O plano é crível.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não fazer plano, porque os resultados já são conhecidos.",
+              "reacao": "A pesquisa perde sentido.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fazer um plano extenso com muitas ações para todas as áreas.",
+              "reacao": "Ninguém acompanha.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala da área, 14h. A equipe diz que já fez pesquisa antes e nada mudou.",
+          "pergunta": "Como montar o plano?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir poucas ações concretas, com responsáveis e prazos.",
+              "reacao": "O plano é crível.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não fazer plano, porque os resultados já são conhecidos.",
+              "reacao": "A pesquisa perde sentido.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fazer um plano extenso com muitas ações para todas as áreas.",
+              "reacao": "Ninguém acompanha.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Execução.",
+      "pergunta": "Como acompanhar?",
+      "ponte": {
+        "A": "O plano avança.",
+        "B": "O plano tem resistência.",
+        "C": "O plano atrasa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Comunicar o progresso e ajustar com a equipe.",
+          "reacao": "A confiança volta.",
+          "aderente": true,
+          "efeito": {
+            "progresso": "ok",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Prometer melhorias à equipe e depois deixar de acompanhar.",
+          "reacao": "Descrédito.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "receosa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Só reportar o andamento ao fim do ano, junto com o balanço.",
+          "reacao": "A equipe esquece a pesquisa.",
+          "aderente": false,
+          "efeito": {
+            "progresso": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Dois meses depois. As primeiras ações saíram do papel, mas poucos sabem.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Comunicar o progresso e ajustar com a equipe.",
+              "reacao": "A confiança volta.",
+              "aderente": true,
+              "efeito": {
+                "progresso": "ok",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer melhorias à equipe e depois deixar de acompanhar.",
+              "reacao": "Descrédito.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Só reportar o andamento ao fim do ano, junto com o balanço.",
+              "reacao": "A equipe esquece a pesquisa.",
+              "aderente": false,
+              "efeito": {
+                "progresso": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Dois meses depois. A equipe nem lembra das ações prometidas.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Comunicar o progresso e ajustar com a equipe.",
+              "reacao": "A confiança volta.",
+              "aderente": true,
+              "efeito": {
+                "progresso": "ok",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer melhorias à equipe e depois deixar de acompanhar.",
+              "reacao": "Descrédito.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Só reportar o andamento ao fim do ano, junto com o balanço.",
+              "reacao": "A equipe esquece a pesquisa.",
+              "aderente": false,
+              "efeito": {
+                "progresso": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Nova medição.",
+      "pergunta": "Como medir o efeito?",
+      "ponte": {
+        "A": "Há melhora.",
+        "B": "Há estagnação.",
+        "C": "Há melhora parcial."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Não medir o efeito, pois a percepção da equipe já basta.",
+          "reacao": "Sem aprendizado.",
+          "aderente": false,
+          "efeito": {
+            "pulso": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fazer uma pulsação curta e comparar com a pesquisa anterior.",
+          "reacao": "O efeito é medido e comunicado.",
+          "aderente": true,
+          "efeito": {
+            "pulso": "ok",
+            "pesquisa": "melhorou",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esperar a próxima pesquisa anual para ver se melhorou.",
+          "reacao": "Demora.",
+          "aderente": false,
+          "efeito": {
+            "pulso": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Seis meses depois. A diretoria quer saber se a confiança melhorou.",
+          "pergunta": "Como medir o efeito?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Não medir o efeito, pois a percepção da equipe já basta.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "pulso": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer uma pulsação curta e comparar com a pesquisa anterior.",
+              "reacao": "O efeito é medido e comunicado.",
+              "aderente": true,
+              "efeito": {
+                "pulso": "ok",
+                "pesquisa": "melhorou",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esperar a próxima pesquisa anual para ver se melhorou.",
+              "reacao": "Demora.",
+              "aderente": false,
+              "efeito": {
+                "pulso": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Seis meses depois. A área perdeu mais dois colaboradores e a diretoria pede explicações.",
+          "pergunta": "Como medir o efeito?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Não medir o efeito, pois a percepção da equipe já basta.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "pulso": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer uma pulsação curta e comparar com a pesquisa anterior.",
+              "reacao": "O efeito é medido e comunicado.",
+              "aderente": true,
+              "efeito": {
+                "pulso": "ok",
+                "pesquisa": "melhorou",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esperar a próxima pesquisa anual para ver se melhorou.",
+              "reacao": "Demora.",
+              "aderente": false,
+              "efeito": {
+                "pulso": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você transformou dados em ação com escuta e acompanhamento.",
+    "medio": "Você agiu, mas faltou constância.",
+    "baixo": "A pesquisa não virou ação; reveja devolutiva e plano."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-pesquisa-clima"
+}

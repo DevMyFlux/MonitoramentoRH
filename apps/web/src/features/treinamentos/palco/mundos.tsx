@@ -2,8 +2,14 @@
 // Recebem o estado da cena (comandos já aplicados) e se o movimento está reduzido; a câmera, as
 // partículas, a vinheta e o HUD ficam no Palco. Cores: tinta e esmeralda da marca; âmbar e vermelho
 // só para atenção e risco, sempre acompanhados de texto no painel e na descrição da cena.
+import { MundoDeclarativo } from "./mundo-declarativo";
+import { mundosDeclarativos } from "./mundos-decl";
 import { useId } from "react";
 import type { EstadoDaCena } from "../fluxo";
+import { MundoAdmDoisChefes } from "./mundo-adm-dois-chefes";
+import { MundoCooEsfera } from "./mundo-coo-esfera";
+import { MundoRhRedemoinho } from "./mundo-rh-redemoinho";
+import { MundoSupKanban } from "./mundo-sup-kanban";
 import { MundoEscritorioGestao } from "./mundo-escritorio";
 
 type PropsDoMundo = { estado: EstadoDaCena; reduzido: boolean };
@@ -493,5 +499,13 @@ export function MundoDoPacote({ pacote, estado, reduzido }: PropsDoMundo & { pac
     return <MundoHospitalEscala estado={estado} reduzido={reduzido} />;
   if (pacote === "escritorio-gestao")
     return <MundoEscritorioGestao estado={estado} reduzido={reduzido} />;
+  if (pacote === "adm-dois-chefes")
+    return <MundoAdmDoisChefes estado={estado} reduzido={reduzido} />;
+  if (pacote === "coo-esfera-disputada")
+    return <MundoCooEsfera estado={estado} reduzido={reduzido} />;
+  if (pacote === "rh-redemoinho") return <MundoRhRedemoinho estado={estado} reduzido={reduzido} />;
+  if (pacote === "sup-kanban-3d") return <MundoSupKanban estado={estado} reduzido={reduzido} />;
+  const decl = mundosDeclarativos[pacote];
+  if (decl) return <MundoDeclarativo decl={decl} estado={estado} reduzido={reduzido} />;
   return <MundoGenerico />;
 }

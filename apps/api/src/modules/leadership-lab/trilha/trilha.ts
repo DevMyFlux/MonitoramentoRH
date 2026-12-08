@@ -38,6 +38,7 @@ import {
   publicoPelasRegras,
   type RegraDePublico,
   ponteDaProximaV2,
+  proximaPerguntaV2,
   reacaoDaAlternativa,
   reacaoV2,
   takenFromPicks,
@@ -111,9 +112,14 @@ const formatoDoConteudo = (conteudo: Prisma.JsonValue): 1 | 2 =>
     : 1;
 
 /** A reação da alternativa escolhida, pelo formato do cenário. */
-function reacaoDe(c: ConteudoDeCenario, perguntaId: string, alternativa: number): TreinoBeat {
+function reacaoDe(
+  c: ConteudoDeCenario,
+  perguntaId: string,
+  alternativa: number,
+  anteriores: Record<string, number> = {}
+): TreinoBeat {
   return c.formato === 2
-    ? reacaoV2(c.cenario, perguntaId, alternativa)
+    ? reacaoV2(c.cenario, perguntaId, alternativa, anteriores)
     : reacaoDaAlternativa(c.cenario, perguntaId, alternativa);
 }
 
@@ -634,7 +640,7 @@ export class TrilhaDeCenarios {
         respostas: atual.respostas.map((r) => ({
           perguntaId: r.perguntaId,
           alternativa: r.alternativa,
-          reacao: reacaoDe(conteudo, r.perguntaId, r.alternativa)
+          reacao: reacaoDe(conteudo, r.perguntaId, r.alternativa, escolhas)
         }))
       }
     };
@@ -673,9 +679,10 @@ export class TrilhaDeCenarios {
     if (tentativa.status !== "em_andamento")
       throw new HttpError(409, "LAB_CENARIO_ENCERRADO", "Este cenário já foi concluído.");
 
+    const anteriores = Object.fromEntries(tentativa.respostas.map((r) => [r.perguntaId, r.alternativa]));
     let reacao;
     try {
-      reacao = reacaoDe(cenario, perguntaId, alternativa);
+      reacao = reacaoDe(cenario, perguntaId, alternativa, anteriores);
     } catch (erro) {
       if (erro instanceof TreinoErroDoMotor)
         throw new HttpError(400, "LAB_ESCOLHA_INVALIDA", "Pergunta ou alternativa inexistente.");
@@ -718,7 +725,10 @@ export class TrilhaDeCenarios {
       reacao,
       respondidas,
       ...(cenario.formato === 2
-        ? { ponteDaProxima: ponteDaProximaV2(cenario.cenario, perguntaId, alternativa) }
+        ? {
+            ponteDaProxima: ponteDaProximaV2(cenario.cenario, perguntaId, alternativa, anteriores),
+            proximaPergunta: proximaPerguntaV2(cenario.cenario, perguntaId, alternativa, anteriores)
+          }
         : {})
     };
   }
@@ -832,7 +842,7 @@ export class TrilhaDeCenarios {
             decisoes: true,
             desfecho: true,
             cenarioVersao: { select: { numero: true, conteudo: true } },
-            respostas: { select: { tempoMs: true } }
+            respostas: { select: { tempoMs: true, perguntaId: true, alternativa: true } }
           }
         }
       }
@@ -848,7 +858,10 @@ export class TrilhaDeCenarios {
     let formato2 = false;
     const origem: { slug: string; versao: number }[] = [];
     for (const c of sessao.cenarios) {
-      const cenario = leituraDoCenario(cenarioDe(c.cenarioVersao.conteudo));
+      const cenario = leituraDoCenario(
+        cenarioDe(c.cenarioVersao.conteudo),
+        Object.fromEntries(c.respostas.map((r) => [r.perguntaId, r.alternativa]))
+      );
       experimental ||= cenario.exemplo;
       formato2 ||= cenario.formato === 2;
       origem.push({ slug: cenario.slug, versao: c.cenarioVersao.numero });
@@ -976,7 +989,10 @@ export class TrilhaDeCenarios {
       sugestoes: r.sugestoes as string[],
       cenarios: sessao.cenarios.map((c) => {
         const conteudo = cenarioDe(c.cenarioVersao.conteudo);
-        const cenario = leituraDoCenario(conteudo);
+        const escolhasDoCenario = Object.fromEntries(
+          c.respostas.map((r) => [r.perguntaId, r.alternativa])
+        );
+        const cenario = leituraDoCenario(conteudo, escolhasDoCenario);
         const decisoes = (c.decisoes ?? {}) as Record<string, boolean>;
         return {
           ordem: c.ordem,
@@ -999,7 +1015,7 @@ export class TrilhaDeCenarios {
               prompt: pergunta?.prompt ?? "",
               alternativa: resp.alternativa,
               texto: pergunta?.alternatives[resp.alternativa]?.text ?? "",
-              reacao: reacaoDe(conteudo, resp.perguntaId, resp.alternativa),
+              reacao: reacaoDe(conteudo, resp.perguntaId, resp.alternativa, escolhasDoCenario),
               tempoMs: resp.tempoMs
             };
           }),

@@ -1,0 +1,494 @@
+{
+  "formato": 2,
+  "slug": "adm-01-ramificado",
+  "area": "gestao",
+  "title": "Documento vencido",
+  "tema": "Conformidade documental",
+  "dificuldade": 3,
+  "visual": "Pasta digital com etiquetas que mudam de verde para vermelho conforme o prazo; selos de validade em contagem.",
+  "intro": "Ao revisar os cadastros, você percebe que o ASO de seis colaboradores vence na próxima semana, e dois já venceram.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Painel de documentos.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Atualizar as datas do cadastro conforme o que os gestores disseram.",
+          "reacao": "É uma fraude documental.",
+          "aderente": false,
+          "efeito": {
+            "docs": "adulterado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Listar quem venceu e quem vence e avisar gestores e saúde ocupacional.",
+          "reacao": "O risco fica visível.",
+          "aderente": true,
+          "efeito": {
+            "docs": "listados",
+            "gestores": "avisados",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Tratar todos os vencimentos juntos na próxima revisão, já agendada.",
+          "reacao": "O risco cresce.",
+          "aderente": false,
+          "efeito": {
+            "alertas": "sem",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Escala em andamento.",
+      "pergunta": "O que fazer com os vencidos?",
+      "ponte": {
+        "A": "Sem aviso, a escala segue normal.",
+        "B": "Os gestores foram avisados.",
+        "C": "Um gestor reage com irritação."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir agendamento urgente e restringir atividades conforme a regra.",
+          "reacao": "A conformidade é restabelecida.",
+          "aderente": true,
+          "efeito": {
+            "docs": "agendados",
+            "gestores": "avisados",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Afastar da escala quem está vencido, avisando só a saúde ocupacional.",
+          "reacao": "Conflito e desinformação.",
+          "aderente": false,
+          "efeito": {
+            "gestores": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Manter os vencidos na escala até o exame, já marcado para a semana.",
+          "reacao": "Risco de autuação.",
+          "aderente": false,
+          "efeito": {
+            "alertas": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Escala, 10h. Os gestores seguem sem saber quem está vencido e a escala corre.",
+          "pergunta": "Como lidar com os vencidos agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir agendamento urgente e restringir atividades conforme a regra.",
+              "reacao": "A conformidade é restabelecida.",
+              "aderente": true,
+              "efeito": {
+                "docs": "agendados",
+                "gestores": "avisados",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Afastar da escala quem está vencido, avisando só a saúde ocupacional.",
+              "reacao": "Conflito e desinformação.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter os vencidos na escala até o exame, já marcado para a semana.",
+              "reacao": "Risco de autuação.",
+              "aderente": false,
+              "efeito": {
+                "alertas": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Comunicação.",
+      "pergunta": "Como falar com os colaboradores?",
+      "ponte": {
+        "A": "Os exames estão agendados.",
+        "B": "Há resistência dos colaboradores.",
+        "C": "Há atrasos no agendamento."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Mandar uma mensagem curta só com o aviso de que o exame venceu.",
+          "reacao": "Surgem dúvidas.",
+          "aderente": false,
+          "efeito": {
+            "colab": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Lembrar que o prazo do exame é responsabilidade de cada colaborador.",
+          "reacao": "Gera atrito.",
+          "aderente": false,
+          "efeito": {
+            "colab": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Explicar o motivo, a data e o impacto de forma simples.",
+          "reacao": "Eles colaboram.",
+          "aderente": true,
+          "efeito": {
+            "colab": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de descanso, 11h. Os colaboradores já ouviram rumores sobre os exames.",
+          "pergunta": "Como falar com os colaboradores?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mandar uma mensagem curta só com o aviso de que o exame venceu.",
+              "reacao": "Surgem dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "colab": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Lembrar que o prazo do exame é responsabilidade de cada colaborador.",
+              "reacao": "Gera atrito.",
+              "aderente": false,
+              "efeito": {
+                "colab": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar o motivo, a data e o impacto de forma simples.",
+              "reacao": "Eles colaboram.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de descanso, 11h. Um grupo reclama que ninguém explicou nada e os vencidos continuam na escala.",
+          "pergunta": "Como falar com os colaboradores?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mandar uma mensagem curta só com o aviso de que o exame venceu.",
+              "reacao": "Surgem dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "colab": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Lembrar que o prazo do exame é responsabilidade de cada colaborador.",
+              "reacao": "Gera atrito.",
+              "aderente": false,
+              "efeito": {
+                "colab": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar o motivo, a data e o impacto de forma simples.",
+              "reacao": "Eles colaboram.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Controle.",
+      "pergunta": "Como evitar que se repita?",
+      "ponte": {
+        "A": "Faltam dois exames.",
+        "B": "Surge um novo vencimento.",
+        "C": "Os exames estão sendo feitos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que cada gestor controle os vencimentos do seu jeito.",
+          "reacao": "Falta padrão.",
+          "aderente": false,
+          "efeito": {
+            "alertas": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Criar alertas de 60, 30 e 15 dias, com responsável definido.",
+          "reacao": "Os vencimentos passam a ser previstos.",
+          "aderente": true,
+          "efeito": {
+            "alertas": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reforçar com a equipe a importância de lembrar dos prazos dos exames.",
+          "reacao": "O problema volta.",
+          "aderente": false,
+          "efeito": {
+            "alertas": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim da tarde. Os exames andam, mas ninguém assumiu o controle dos prazos.",
+          "pergunta": "Como evitar que se repita?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que cada gestor controle os vencimentos do seu jeito.",
+              "reacao": "Falta padrão.",
+              "aderente": false,
+              "efeito": {
+                "alertas": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criar alertas de 60, 30 e 15 dias, com responsável definido.",
+              "reacao": "Os vencimentos passam a ser previstos.",
+              "aderente": true,
+              "efeito": {
+                "alertas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reforçar com a equipe a importância de lembrar dos prazos dos exames.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "alertas": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim da tarde. A equipe está cansada de apagar incêndio e um novo vencimento acabou de aparecer.",
+          "pergunta": "Como evitar que se repita?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que cada gestor controle os vencimentos do seu jeito.",
+              "reacao": "Falta padrão.",
+              "aderente": false,
+              "efeito": {
+                "alertas": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criar alertas de 60, 30 e 15 dias, com responsável definido.",
+              "reacao": "Os vencimentos passam a ser previstos.",
+              "aderente": true,
+              "efeito": {
+                "alertas": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reforçar com a equipe a importância de lembrar dos prazos dos exames.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "alertas": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Registro.",
+      "pergunta": "Como finalizar?",
+      "ponte": {
+        "A": "Há uma auditoria à vista.",
+        "B": "Tudo está regularizado.",
+        "C": "Há pendências."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar as ações e guardar a evidência para auditoria.",
+          "reacao": "Tudo comprovável.",
+          "aderente": true,
+          "efeito": {
+            "docs": "regular",
+            "colab": "ok",
+            "alertas": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Tratar por mensagens entre os gestores, sem abrir registro formal.",
+          "reacao": "Sem prova.",
+          "aderente": false,
+          "efeito": {
+            "gestores": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reorganizar o histórico antigo apagando registros duplicados e vencidos.",
+          "reacao": "Fraude.",
+          "aderente": false,
+          "efeito": {
+            "docs": "adulterado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de fechamento. Há pendências abertas e a auditoria pode chegar a qualquer hora.",
+          "pergunta": "Como finalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar as ações e guardar a evidência para auditoria.",
+              "reacao": "Tudo comprovável.",
+              "aderente": true,
+              "efeito": {
+                "docs": "regular",
+                "colab": "ok",
+                "alertas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar por mensagens entre os gestores, sem abrir registro formal.",
+              "reacao": "Sem prova.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reorganizar o histórico antigo apagando registros duplicados e vencidos.",
+              "reacao": "Fraude.",
+              "aderente": false,
+              "efeito": {
+                "docs": "adulterado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de fechamento. A auditoria bate à porta e o histórico está incompleto.",
+          "pergunta": "Como finalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar as ações e guardar a evidência para auditoria.",
+              "reacao": "Tudo comprovável.",
+              "aderente": true,
+              "efeito": {
+                "docs": "regular",
+                "colab": "ok",
+                "alertas": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar por mensagens entre os gestores, sem abrir registro formal.",
+              "reacao": "Sem prova.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reorganizar o histórico antigo apagando registros duplicados e vencidos.",
+              "reacao": "Fraude.",
+              "aderente": false,
+              "efeito": {
+                "docs": "adulterado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você agiu cedo, comunicou e deixou controle e evidência.",
+    "medio": "Você regularizou, com falhas de prevenção.",
+    "baixo": "O risco foi acomodado; reveja integridade e alertas."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-documento-vencido"
+}

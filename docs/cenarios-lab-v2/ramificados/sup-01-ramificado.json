@@ -1,0 +1,499 @@
+{
+  "formato": 2,
+  "slug": "sup-01-ramificado",
+  "area": "manutencao",
+  "title": "Madrugada sem gelo",
+  "tema": "Decisão sob pressão",
+  "dificuldade": 3,
+  "visual": "Corredor hospitalar noturno, luz azul-fria que vira âmbar com o alerta; câmera lenta aproximando-se do painel do chiller; HUD com temperatura subindo.",
+  "intro": "São 3h12. O chiller que atende a UTI e o centro cirúrgico dispara alarme de alta temperatura. Você é o supervisor de plantão e a equipe tem apenas dois técnicos.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Painel piscando em vermelho.",
+      "pergunta": "Qual é sua primeira ação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Acionar o protocolo: avisar enfermagem da UTI e gerência, depois enviar um técnico.",
+          "reacao": "A UTI se prepara e a gerência acompanha. O diagnóstico começa 6 minutos depois.",
+          "aderente": true,
+          "efeito": {
+            "uti": "ok",
+            "gerencia": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Reiniciar o chiller remotamente e esperar alguns minutos para ver se normaliza.",
+          "reacao": "O chiller reinicia, mas a causa continua escondida e o alarme volta.",
+          "aderente": false,
+          "efeito": {
+            "chiller": "reiniciado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ir direto à casa de máquinas para diagnosticar logo e ganhar tempo.",
+          "reacao": "Você ganha informação, mas ninguém sabe onde você está nem o que acontece.",
+          "aderente": false,
+          "efeito": {
+            "gerencia": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Compressor aquecendo.",
+      "pergunta": "O que fazer com a carga térmica?",
+      "ponte": {
+        "A": "Com a UTI avisada, o técnico chega e encontra o compressor em falha.",
+        "B": "O equipamento volta a alarmar e a temperatura sobe mais rápido.",
+        "C": "Sozinho na casa de máquinas, você percebe que o rádio está sem sinal."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Desligar o chiller principal para proteger o equipamento da falha.",
+          "reacao": "O equipamento se salva, mas áreas ficam sem climatização de surpresa.",
+          "aderente": false,
+          "efeito": {
+            "chiller": "desligado",
+            "uti": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Manter tudo ligado e seguir acompanhando a temperatura por mais alguns minutos.",
+          "reacao": "A temperatura cruza o limite crítico.",
+          "aderente": false,
+          "efeito": {
+            "temp": "limite",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir à coordenação clínica reduzir a carga e acionar o chiller reserva.",
+          "reacao": "A carga cai, o reserva assume parcialmente e o risco diminui.",
+          "aderente": true,
+          "efeito": {
+            "temp": "baixa",
+            "chiller": "reserva",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Casa de máquinas, 3h30. O compressor está quente e o alarme não para.",
+          "pergunta": "O que fazer com a carga térmica?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Desligar o chiller principal para proteger o equipamento da falha.",
+              "reacao": "O equipamento se salva, mas áreas ficam sem climatização de surpresa.",
+              "aderente": false,
+              "efeito": {
+                "chiller": "desligado",
+                "uti": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter tudo ligado e seguir acompanhando a temperatura por mais alguns minutos.",
+              "reacao": "A temperatura cruza o limite crítico.",
+              "aderente": false,
+              "efeito": {
+                "temp": "limite",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir à coordenação clínica reduzir a carga e acionar o chiller reserva.",
+              "reacao": "A carga cai, o reserva assume parcialmente e o risco diminui.",
+              "aderente": true,
+              "efeito": {
+                "temp": "baixa",
+                "chiller": "reserva",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Telefone tocando.",
+      "pergunta": "Como comunicar a situação?",
+      "ponte": {
+        "A": "A equipe espera sua orientação para o próximo passo.",
+        "B": "A gerência pergunta o prazo de normalização.",
+        "C": "Sem aviso prévio, a enfermagem liga reclamando do calor."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Informar uma previsão de 30 minutos para tranquilizar as áreas.",
+          "reacao": "Se atrasar, a confiança cai.",
+          "aderente": false,
+          "efeito": {
+            "comunicacao": "vago",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Informar que o problema está em andamento e que logo haverá novidades.",
+          "reacao": "A informação vaga gera ansiedade e novas ligações.",
+          "aderente": false,
+          "efeito": {
+            "comunicacao": "vago",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Informar fato, ação em curso, próxima atualização em 15 minutos.",
+          "reacao": "As áreas se organizam e as ligações diminuem.",
+          "aderente": true,
+          "efeito": {
+            "comunicacao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Telefone, 3h45. A UTI e o centro cirúrgico ligam ao mesmo tempo.",
+          "pergunta": "Como comunicar a situação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar uma previsão de 30 minutos para tranquilizar as áreas.",
+              "reacao": "Se atrasar, a confiança cai.",
+              "aderente": false,
+              "efeito": {
+                "comunicacao": "vago",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar que o problema está em andamento e que logo haverá novidades.",
+              "reacao": "A informação vaga gera ansiedade e novas ligações.",
+              "aderente": false,
+              "efeito": {
+                "comunicacao": "vago",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Informar fato, ação em curso, próxima atualização em 15 minutos.",
+              "reacao": "As áreas se organizam e as ligações diminuem.",
+              "aderente": true,
+              "efeito": {
+                "comunicacao": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Telefone, 3h45. A temperatura passou do limite e todas as áreas ligam, exigindo resposta.",
+          "pergunta": "Como comunicar a situação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar uma previsão de 30 minutos para tranquilizar as áreas.",
+              "reacao": "Se atrasar, a confiança cai.",
+              "aderente": false,
+              "efeito": {
+                "comunicacao": "vago",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar que o problema está em andamento e que logo haverá novidades.",
+              "reacao": "A informação vaga gera ansiedade e novas ligações.",
+              "aderente": false,
+              "efeito": {
+                "comunicacao": "vago",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Informar fato, ação em curso, próxima atualização em 15 minutos.",
+              "reacao": "As áreas se organizam e as ligações diminuem.",
+              "aderente": true,
+              "efeito": {
+                "comunicacao": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Almoxarifado fechado.",
+      "pergunta": "Como conseguir a peça?",
+      "ponte": {
+        "A": "A estimativa vaga trouxe pressão extra e a peça está em outro prédio.",
+        "B": "Com o reserva ativo, falta uma peça para consertar o principal.",
+        "C": "Com a comunicação organizada, a equipe se concentra na peça."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aguardar a abertura do almoxarifado e usar o reserva no limite enquanto isso.",
+          "reacao": "O reserva opera no limite por horas.",
+          "aderente": false,
+          "efeito": {
+            "peca": "demora",
+            "temp": "limite",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Acionar o contato de emergência do almoxarifado e registrar a retirada.",
+          "reacao": "A peça chega em 20 minutos com registro.",
+          "aderente": true,
+          "efeito": {
+            "peca": "chegou",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Entrar no almoxarifado pela porta de serviço para pegar a peça logo.",
+          "reacao": "A peça vem rápido, mas surge um incidente de segurança.",
+          "aderente": false,
+          "efeito": {
+            "peca": "incidente",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Almoxarifado, 4h30. A peça está trancada e o reserva já opera no limite.",
+          "pergunta": "Como conseguir a peça?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aguardar a abertura do almoxarifado e usar o reserva no limite enquanto isso.",
+              "reacao": "O reserva opera no limite por horas.",
+              "aderente": false,
+              "efeito": {
+                "peca": "demora",
+                "temp": "limite",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Acionar o contato de emergência do almoxarifado e registrar a retirada.",
+              "reacao": "A peça chega em 20 minutos com registro.",
+              "aderente": true,
+              "efeito": {
+                "peca": "chegou",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Entrar no almoxarifado pela porta de serviço para pegar a peça logo.",
+              "reacao": "A peça vem rápido, mas surge um incidente de segurança.",
+              "aderente": false,
+              "efeito": {
+                "peca": "incidente",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Almoxarifado, 4h30. O reserva falhou por alguns minutos e a UTI pede notícias.",
+          "pergunta": "Como conseguir a peça?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aguardar a abertura do almoxarifado e usar o reserva no limite enquanto isso.",
+              "reacao": "O reserva opera no limite por horas.",
+              "aderente": false,
+              "efeito": {
+                "peca": "demora",
+                "temp": "limite",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Acionar o contato de emergência do almoxarifado e registrar a retirada.",
+              "reacao": "A peça chega em 20 minutos com registro.",
+              "aderente": true,
+              "efeito": {
+                "peca": "chegou",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Entrar no almoxarifado pela porta de serviço para pegar a peça logo.",
+              "reacao": "A peça vem rápido, mas surge um incidente de segurança.",
+              "aderente": false,
+              "efeito": {
+                "peca": "incidente",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Amanhecer e relatório pendente.",
+      "pergunta": "Como encerrar o evento?",
+      "ponte": {
+        "A": "O dia amanhece e é hora da passagem de plantão.",
+        "B": "O chiller volta, e todos aguardam seu parecer.",
+        "C": "O sistema estabiliza, porém sem registro do que aconteceu."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar linha do tempo, causa e ações preventivas e passar ao turno.",
+          "reacao": "O turno seguinte assume informado e a causa raiz é tratada.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "chiller": "reserva",
+            "uti": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dar o evento por resolvido e ir descansar, já que o chiller voltou.",
+          "reacao": "Sem registro, não há aprendizado.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Passar um resumo detalhado de boca ao colega do turno seguinte.",
+          "reacao": "Detalhes se perdem e o problema volta na semana seguinte.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Amanhecer, 6h50. O chiller voltou, mas o relatório continua em branco.",
+          "pergunta": "Como encerrar o evento?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar linha do tempo, causa e ações preventivas e passar ao turno.",
+              "reacao": "O turno seguinte assume informado e a causa raiz é tratada.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "chiller": "reserva",
+                "uti": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dar o evento por resolvido e ir descansar, já que o chiller voltou.",
+              "reacao": "Sem registro, não há aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Passar um resumo detalhado de boca ao colega do turno seguinte.",
+              "reacao": "Detalhes se perdem e o problema volta na semana seguinte.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Amanhecer, 6h50. O chiller voltou, o turno chega e há pressa para ir embora.",
+          "pergunta": "Como encerrar o evento?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar linha do tempo, causa e ações preventivas e passar ao turno.",
+              "reacao": "O turno seguinte assume informado e a causa raiz é tratada.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "chiller": "reserva",
+                "uti": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dar o evento por resolvido e ir descansar, já que o chiller voltou.",
+              "reacao": "Sem registro, não há aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Passar um resumo detalhado de boca ao colega do turno seguinte.",
+              "reacao": "Detalhes se perdem e o problema volta na semana seguinte.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você conduziu a crise com protocolo, comunicação e registro.",
+    "medio": "Você acertou nos pontos críticos, mas deixou lacunas de comunicação ou registro.",
+    "baixo": "A crise foi contida pelo risco e pela sorte; vale revisar protocolo e comunicação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-chiller-madrugada"
+}

@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "rh-03-ramificado",
+  "area": "rh",
+  "title": "Vaga crítica, tempo curto",
+  "tema": "Recrutamento",
+  "dificuldade": 1,
+  "visual": "Currículos em 3D flutuando; filtros luminosos que separam perfis; funil dinâmico.",
+  "intro": "Um técnico-chave pediu demissão e a vaga precisa ser preenchida em 20 dias. O gestor quer contratar o primeiro candidato que aparecer.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Gestor apressado.",
+      "pergunta": "Como alinhar a vaga?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Copiar a descrição da vaga antiga para ganhar tempo.",
+          "reacao": "O perfil está desatualizado.",
+          "aderente": false,
+          "efeito": {
+            "perfil": "antigo",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Divulgar a vaga sem detalhar, para atrair mais candidatos.",
+          "reacao": "Chegam perfis inadequados.",
+          "aderente": false,
+          "efeito": {
+            "perfil": "vago",
+            "curriculos": "todos",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Definir perfil, requisitos essenciais e critérios com o gestor.",
+          "reacao": "A busca ganha foco.",
+          "aderente": true,
+          "efeito": {
+            "perfil": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Triagem.",
+      "pergunta": "Como triar?",
+      "ponte": {
+        "A": "O prazo parece curto.",
+        "B": "O perfil está vago.",
+        "C": "Há um perfil claro."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Escolher quem passar mais simpatia no primeiro contato.",
+          "reacao": "Viés na seleção.",
+          "aderente": false,
+          "efeito": {
+            "curriculos": "vies",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Chamar todos os candidatos para entrevista, sem filtrar.",
+          "reacao": "Perde-se tempo.",
+          "aderente": false,
+          "efeito": {
+            "curriculos": "todos",
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aplicar critérios definidos e entrevistar os mais aderentes.",
+          "reacao": "Três finalistas se destacam.",
+          "aderente": true,
+          "efeito": {
+            "curriculos": "filtrados",
+            "finalistas": "tres",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa do RH, terça. A caixa de entrada está cheia e metade dos perfis foge do que o gestor precisa.",
+          "pergunta": "Como triar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Escolher quem passar mais simpatia no primeiro contato.",
+              "reacao": "Viés na seleção.",
+              "aderente": false,
+              "efeito": {
+                "curriculos": "vies",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Chamar todos os candidatos para entrevista, sem filtrar.",
+              "reacao": "Perde-se tempo.",
+              "aderente": false,
+              "efeito": {
+                "curriculos": "todos",
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar critérios definidos e entrevistar os mais aderentes.",
+              "reacao": "Três finalistas se destacam.",
+              "aderente": true,
+              "efeito": {
+                "curriculos": "filtrados",
+                "finalistas": "tres",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Entrevistas.",
+      "pergunta": "Como entrevistar?",
+      "ponte": {
+        "A": "Há dois finalistas.",
+        "B": "Há um finalista.",
+        "C": "Há três finalistas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Usar perguntas comportamentais e técnicas iguais para todos.",
+          "reacao": "A comparação é justa.",
+          "aderente": true,
+          "efeito": {
+            "finalistas": "comparados",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Perguntar sobre planos pessoais, como filhos.",
+          "reacao": "Pergunta inadequada.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Conversar de forma livre com cada candidato, sem roteiro nenhum.",
+          "reacao": "Dificulta comparar.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de entrevistas, quarta. Os candidatos chegam com perfis muito diferentes.",
+          "pergunta": "Como entrevistar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Usar perguntas comportamentais e técnicas iguais para todos.",
+              "reacao": "A comparação é justa.",
+              "aderente": true,
+              "efeito": {
+                "finalistas": "comparados",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Perguntar sobre planos pessoais, como filhos.",
+              "reacao": "Pergunta inadequada.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Conversar de forma livre com cada candidato, sem roteiro nenhum.",
+              "reacao": "Dificulta comparar.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de entrevistas, quarta. O gestor entra e sai de cada conversa sem seguir nada combinado.",
+          "pergunta": "Como entrevistar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Usar perguntas comportamentais e técnicas iguais para todos.",
+              "reacao": "A comparação é justa.",
+              "aderente": true,
+              "efeito": {
+                "finalistas": "comparados",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Perguntar sobre planos pessoais, como filhos.",
+              "reacao": "Pergunta inadequada.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Conversar de forma livre com cada candidato, sem roteiro nenhum.",
+              "reacao": "Dificulta comparar.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Decisão.",
+      "pergunta": "Como decidir?",
+      "ponte": {
+        "A": "O melhor candidato quer salário acima da faixa.",
+        "B": "Há um favorito do gestor.",
+        "C": "Há empate técnico."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Abrir exceção na faixa salarial sem pedir aprovação.",
+          "reacao": "Gera desequilíbrio interno.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Comparar com os critérios, checar referências e negociar.",
+          "reacao": "Escolha defensável e equilibrada.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "finalistas": "comparados",
+            "prazo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Seguir só a opinião do gestor e ignorar os critérios definidos.",
+          "reacao": "Ignora os critérios.",
+          "aderente": false,
+          "efeito": {
+            "curriculos": "vies",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sexta, 16h. Dois finalistas empatados e o gestor já quer fechar.",
+          "pergunta": "Como decidir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Abrir exceção na faixa salarial sem pedir aprovação.",
+              "reacao": "Gera desequilíbrio interno.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Comparar com os critérios, checar referências e negociar.",
+              "reacao": "Escolha defensável e equilibrada.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "finalistas": "comparados",
+                "prazo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir só a opinião do gestor e ignorar os critérios definidos.",
+              "reacao": "Ignora os critérios.",
+              "aderente": false,
+              "efeito": {
+                "curriculos": "vies",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sexta, 16h. O prazo está no fim e o gestor só repete que gostou do primeiro.",
+          "pergunta": "Como decidir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Abrir exceção na faixa salarial sem pedir aprovação.",
+              "reacao": "Gera desequilíbrio interno.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Comparar com os critérios, checar referências e negociar.",
+              "reacao": "Escolha defensável e equilibrada.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "finalistas": "comparados",
+                "prazo": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir só a opinião do gestor e ignorar os critérios definidos.",
+              "reacao": "Ignora os critérios.",
+              "aderente": false,
+              "efeito": {
+                "curriculos": "vies",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Onboarding.",
+      "pergunta": "Como receber a pessoa?",
+      "ponte": {
+        "A": "A contraproposta chega.",
+        "B": "A oferta foi aceita.",
+        "C": "O candidato recusou."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Entregar todos os acessos de uma vez, no primeiro dia.",
+          "reacao": "Sobrecarga.",
+          "aderente": false,
+          "efeito": {
+            "onboarding": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar que a pessoa se vire sozinha nas primeiras semanas.",
+          "reacao": "Ela se sente perdida.",
+          "aderente": false,
+          "efeito": {
+            "onboarding": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Planejar os 30 primeiros dias e indicar um padrinho.",
+          "reacao": "A adaptação é rápida.",
+          "aderente": true,
+          "efeito": {
+            "onboarding": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Primeiro dia. O novo contratado chega animado, mas a equipe está cheia de tarefas.",
+          "pergunta": "Como receber a pessoa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar todos os acessos de uma vez, no primeiro dia.",
+              "reacao": "Sobrecarga.",
+              "aderente": false,
+              "efeito": {
+                "onboarding": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar que a pessoa se vire sozinha nas primeiras semanas.",
+              "reacao": "Ela se sente perdida.",
+              "aderente": false,
+              "efeito": {
+                "onboarding": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Planejar os 30 primeiros dias e indicar um padrinho.",
+              "reacao": "A adaptação é rápida.",
+              "aderente": true,
+              "efeito": {
+                "onboarding": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Primeiro dia. O contratado chega e ninguém sabe quem vai recebê-lo.",
+          "pergunta": "Como receber a pessoa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar todos os acessos de uma vez, no primeiro dia.",
+              "reacao": "Sobrecarga.",
+              "aderente": false,
+              "efeito": {
+                "onboarding": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar que a pessoa se vire sozinha nas primeiras semanas.",
+              "reacao": "Ela se sente perdida.",
+              "aderente": false,
+              "efeito": {
+                "onboarding": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Planejar os 30 primeiros dias e indicar um padrinho.",
+              "reacao": "A adaptação é rápida.",
+              "aderente": true,
+              "efeito": {
+                "onboarding": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você contratou com critério e acolheu com planejamento.",
+    "medio": "Você preencheu a vaga, com lacunas de critério ou acolhimento.",
+    "baixo": "A pressa guiou o processo; reveja critérios."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-vaga-critica"
+}

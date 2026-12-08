@@ -1,0 +1,489 @@
+{
+  "formato": 2,
+  "slug": "sup-09-ramificado",
+  "area": "manutencao",
+  "title": "Quase aconteceu",
+  "tema": "Near miss e aprendizado",
+  "dificuldade": 3,
+  "visual": "Câmera lenta de uma chave que escorrega e para a centímetros de um painel; desenho de linha do tempo reconstruindo o evento.",
+  "intro": "Um técnico quase foi atingido por uma peça solta durante manutenção em altura. Ninguém se feriu. Ele pede que você não registre para evitar problemas.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Técnico ainda trêmulo.",
+      "pergunta": "Qual sua primeira atitude?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Garantir que ele está bem e isolar a área antes de conversar.",
+          "reacao": "Todos ficam em segurança.",
+          "aderente": true,
+          "efeito": {
+            "area": "isolada",
+            "tecnico": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Liberar o técnico a voltar ao serviço assim que disser que está bem.",
+          "reacao": "Ele continua abalado e inseguro.",
+          "aderente": false,
+          "efeito": {
+            "tecnico": "abalado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que foi só um susto e que o importante é ninguém ter se ferido.",
+          "reacao": "Ele se sente desvalorizado.",
+          "aderente": false,
+          "efeito": {
+            "tecnico": "abalado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pedido de silêncio.",
+      "pergunta": "O que responder?",
+      "ponte": {
+        "A": "Com a área isolada, ele repete o pedido de não registrar.",
+        "B": "Ele se sente pressionado e insiste.",
+        "C": "Ele fica calado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dizer que o relato é obrigatório e que o silêncio pode dar punição.",
+          "reacao": "Ele deixa de relatar no futuro.",
+          "aderente": false,
+          "efeito": {
+            "tecnico": "abalado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Concordar em tratar o assunto só na equipe, sem registro formal.",
+          "reacao": "O risco permanece escondido.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Explicar que o registro protege ele e os colegas e não é punição.",
+          "reacao": "Ele aceita registrar.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de segurança, 10h. O técnico insiste que é melhor esquecer o assunto.",
+          "pergunta": "O que responder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer que o relato é obrigatório e que o silêncio pode dar punição.",
+              "reacao": "Ele deixa de relatar no futuro.",
+              "aderente": false,
+              "efeito": {
+                "tecnico": "abalado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Concordar em tratar o assunto só na equipe, sem registro formal.",
+              "reacao": "O risco permanece escondido.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar que o registro protege ele e os colegas e não é punição.",
+              "reacao": "Ele aceita registrar.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Investigação.",
+      "pergunta": "Como investigar?",
+      "ponte": {
+        "A": "Boatos começam a circular.",
+        "B": "Sem registro, um colega pergunta o que aconteceu.",
+        "C": "O registro foi feito."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Encerrar o caso com uma conversa rápida, já que ninguém se machucou.",
+          "reacao": "O risco se repete.",
+          "aderente": false,
+          "efeito": {
+            "causa": "oculta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Levantar fatos e causas com a equipe, sem buscar culpados.",
+          "reacao": "Surge a causa: falta de trava no equipamento.",
+          "aderente": true,
+          "efeito": {
+            "causa": "achada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Identificar quem soltou a peça para orientá-lo e evitar que repita.",
+          "reacao": "Todos se calam.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "calada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Pátio, 14h. A equipe se reúne para contar o que viu, com um certo receio.",
+          "pergunta": "Como investigar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o caso com uma conversa rápida, já que ninguém se machucou.",
+              "reacao": "O risco se repete.",
+              "aderente": false,
+              "efeito": {
+                "causa": "oculta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Levantar fatos e causas com a equipe, sem buscar culpados.",
+              "reacao": "Surge a causa: falta de trava no equipamento.",
+              "aderente": true,
+              "efeito": {
+                "causa": "achada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Identificar quem soltou a peça para orientá-lo e evitar que repita.",
+              "reacao": "Todos se calam.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Pátio, 14h. Ninguém quer falar e o técnico olha para o chão.",
+          "pergunta": "Como investigar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o caso com uma conversa rápida, já que ninguém se machucou.",
+              "reacao": "O risco se repete.",
+              "aderente": false,
+              "efeito": {
+                "causa": "oculta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Levantar fatos e causas com a equipe, sem buscar culpados.",
+              "reacao": "Surge a causa: falta de trava no equipamento.",
+              "aderente": true,
+              "efeito": {
+                "causa": "achada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Identificar quem soltou a peça para orientá-lo e evitar que repita.",
+              "reacao": "Todos se calam.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Plano de ação.",
+      "pergunta": "Qual ação tomar?",
+      "ponte": {
+        "A": "A causa envolve procedimento.",
+        "B": "A causa está clara.",
+        "C": "A causa é nebulosa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Corrigir a causa (trava, procedimento) e treinar a equipe.",
+          "reacao": "A prevenção é efetiva.",
+          "aderente": true,
+          "efeito": {
+            "causa": "corrigida",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Apenas orientar verbalmente a equipe sobre o cuidado em altura.",
+          "reacao": "Nada muda de fato.",
+          "aderente": false,
+          "efeito": {
+            "causa": "achada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Suspender o serviço em altura por precaução até ordem em contrário.",
+          "reacao": "Para a manutenção necessária.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "calada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quarta, 9h. A causa está clara, mas o risco continua até alguém agir.",
+          "pergunta": "Qual ação tomar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Corrigir a causa (trava, procedimento) e treinar a equipe.",
+              "reacao": "A prevenção é efetiva.",
+              "aderente": true,
+              "efeito": {
+                "causa": "corrigida",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apenas orientar verbalmente a equipe sobre o cuidado em altura.",
+              "reacao": "Nada muda de fato.",
+              "aderente": false,
+              "efeito": {
+                "causa": "achada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Suspender o serviço em altura por precaução até ordem em contrário.",
+              "reacao": "Para a manutenção necessária.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quarta, 9h. Uma semana depois, o equipamento segue sem trava e os técnicos sobem do mesmo jeito.",
+          "pergunta": "Qual ação tomar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Corrigir a causa (trava, procedimento) e treinar a equipe.",
+              "reacao": "A prevenção é efetiva.",
+              "aderente": true,
+              "efeito": {
+                "causa": "corrigida",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apenas orientar verbalmente a equipe sobre o cuidado em altura.",
+              "reacao": "Nada muda de fato.",
+              "aderente": false,
+              "efeito": {
+                "causa": "achada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Suspender o serviço em altura por precaução até ordem em contrário.",
+              "reacao": "Para a manutenção necessária.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Compartilhando o aprendizado.",
+      "pergunta": "Como compartilhar?",
+      "ponte": {
+        "A": "As correções foram aplicadas.",
+        "B": "Há resistência da equipe.",
+        "C": "A equipe pede mais clareza."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apresentar o caso sem expor ninguém e reforçar o relato.",
+          "reacao": "A cultura de relato cresce.",
+          "aderente": true,
+          "efeito": {
+            "cultura": "ok",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Citar o técnico na reunião para a equipe aprender.",
+          "reacao": "Ninguém mais relata.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "calada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Não comentar com a equipe, para não gerar preocupação.",
+          "reacao": "O aprendizado se perde.",
+          "aderente": false,
+          "efeito": {
+            "cultura": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de segurança, sexta. O caso é conhecido e a equipe espera ver o que você diz.",
+          "pergunta": "Como compartilhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar o caso sem expor ninguém e reforçar o relato.",
+              "reacao": "A cultura de relato cresce.",
+              "aderente": true,
+              "efeito": {
+                "cultura": "ok",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Citar o técnico na reunião para a equipe aprender.",
+              "reacao": "Ninguém mais relata.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não comentar com a equipe, para não gerar preocupação.",
+              "reacao": "O aprendizado se perde.",
+              "aderente": false,
+              "efeito": {
+                "cultura": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de segurança, sexta. Há desconfiança: ninguém acredita que relatar adiante.",
+          "pergunta": "Como compartilhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar o caso sem expor ninguém e reforçar o relato.",
+              "reacao": "A cultura de relato cresce.",
+              "aderente": true,
+              "efeito": {
+                "cultura": "ok",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Citar o técnico na reunião para a equipe aprender.",
+              "reacao": "Ninguém mais relata.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "calada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não comentar com a equipe, para não gerar preocupação.",
+              "reacao": "O aprendizado se perde.",
+              "aderente": false,
+              "efeito": {
+                "cultura": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você protegeu as pessoas e construiu cultura de relato.",
+    "medio": "Você cuidou do risco, mas deixou lacunas na cultura de relato.",
+    "baixo": "O evento ficou invisível; reveja como tratar near miss."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-quase-aconteceu"
+}

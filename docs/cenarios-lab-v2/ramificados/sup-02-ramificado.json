@@ -1,0 +1,492 @@
+{
+  "formato": 2,
+  "slug": "sup-02-ramificado",
+  "area": "manutencao",
+  "title": "O técnico que dispensa o EPI",
+  "tema": "Cultura de segurança",
+  "dificuldade": 3,
+  "visual": "Oficina em tons de laranja industrial; luzes de alerta que acendem no capacete; close em mãos sem luva.",
+  "intro": "Marcos, técnico veterano e respeitado, trabalha em quadro elétrico sem luva isolante e diz que sempre fez assim. Dois técnicos novos observam.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Marcos em frente ao quadro.",
+      "pergunta": "Qual é sua reação imediata?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Corrigi-lo ali mesmo, em voz firme, para os novos verem a regra valer.",
+          "reacao": "Ele se sente exposto e a equipe fica tensa.",
+          "aderente": false,
+          "efeito": {
+            "marcos": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Interromper o serviço, de forma respeitosa, e exigir o EPI.",
+          "reacao": "Marcos resmunga, mas coloca. Os novos veem o padrão.",
+          "aderente": true,
+          "efeito": {
+            "marcos": "ok",
+            "novos": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar passar neste serviço e conversar com ele depois, sem pressa.",
+          "reacao": "Os novos concluem que a regra é opcional.",
+          "aderente": false,
+          "efeito": {
+            "novos": "duvida",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Intervalo, conversa a sós.",
+      "pergunta": "Como abordar o assunto?",
+      "ponte": {
+        "A": "Marcos se fecha e evita você pelo resto do turno.",
+        "B": "Com o EPI colocado, Marcos pede para falar com você depois.",
+        "C": "O serviço termina sem incidente, mas o assunto ficou no ar."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Repetir a norma e avisar que haverá advertência formal se repetir.",
+          "reacao": "Ele concorda por obrigação, sem mudar a atitude.",
+          "aderente": false,
+          "efeito": {
+            "marcos": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Conversar de forma leve, sem tocar na regra, para manter o bom clima.",
+          "reacao": "O clima melhora, mas o problema segue.",
+          "aderente": false,
+          "efeito": {
+            "novos": "duvida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Perguntar por que resiste ao EPI e ouvir antes de orientar.",
+          "reacao": "Ele revela que a luva disponível é grande demais e atrapalha.",
+          "aderente": true,
+          "efeito": {
+            "marcos": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Intervalo, 10h. Marcos está de cara fechada e os novos evitam olhar para ele.",
+          "pergunta": "Como abordar o assunto?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Repetir a norma e avisar que haverá advertência formal se repetir.",
+              "reacao": "Ele concorda por obrigação, sem mudar a atitude.",
+              "aderente": false,
+              "efeito": {
+                "marcos": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Conversar de forma leve, sem tocar na regra, para manter o bom clima.",
+              "reacao": "O clima melhora, mas o problema segue.",
+              "aderente": false,
+              "efeito": {
+                "novos": "duvida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Perguntar por que resiste ao EPI e ouvir antes de orientar.",
+              "reacao": "Ele revela que a luva disponível é grande demais e atrapalha.",
+              "aderente": true,
+              "efeito": {
+                "marcos": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pedido de compra parado.",
+      "pergunta": "O que fazer a respeito do EPI?",
+      "ponte": {
+        "A": "Marcos cumpre, mas a contragosto.",
+        "B": "Nada mudou e há outro serviço marcado.",
+        "C": "A luva inadequada é a raiz."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Comprar o EPI no mercado local, com verba da área, para resolver logo.",
+          "reacao": "Resolve rápido, mas gera problema de conformidade.",
+          "aderente": false,
+          "efeito": {
+            "luva": "mercado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir teste de tamanhos e registrar a necessidade no SESMT.",
+          "reacao": "Em dias há luvas adequadas para toda a equipe.",
+          "aderente": true,
+          "efeito": {
+            "luva": "tamanho",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir que usem a luva disponível, com mais cuidado, até chegar a nova.",
+          "reacao": "Improviso aumenta o risco.",
+          "aderente": false,
+          "efeito": {
+            "luva": "improviso",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Almoxarifado, 14h. A luva disponível é grande, e o pedido de compra está parado.",
+          "pergunta": "O que fazer a respeito do EPI?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Comprar o EPI no mercado local, com verba da área, para resolver logo.",
+              "reacao": "Resolve rápido, mas gera problema de conformidade.",
+              "aderente": false,
+              "efeito": {
+                "luva": "mercado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir teste de tamanhos e registrar a necessidade no SESMT.",
+              "reacao": "Em dias há luvas adequadas para toda a equipe.",
+              "aderente": true,
+              "efeito": {
+                "luva": "tamanho",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que usem a luva disponível, com mais cuidado, até chegar a nova.",
+              "reacao": "Improviso aumenta o risco.",
+              "aderente": false,
+              "efeito": {
+                "luva": "improviso",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Almoxarifado, 14h. Marcos já trabalhou de novo sem luva, dizendo que ninguém resolveu nada.",
+          "pergunta": "O que fazer a respeito do EPI?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Comprar o EPI no mercado local, com verba da área, para resolver logo.",
+              "reacao": "Resolve rápido, mas gera problema de conformidade.",
+              "aderente": false,
+              "efeito": {
+                "luva": "mercado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir teste de tamanhos e registrar a necessidade no SESMT.",
+              "reacao": "Em dias há luvas adequadas para toda a equipe.",
+              "aderente": true,
+              "efeito": {
+                "luva": "tamanho",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que usem a luva disponível, com mais cuidado, até chegar a nova.",
+              "reacao": "Improviso aumenta o risco.",
+              "aderente": false,
+              "efeito": {
+                "luva": "improviso",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Reunião rápida de início de turno.",
+      "pergunta": "Como reforçar a cultura de segurança?",
+      "ponte": {
+        "A": "A equipe vê que a segurança é levada a sério.",
+        "B": "Com as luvas chegando, os novos pedem orientação.",
+        "C": "Sem solução, a equipe duvida da liderança."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Lembrar a todos, em tom firme, as regras de segurança do setor.",
+          "reacao": "Todos ouvem, poucos mudam.",
+          "aderente": false,
+          "efeito": {
+            "novos": "duvida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar um comunicado geral por e-mail reforçando o uso do EPI.",
+          "reacao": "Ninguém lê.",
+          "aderente": false,
+          "efeito": {
+            "novos": "duvida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir que Marcos mostre aos novos o procedimento correto.",
+          "reacao": "O veterano vira referência positiva.",
+          "aderente": true,
+          "efeito": {
+            "novos": "ok",
+            "marcos": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Início do turno, 7h. A conversa com Marcos ajudou, mas os novos ainda olham para os veteranos.",
+          "pergunta": "Como reforçar a cultura de segurança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Lembrar a todos, em tom firme, as regras de segurança do setor.",
+              "reacao": "Todos ouvem, poucos mudam.",
+              "aderente": false,
+              "efeito": {
+                "novos": "duvida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar um comunicado geral por e-mail reforçando o uso do EPI.",
+              "reacao": "Ninguém lê.",
+              "aderente": false,
+              "efeito": {
+                "novos": "duvida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que Marcos mostre aos novos o procedimento correto.",
+              "reacao": "O veterano vira referência positiva.",
+              "aderente": true,
+              "efeito": {
+                "novos": "ok",
+                "marcos": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Início do turno, 7h. Os novos já copiaram o hábito de não usar luva.",
+          "pergunta": "Como reforçar a cultura de segurança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Lembrar a todos, em tom firme, as regras de segurança do setor.",
+              "reacao": "Todos ouvem, poucos mudam.",
+              "aderente": false,
+              "efeito": {
+                "novos": "duvida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar um comunicado geral por e-mail reforçando o uso do EPI.",
+              "reacao": "Ninguém lê.",
+              "aderente": false,
+              "efeito": {
+                "novos": "duvida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que Marcos mostre aos novos o procedimento correto.",
+              "reacao": "O veterano vira referência positiva.",
+              "aderente": true,
+              "efeito": {
+                "novos": "ok",
+                "marcos": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Ronda de verificação.",
+      "pergunta": "Como acompanhar a mudança?",
+      "ponte": {
+        "A": "A mensagem não chegou.",
+        "B": "Uma semana depois, você faz uma ronda.",
+        "C": "Marcos assume o papel de mentor."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Verificar quando houver denúncia da equipe ou um novo incidente.",
+          "reacao": "A atenção cai e a prática volta ao antigo.",
+          "aderente": false,
+          "efeito": {
+            "ronda": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fazer rondas periódicas, reconhecer quem cumpre e corrigir na hora.",
+          "reacao": "O hábito se consolida.",
+          "aderente": true,
+          "efeito": {
+            "ronda": "ok",
+            "novos": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir a um colega experiente que fique de olho no cumprimento.",
+          "reacao": "A cobrança fica inconsistente.",
+          "aderente": false,
+          "efeito": {
+            "ronda": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Um mês depois. O EPI está em uso, mas a atenção diminui.",
+          "pergunta": "Como acompanhar a mudança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Verificar quando houver denúncia da equipe ou um novo incidente.",
+              "reacao": "A atenção cai e a prática volta ao antigo.",
+              "aderente": false,
+              "efeito": {
+                "ronda": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer rondas periódicas, reconhecer quem cumpre e corrigir na hora.",
+              "reacao": "O hábito se consolida.",
+              "aderente": true,
+              "efeito": {
+                "ronda": "ok",
+                "novos": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir a um colega experiente que fique de olho no cumprimento.",
+              "reacao": "A cobrança fica inconsistente.",
+              "aderente": false,
+              "efeito": {
+                "ronda": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Um mês depois. Dois técnicos voltaram a dispensar o EPI e o clima de segurança esfriou.",
+          "pergunta": "Como acompanhar a mudança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Verificar quando houver denúncia da equipe ou um novo incidente.",
+              "reacao": "A atenção cai e a prática volta ao antigo.",
+              "aderente": false,
+              "efeito": {
+                "ronda": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer rondas periódicas, reconhecer quem cumpre e corrigir na hora.",
+              "reacao": "O hábito se consolida.",
+              "aderente": true,
+              "efeito": {
+                "ronda": "ok",
+                "novos": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir a um colega experiente que fique de olho no cumprimento.",
+              "reacao": "A cobrança fica inconsistente.",
+              "aderente": false,
+              "efeito": {
+                "ronda": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você corrigiu sem humilhar, ouviu a causa e transformou resistência em exemplo.",
+    "medio": "Você agiu em parte; reveja como equilibrar firmeza e escuta.",
+    "baixo": "A segurança dependeu da sorte; reveja como conduzir correções."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-epi-marcos"
+}

@@ -1,0 +1,499 @@
+{
+  "formato": 2,
+  "slug": "rh-05-ramificado",
+  "area": "rh",
+  "title": "Um relato em voz baixa",
+  "tema": "Conduta e confidencialidade",
+  "dificuldade": 3,
+  "visual": "Ambiente suave e contido; silhuetas em transparência; uma porta que se fecha devagar para marcar sigilo.",
+  "intro": "Uma colaboradora conta ao RH, de modo informal, que se sentiu constrangida por comentários de um superior. Ela pede que ninguém saiba.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Conversa reservada.",
+      "pergunta": "Como receber o relato?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Garantir sigilo total e conduzir o assunto só entre vocês duas.",
+          "reacao": "Você não pode prometer isso.",
+          "aderente": false,
+          "efeito": {
+            "colab": "retraida",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ouvir com atenção, acolher sem julgar e explicar o fluxo formal.",
+          "reacao": "Ela se sente segura.",
+          "aderente": true,
+          "efeito": {
+            "colab": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Sugerir que ela esclareça o mal-entendido direto com o superior.",
+          "reacao": "Ela se sente desacreditada.",
+          "aderente": false,
+          "efeito": {
+            "colab": "retraida",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Formalização.",
+      "pergunta": "Qual é o próximo passo?",
+      "ponte": {
+        "A": "Ela hesita.",
+        "B": "Ela entende o fluxo e quer prosseguir.",
+        "C": "Ela se arrepende de ter falado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir ao superior, informalmente, que ajuste a conduta.",
+          "reacao": "Compromete a apuração.",
+          "aderente": false,
+          "efeito": {
+            "relato": "informal",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Observar e agir só se surgirem novas queixas.",
+          "reacao": "A situação pode se repetir.",
+          "aderente": false,
+          "efeito": {
+            "canal": "fechado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Registrar o relato no canal oficial e acionar a apuração.",
+          "reacao": "A apuração é aberta com proteção.",
+          "aderente": true,
+          "efeito": {
+            "relato": "registrado",
+            "canal": "aberto",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala reservada, 15h. Ela ainda tem medo de que alguém descubra que falou com o RH.",
+          "pergunta": "Qual é o próximo passo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir ao superior, informalmente, que ajuste a conduta.",
+              "reacao": "Compromete a apuração.",
+              "aderente": false,
+              "efeito": {
+                "relato": "informal",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Observar e agir só se surgirem novas queixas.",
+              "reacao": "A situação pode se repetir.",
+              "aderente": false,
+              "efeito": {
+                "canal": "fechado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar o relato no canal oficial e acionar a apuração.",
+              "reacao": "A apuração é aberta com proteção.",
+              "aderente": true,
+              "efeito": {
+                "relato": "registrado",
+                "canal": "aberto",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Apuração.",
+      "pergunta": "Como conduzir?",
+      "ponte": {
+        "A": "A apuração enfrenta pressão.",
+        "B": "A apuração depende de testemunhas.",
+        "C": "A apuração começou."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ouvir as partes e testemunhas com imparcialidade e registro.",
+          "reacao": "Os fatos se esclarecem.",
+          "aderente": true,
+          "efeito": {
+            "apuracao": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Decidir pela versão mais consistente e coerente entre as duas.",
+          "reacao": "A apuração perde validade.",
+          "aderente": false,
+          "efeito": {
+            "apuracao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Transferir a colaboradora de setor para ela ficar mais confortável.",
+          "reacao": "Possível retaliação.",
+          "aderente": false,
+          "efeito": {
+            "colab": "retraida",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de apuração, 9h. As partes já foram convocadas e há quem tente influenciar as versões.",
+          "pergunta": "Como conduzir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ouvir as partes e testemunhas com imparcialidade e registro.",
+              "reacao": "Os fatos se esclarecem.",
+              "aderente": true,
+              "efeito": {
+                "apuracao": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Decidir pela versão mais consistente e coerente entre as duas.",
+              "reacao": "A apuração perde validade.",
+              "aderente": false,
+              "efeito": {
+                "apuracao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Transferir a colaboradora de setor para ela ficar mais confortável.",
+              "reacao": "Possível retaliação.",
+              "aderente": false,
+              "efeito": {
+                "colab": "retraida",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de apuração, 9h. O superior soube do relato por outra via e procura a equipe para contar a sua versão.",
+          "pergunta": "Como conduzir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ouvir as partes e testemunhas com imparcialidade e registro.",
+              "reacao": "Os fatos se esclarecem.",
+              "aderente": true,
+              "efeito": {
+                "apuracao": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Decidir pela versão mais consistente e coerente entre as duas.",
+              "reacao": "A apuração perde validade.",
+              "aderente": false,
+              "efeito": {
+                "apuracao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Transferir a colaboradora de setor para ela ficar mais confortável.",
+              "reacao": "Possível retaliação.",
+              "aderente": false,
+              "efeito": {
+                "colab": "retraida",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Conclusão.",
+      "pergunta": "Como agir?",
+      "ponte": {
+        "A": "Os fatos indicam conduta inadequada.",
+        "B": "Os fatos são inconclusivos.",
+        "C": "Os fatos não confirmam."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aplicar medidas proporcionais ao apurado, com acompanhamento.",
+          "reacao": "A decisão é justa e documentada.",
+          "aderente": true,
+          "efeito": {
+            "apuracao": "ok",
+            "colab": "ok",
+            "relato": "registrado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Arquivar o caso e informar o encerramento apenas à chefia imediata.",
+          "reacao": "Perde-se a confiança.",
+          "aderente": false,
+          "efeito": {
+            "relato": "arquivado",
+            "colab": "retraida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Divulgar o caso, sem nomes, a toda a empresa como lição para todos.",
+          "reacao": "Viola a confidencialidade.",
+          "aderente": false,
+          "efeito": {
+            "apuracao": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Conclusão, 17h. Os fatos estão claros, mas há pressão para encerrar logo.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aplicar medidas proporcionais ao apurado, com acompanhamento.",
+              "reacao": "A decisão é justa e documentada.",
+              "aderente": true,
+              "efeito": {
+                "apuracao": "ok",
+                "colab": "ok",
+                "relato": "registrado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Arquivar o caso e informar o encerramento apenas à chefia imediata.",
+              "reacao": "Perde-se a confiança.",
+              "aderente": false,
+              "efeito": {
+                "relato": "arquivado",
+                "colab": "retraida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Divulgar o caso, sem nomes, a toda a empresa como lição para todos.",
+              "reacao": "Viola a confidencialidade.",
+              "aderente": false,
+              "efeito": {
+                "apuracao": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Conclusão, 17h. A chefia quer abafar o caso e a colaboradora pergunta o que vai acontecer.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aplicar medidas proporcionais ao apurado, com acompanhamento.",
+              "reacao": "A decisão é justa e documentada.",
+              "aderente": true,
+              "efeito": {
+                "apuracao": "ok",
+                "colab": "ok",
+                "relato": "registrado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Arquivar o caso e informar o encerramento apenas à chefia imediata.",
+              "reacao": "Perde-se a confiança.",
+              "aderente": false,
+              "efeito": {
+                "relato": "arquivado",
+                "colab": "retraida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Divulgar o caso, sem nomes, a toda a empresa como lição para todos.",
+              "reacao": "Viola a confidencialidade.",
+              "aderente": false,
+              "efeito": {
+                "apuracao": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pós-caso.",
+      "pergunta": "O que fazer depois?",
+      "ponte": {
+        "A": "A colaboradora recebe retorno.",
+        "B": "Ela segue acompanhada.",
+        "C": "Ela questiona o resultado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Considerar o assunto encerrado após a medida ao superior.",
+          "reacao": "Sem prevenção.",
+          "aderente": false,
+          "efeito": {
+            "lideranca": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Evitar novas conversas sobre o tema para voltar à rotina.",
+          "reacao": "A falta de prevenção persiste.",
+          "aderente": false,
+          "efeito": {
+            "lideranca": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Acompanhar o ambiente, reforçar o canal e orientar a liderança.",
+          "reacao": "A cultura se fortalece.",
+          "aderente": true,
+          "efeito": {
+            "lideranca": "ok",
+            "canal": "aberto",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Um mês depois. A medida foi aplicada, mas o clima ainda pede cuidado.",
+          "pergunta": "O que fazer depois?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Considerar o assunto encerrado após a medida ao superior.",
+              "reacao": "Sem prevenção.",
+              "aderente": false,
+              "efeito": {
+                "lideranca": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Evitar novas conversas sobre o tema para voltar à rotina.",
+              "reacao": "A falta de prevenção persiste.",
+              "aderente": false,
+              "efeito": {
+                "lideranca": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Acompanhar o ambiente, reforçar o canal e orientar a liderança.",
+              "reacao": "A cultura se fortalece.",
+              "aderente": true,
+              "efeito": {
+                "lideranca": "ok",
+                "canal": "aberto",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Um mês depois. Outras pessoas hesitam em usar o canal por medo do que aconteceu.",
+          "pergunta": "O que fazer depois?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Considerar o assunto encerrado após a medida ao superior.",
+              "reacao": "Sem prevenção.",
+              "aderente": false,
+              "efeito": {
+                "lideranca": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Evitar novas conversas sobre o tema para voltar à rotina.",
+              "reacao": "A falta de prevenção persiste.",
+              "aderente": false,
+              "efeito": {
+                "lideranca": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Acompanhar o ambiente, reforçar o canal e orientar a liderança.",
+              "reacao": "A cultura se fortalece.",
+              "aderente": true,
+              "efeito": {
+                "lideranca": "ok",
+                "canal": "aberto",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você acolheu, apurou com imparcialidade e preservou a confidencialidade.",
+    "medio": "Você conduziu com lacunas de processo.",
+    "baixo": "O caso ficou desprotegido; reveja acolhimento e apuração."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-relato-voz-baixa"
+}
