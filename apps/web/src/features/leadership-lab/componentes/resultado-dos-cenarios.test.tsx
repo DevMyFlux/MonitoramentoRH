@@ -119,6 +119,46 @@ describe("resultado do teste por cenários", () => {
     ).toBeTruthy();
   });
 
+  it("formato 2: fala em perguntas e alternativa aderente, e mostra o que se esperava", () => {
+    const base = resultado();
+    const c = base.cenarios[0]!;
+    renderizar(
+      <ResultadoDosCenarios
+        resultado={{
+          ...base,
+          cenarios: [
+            {
+              ...c,
+              formato: 2,
+              scenePack: "formato-2",
+              decisoes: [
+                {
+                  id: "q1",
+                  label: "O que fazer primeiro?",
+                  procedure: "Listar e avisar.",
+                  cumpriu: true
+                },
+                {
+                  id: "q2",
+                  label: "O que fazer com os vencidos?",
+                  procedure: "Pedir agendamento.",
+                  cumpriu: false
+                }
+              ]
+            }
+          ]
+        }}
+      />
+    );
+    const numeros = within(screen.getByRole("region", { name: "Números do teste" }));
+    expect(numeros.getByText("1 de 2 perguntas com a alternativa aderente")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "As 5 perguntas" })).toBeTruthy();
+    expect(screen.getByLabelText("Aderente")).toBeTruthy();
+    expect(screen.getByLabelText("Não aderente")).toBeTruthy();
+    expect(screen.getByText(/O esperado: Pedir agendamento\./)).toBeTruthy();
+    expect(screen.queryByLabelText("Cumprida")).toBeNull();
+  });
+
   it("resultado interno: avisa que não entra nos números e não oferece contestação", () => {
     renderizar(<ResultadoDosCenarios resultado={resultado({ origem: "interno" })} />);
     expect(screen.getByText("Teste interno.")).toBeTruthy();

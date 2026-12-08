@@ -25,6 +25,9 @@ const tomDoNivel = { ok: "success", warn: "warning", bad: "danger" } as const;
 export function ResultadoDosCenarios({ resultado }: { resultado: LabResultadoDosCenarios }) {
   const decisoes = resultado.cenarios.flatMap((c) => c.decisoes);
   const cumpridas = decisoes.filter((d) => d.cumpriu).length;
+  // Formato 2: a "decisão" é a pergunta, cumprida quando se escolheu a alternativa aderente.
+  const formato2 =
+    resultado.cenarios.length > 0 && resultado.cenarios.every((c) => c.formato === 2);
   return (
     <Escalonar className="mx-auto max-w-4xl space-y-8">
       <Revelar>
@@ -85,7 +88,11 @@ export function ResultadoDosCenarios({ resultado }: { resultado: LabResultadoDos
           rotulo="Aderência geral"
           valor={<NumeroAnimado valor={resultado.aderenciaGeral} formatar={comoPorcentagem} />}
           anel={{ valor: resultado.aderenciaGeral }}
-          detalhe={`${cumpridas} de ${decisoes.length} decisões cumpridas`}
+          detalhe={
+            formato2
+              ? `${cumpridas} de ${decisoes.length} perguntas com a alternativa aderente`
+              : `${cumpridas} de ${decisoes.length} decisões cumpridas`
+          }
         />
         <Estatistica
           rotulo="Agilidade"
@@ -146,26 +153,30 @@ export function ResultadoDosCenarios({ resultado }: { resultado: LabResultadoDos
             ))}
           </ul>
 
-          <h3 className="mt-5 text-lab-pequeno font-semibold text-lab-tinta">As 5 decisões</h3>
+          <h3 className="mt-5 text-lab-pequeno font-semibold text-lab-tinta">
+            {c.formato === 2 ? "As 5 perguntas" : "As 5 decisões"}
+          </h3>
           <ul className="mt-2 space-y-1.5">
             {c.decisoes.map((d) => (
               <li key={d.id} className="flex items-start gap-2 text-lab-pequeno text-lab-tinta">
                 {d.cumpriu ? (
                   <Check
                     size={16}
-                    aria-label="Cumprida"
+                    aria-label={c.formato === 2 ? "Aderente" : "Cumprida"}
                     className="mt-0.5 shrink-0 text-lab-sucesso-texto"
                   />
                 ) : (
                   <X
                     size={16}
-                    aria-label="Não cumprida"
+                    aria-label={c.formato === 2 ? "Não aderente" : "Não cumprida"}
                     className="mt-0.5 shrink-0 text-lab-perigo-texto"
                   />
                 )}
                 <span>
                   {d.label}
-                  <span className="text-lab-tinta-2"> — {d.procedure}</span>
+                  <span className="text-lab-tinta-2">
+                    {c.formato === 2 ? ` — O esperado: ${d.procedure}` : ` — ${d.procedure}`}
+                  </span>
                 </span>
               </li>
             ))}
