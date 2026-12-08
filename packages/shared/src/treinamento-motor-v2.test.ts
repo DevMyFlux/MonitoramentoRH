@@ -138,9 +138,10 @@ describe("a visão do participante (o que sai antes de responder)", () => {
     const visao = visaoDoParticipanteV2(c, {});
     const texto = JSON.stringify(visao);
     // Nada de campos de gabarito.
-    expect(texto).not.toContain("aderente");
-    expect(texto).not.toContain("reacao");
-    expect(texto).not.toContain("encerramento");
+    // Pelo NOME do campo: o texto de uma alternativa pode conter a palavra "aderente".
+    expect(texto).not.toContain('"aderente"');
+    expect(texto).not.toContain('"reacao"');
+    expect(texto).not.toContain('"encerramento"');
     // As reações e o encerramento do arquivo não aparecem.
     for (const q of c.questions)
       for (const a of q.alternativas) expect(texto).not.toContain(a.reacao);

@@ -19,24 +19,33 @@ import {
   type LabModoDeTeste,
   type LabOrigem,
   type LabTesteIniciarEntrada,
-  type TreinoCenario,
+  type ConteudoDeCenario,
+  type TreinoBeat,
   type TreinoDesfecho,
   type TreinoPublico,
+  type TreinoVisaoDoParticipanteV2,
   LAB_CENARIOS_POR_TESTE_PADRAO,
   LAB_CENARIOS_POR_TESTE_MAXIMO,
   aderenciaDosCenarios,
   agilidadeDosCenarios,
+  decisoesV2,
+  desfechoV2,
   evaluate,
+  lerConteudoDoCenario,
+  leituraDoCenario,
   moldeDoPublico,
   origemDoPerfil,
   publicoPelasRegras,
   type RegraDePublico,
+  ponteDaProximaV2,
   reacaoDaAlternativa,
+  reacaoV2,
   takenFromPicks,
-  treinoCenarioSchema,
   treinoPublicos,
+  treinoV2IdDaPergunta,
   TreinoErroDoMotor,
-  visaoDoParticipante
+  visaoDoParticipante,
+  visaoDoParticipanteV2
 } from "@my-flux/shared";
 import type { AuthenticatedUser } from "@my-flux/types";
 import { Prisma, type PrismaClient } from "@prisma/client";
@@ -57,6 +66,8 @@ export type ConfigDaTrilha = Pick<
   /** Quantos cenários compõem um teste (LAB_TESTE_CENARIOS). */
   cenariosPorTeste?: number | undefined;
   modoDoTeste?: LabModoDeTeste | undefined;
+  /** O formato dos cenários servidos (LAB_TESTE_FORMATO). Ausente = 1. */
+  formatoDoTeste?: 1 | 2 | undefined;
 };
 
 export type DependenciasDaTrilha = {
@@ -86,8 +97,30 @@ function embaralharDeVerdade<T>(lista: readonly T[]): T[] {
   return copia;
 }
 
-const cenarioDe = (conteudo: Prisma.JsonValue): TreinoCenario =>
-  treinoCenarioSchema.parse(conteudo);
+/** O conteúdo gravado de uma versão, já com o formato (1 ou 2) à vista. */
+const cenarioDe = (conteudo: Prisma.JsonValue): ConteudoDeCenario => lerConteudoDoCenario(conteudo);
+
+/** O formato de um conteúdo gravado, sem validá-lo (para filtrar a escolha): só `formato: 2` é o 2. */
+const formatoDoConteudo = (conteudo: Prisma.JsonValue): 1 | 2 =>
+  typeof conteudo === "object" &&
+  conteudo !== null &&
+  !Array.isArray(conteudo) &&
+  conteudo.formato === 2
+    ? 2
+    : 1;
+
+/** A reação da alternativa escolhida, pelo formato do cenário. */
+function reacaoDe(c: ConteudoDeCenario, perguntaId: string, alternativa: number): TreinoBeat {
+  return c.formato === 2
+    ? reacaoV2(c.cenario, perguntaId, alternativa)
+    : reacaoDaAlternativa(c.cenario, perguntaId, alternativa);
+}
+
+/** Os ids das perguntas do cenário, na ordem. */
+const idsDasPerguntas = (c: ConteudoDeCenario): string[] =>
+  c.formato === 2
+    ? c.cenario.questions.map((_, i) => treinoV2IdDaPergunta(i))
+    : c.cenario.questions.map((q) => q.id);
 
 // ---------------------------------------------------------------------------
 // O que a tela recebe
@@ -96,7 +129,7 @@ const cenarioDe = (conteudo: Prisma.JsonValue): TreinoCenario =>
 export type RespostaDada = {
   perguntaId: string;
   alternativa: number;
-  reacao: ReturnType<typeof reacaoDaAlternativa>;
+  reacao: TreinoBeat;
 };
 
 export type TrilhaDoTeste = {
@@ -121,7 +154,7 @@ export type ProximoDoTeste =
   | {
       tipo: "cenario";
       trilha: TrilhaDoTeste;
-      cenario: ReturnType<typeof visaoDoParticipante>;
+      cenario: ReturnType<typeof visaoDoParticipante> | TreinoVisaoDoParticipanteV2;
       tentativa: { id: string; iniciadaEm: string; respostas: RespostaDada[] };
     }
   | {
@@ -162,6 +195,11 @@ export class TrilhaDeCenarios {
   /** O modo em vigor. Sem configuração explícita, o legado (assim as configs antigas seguem iguais). */
   get modo(): LabModoDeTeste {
     return this.config.modoDoTeste ?? "legado";
+  }
+
+  /** O formato dos cenários que este ambiente serve. Sem configuração explícita, o 1. */
+  private get formato(): 1 | 2 {
+    return this.config.formatoDoTeste ?? 1;
   }
 
   private get quantidade(): number {
@@ -263,9 +301,12 @@ export class TrilhaDeCenarios {
         id: { in: [...maisNovas.values()].map((v) => v.id) },
         conteudo: { path: ["publico"], equals: publico }
       },
-      select: { id: true }
+      select: { id: true, conteudo: true }
     });
-    const ids = new Set(doPublico.map((v) => v.id));
+    // Uma trilha usa um formato só: o do ambiente. Cenário do outro formato, mesmo aprovado, não entra.
+    const ids = new Set(
+      doPublico.filter((v) => formatoDoConteudo(v.conteudo) === this.formato).map((v) => v.id)
+    );
     return [...maisNovas.values()].filter((v) => ids.has(v.id));
   }
 
@@ -563,7 +604,8 @@ export class TrilhaDeCenarios {
     });
     const atual = sessao.cenarios.find((c) => c.status === "em_andamento");
     if (!atual) throw SESSAO_ENCERRADA();
-    const cenario = cenarioDe(atual.cenarioVersao.conteudo);
+    const conteudo = cenarioDe(atual.cenarioVersao.conteudo);
+    const escolhas = Object.fromEntries(atual.respostas.map((r) => [r.perguntaId, r.alternativa]));
     return {
       tipo: "cenario",
       trilha: {
@@ -578,14 +620,17 @@ export class TrilhaDeCenarios {
           status: c.status as "pendente" | "em_andamento" | "concluida"
         }))
       },
-      cenario: visaoDoParticipante(cenario),
+      cenario:
+        conteudo.formato === 2
+          ? visaoDoParticipanteV2(conteudo.cenario, escolhas)
+          : visaoDoParticipante(conteudo.cenario),
       tentativa: {
         id: atual.id,
         iniciadaEm: (atual.iniciadaEm ?? this.agora()).toISOString(),
         respostas: atual.respostas.map((r) => ({
           perguntaId: r.perguntaId,
           alternativa: r.alternativa,
-          reacao: reacaoDaAlternativa(cenario, r.perguntaId, r.alternativa)
+          reacao: reacaoDe(conteudo, r.perguntaId, r.alternativa)
         }))
       }
     };
@@ -626,7 +671,7 @@ export class TrilhaDeCenarios {
 
     let reacao;
     try {
-      reacao = reacaoDaAlternativa(cenario, perguntaId, alternativa);
+      reacao = reacaoDe(cenario, perguntaId, alternativa);
     } catch (erro) {
       if (erro instanceof TreinoErroDoMotor)
         throw new HttpError(400, "LAB_ESCOLHA_INVALIDA", "Pergunta ou alternativa inexistente.");
@@ -661,7 +706,17 @@ export class TrilhaDeCenarios {
     const respondidas = await this.db.labRespostaCenario.count({
       where: { tentativaCenarioId: tentativaId }
     });
-    return { perguntaId, alternativa, reacao, respondidas };
+    // No formato 2, a ponte da pergunta seguinte já vem resolvida pela alternativa escolhida agora.
+    // No formato 1 a resposta não muda (nem ganha o campo).
+    return {
+      perguntaId,
+      alternativa,
+      reacao,
+      respondidas,
+      ...(cenario.formato === 2
+        ? { ponteDaProxima: ponteDaProximaV2(cenario.cenario, perguntaId, alternativa) }
+        : {})
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -706,7 +761,7 @@ export class TrilhaDeCenarios {
       const escolhas = Object.fromEntries(
         tentativa.respostas.map((r) => [r.perguntaId, r.alternativa])
       );
-      const faltam = cenario.questions.filter((q) => escolhas[q.id] === undefined).map((q) => q.id);
+      const faltam = idsDasPerguntas(cenario).filter((id) => escolhas[id] === undefined);
       if (faltam.length)
         throw new HttpError(
           409,
@@ -714,8 +769,14 @@ export class TrilhaDeCenarios {
           "Responda as 5 perguntas antes de concluir.",
           { faltam }
         );
-      const decisoes = takenFromPicks(cenario, escolhas);
-      const desfecho = evaluate(cenario, decisoes);
+      const decisoes =
+        cenario.formato === 2
+          ? decisoesV2(cenario.cenario, escolhas)
+          : takenFromPicks(cenario.cenario, escolhas);
+      const desfecho =
+        cenario.formato === 2
+          ? desfechoV2(cenario.cenario, decisoes)
+          : evaluate(cenario.cenario, decisoes);
       const agora = this.agora();
       await tx.labTentativaCenario.update({
         where: { id: tentativaId },
@@ -780,16 +841,22 @@ export class TrilhaDeCenarios {
     let pontoForte: string | null = null;
     let pontoDesenvolvimento: string | null = null;
     let experimental = false;
+    let formato2 = false;
     const origem: { slug: string; versao: number }[] = [];
     for (const c of sessao.cenarios) {
-      const cenario = cenarioDe(c.cenarioVersao.conteudo);
+      const cenario = leituraDoCenario(cenarioDe(c.cenarioVersao.conteudo));
       experimental ||= cenario.exemplo;
+      formato2 ||= cenario.formato === 2;
       origem.push({ slug: cenario.slug, versao: c.cenarioVersao.numero });
       const decisoes = (c.decisoes ?? {}) as Record<string, boolean>;
       for (const d of cenario.decisions) {
         totais++;
         if (decisoes[d.id] === true) cumpridas++;
-        else descumpridas.push(d.label);
+        // Formato 2: a "decisão" é a pergunta e o que se esperava é a alternativa aderente.
+        else
+          descumpridas.push(
+            cenario.formato === 2 ? `${d.label} (o esperado: ${d.procedure})` : d.label
+          );
       }
       const desfecho = c.desfecho as unknown as TreinoDesfecho;
       for (const o of desfecho.outcomes) {
@@ -802,7 +869,10 @@ export class TrilhaDeCenarios {
     const aderencia = aderenciaDosCenarios(cumpridas, totais);
     const n = sessao.cenarios.length;
     const resumo =
-      `Você concluiu ${n} ${n === 1 ? "cenário" : "cenários"} e cumpriu ${cumpridas} de ${totais} decisões ` +
+      `Você concluiu ${n} ${n === 1 ? "cenário" : "cenários"} e ` +
+      (formato2
+        ? `escolheu a alternativa aderente em ${cumpridas} de ${totais} perguntas `
+        : `cumpriu ${cumpridas} de ${totais} decisões `) +
       `(${aderencia}%). Resultados: ${niveis.ok} adequado(s), ${niveis.warn} de atenção e ${niveis.bad} crítico(s).`;
     await tx.labResultado.create({
       data: {
@@ -813,7 +883,11 @@ export class TrilhaDeCenarios {
         resumo,
         pontoForte,
         pontoDesenvolvimento,
-        sugestoes: json(descumpridas.slice(0, 3).map((d) => `Reveja a decisão: ${d}.`)),
+        sugestoes: json(
+          descumpridas
+            .slice(0, 3)
+            .map((d) => (formato2 ? `Reveja a pergunta: ${d}.` : `Reveja a decisão: ${d}.`))
+        ),
         respostaIa: json({ origem: "cenarios", publico: sessao.publico, cenarios: origem }),
         // Cenário com texto de EXEMPLO ainda não validado pela área: o resultado não vale como oficial.
         experimental
@@ -897,10 +971,12 @@ export class TrilhaDeCenarios {
       pontoDesenvolvimento: r.pontoDesenvolvimento,
       sugestoes: r.sugestoes as string[],
       cenarios: sessao.cenarios.map((c) => {
-        const cenario = cenarioDe(c.cenarioVersao.conteudo);
+        const conteudo = cenarioDe(c.cenarioVersao.conteudo);
+        const cenario = leituraDoCenario(conteudo);
         const decisoes = (c.decisoes ?? {}) as Record<string, boolean>;
         return {
           ordem: c.ordem,
+          formato: cenario.formato,
           titulo: cenario.title,
           area: cenario.area,
           exemplo: cenario.exemplo,
@@ -919,7 +995,7 @@ export class TrilhaDeCenarios {
               prompt: pergunta?.prompt ?? "",
               alternativa: resp.alternativa,
               texto: pergunta?.alternatives[resp.alternativa]?.text ?? "",
-              reacao: reacaoDaAlternativa(cenario, resp.perguntaId, resp.alternativa),
+              reacao: reacaoDe(conteudo, resp.perguntaId, resp.alternativa),
               tempoMs: resp.tempoMs
             };
           }),

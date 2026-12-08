@@ -199,9 +199,22 @@ export class MotorDoTeste {
 
   /** O que a trilha de cenários precisa da configuração do motor (o mesmo termo, limite e fuso). */
   get configDaTrilha() {
-    const { versaoTermo, limiteTestesDia, fusoHorario, cenariosPorTeste, modoDoTeste } =
-      this.config;
-    return { versaoTermo, limiteTestesDia, fusoHorario, cenariosPorTeste, modoDoTeste };
+    const {
+      versaoTermo,
+      limiteTestesDia,
+      fusoHorario,
+      cenariosPorTeste,
+      modoDoTeste,
+      formatoDoTeste
+    } = this.config;
+    return {
+      versaoTermo,
+      limiteTestesDia,
+      fusoHorario,
+      cenariosPorTeste,
+      modoDoTeste,
+      formatoDoTeste
+    };
   }
 
   /** A trava de resultado experimental está ligada (LAB_EXIGE_BASE_VALIDADA)? */
@@ -605,7 +618,10 @@ export class MotorDoTeste {
    * O molde que enquadra a aprendizagem: o do cargo do colaborador, como sempre. No modo por cenários,
    * quem não tem cargo ligado a um molde usa o público do cadastro da conta, a mesma regra do teste.
    */
-  private async moldeDaAprendizagem(userId: string, participanteId: string): Promise<LabMoldeNivel> {
+  private async moldeDaAprendizagem(
+    userId: string,
+    participanteId: string
+  ): Promise<LabMoldeNivel> {
     const resolvido = await resolverMoldeDoParticipante(this.db, participanteId);
     if ("molde" in resolvido) return resolvido.molde.nivel as LabMoldeNivel;
     if (this.modoDoTeste === "cenarios") {
