@@ -6,10 +6,10 @@ Módulo de treinamento de gestores do MY FLUX. Este documento cobre a **Etapa 1 
 
 | Schema              | Quem cria as tabelas     | Conteúdo                                                                         |
 | ------------------- | ------------------------ | -------------------------------------------------------------------------------- |
-| `leadership_lab`    | Prisma (`schema.prisma`) | 17 tabelas do módulo e a view `vw_painel_participante`                           |
+| `leadership_lab`    | Prisma (`schema.prisma`) | 20 modelos do módulo e a view `vw_painel_participante`                           |
 | `leadership_lab_ia` | O serviço de IA (Python) | Sessões do Google ADK. A migração só cria o schema vazio; o Prisma não o enxerga |
 
-As tabelas do RH continuam em `public`. Nenhuma ganhou coluna: `User`, `Employee` e `JobFunction` só ganharam campos virtuais do Prisma (relações inversas), sem alteração no banco. O `schema.prisma` usa `multiSchema`, por isso todo modelo e enum tem `@@schema(...)`; **novos modelos precisam do seu**.
+As tabelas do RH continuam em `public`. As migrações `0015` a `0022` não alteraram nenhuma: `User`, `Employee` e `JobFunction` só ganharam campos virtuais do Prisma (relações inversas), sem alteração no banco. **A `0023_contas_cargo_nivel_area` alterou três tabelas compartilhadas:** criou `Area` e o enum `NivelGovernanca`, e adicionou `cargo`, `nivelGovernanca` e `areaId` (todos opcionais) a `User` e `UserInvitation`. O público do teste por cenários sai desse cadastro. Tem `down.sql`. O `schema.prisma` usa `multiSchema`, por isso todo modelo e enum tem `@@schema(...)`; **novos modelos precisam do seu**.
 
 ## Decisões de modelagem
 
@@ -97,6 +97,16 @@ Cada leitura abaixo está marcada com `INTERPRETAÇÃO` no código. São decisõ
 4. **"Dois testes seguidos" (alerta amarelo).** A série da skill deve ter só os testes em que ela teve evidência, e a função olha os dois últimos. Quem consulta o histórico decide também se resultados ainda não validados entram. Como `média < 50` equivale a `nível ≤ 2`, a consulta pode usar `perfil_skill.nivel`.
 5. **Skills de uma situação com tempo esgotado**, se houver, contam com aderência 0.
 6. **Limite de tempo.** Chegar exatamente no limite ainda vale; a tolerância de rede é descontada uma vez.
+
+### Teste por cenários: tempo e agilidade
+
+No modo por cenários (`modoDoTeste: "cenarios"`) **não há limite de tempo** por pergunta: ninguém "esgota" o tempo. A agilidade é só uma comparação do tempo de resposta com uma **referência** de `LAB_TEMPO_DE_REFERENCIA_S` (60 s, em `packages/shared/src/leadership-lab-teste.ts`):
+
+- por pergunta: `max(0; 1 − tempo ÷ referência)`; responder na hora vale 100, e responder na referência ou depois vale 0;
+- do teste: a média das perguntas, de 0 a 100, com duas casas (`agilidadeDosCenarios`); sem respostas, 0;
+- o tempo é medido no servidor. Ele inclui a leitura do texto do cenário, não só a decisão.
+
+Os textos da tela (botão do painel, indicador do painel e resultado) dizem isso: "Seu tempo de resposta frente à referência de 60 s por pergunta". A frase "dentro do tempo" é do modo legado (testes da IA), em que o limite por situação existe. **Mudar a referência ou a fórmula muda a nota de todo mundo: é decisão de negócio.**
 
 ## Permissões
 
@@ -248,18 +258,18 @@ As pré-condições de início ficam num só lugar, `avaliarInicio` (`precondico
 
 ### Variáveis de ambiente
 
-| Variável                    | Obrigatória?                  | Para quê                                                                                       |
-| --------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
-| `LAB_IA_URL`                | **É o interruptor do módulo** | Endereço do serviço de IA. Sem ela, o módulo fica desligado (rotas inexistentes, 404)          |
-| `LAB_IA_TOKEN`              | sim, se `LAB_IA_URL` existe   | Segredo enviado em `X-Servico-Token`. O mesmo valor de `TOKEN_SERVICO` do serviço de IA        |
-| `LAB_TOLERANCIA_TEMPO_S`    | sim, se `LAB_IA_URL` existe   | **Sem valor padrão.** Segundos de latência de rede descontados do tempo de resposta (0 = nada) |
-| `LAB_LIMITE_TESTES_DIA`     | não                           | Testes por participante por dia. Sem ela, sem limite                                           |
-| `LAB_IA_TIMEOUT_MS`         | não                           | Tempo máximo de cada chamada à IA. Padrão 25 000; fica abaixo dos 30 s do cliente web          |
-| `LAB_TESTE_INTERNO_EXPIRA_H` | não                          | Horas sem atividade até o teste interno (DEV, ADMIN, RH) expirar. Padrão 24; o do participante nunca expira. Vale no próximo acesso do dono |
-| `LAB_MODO_DEMO`             | não                           | `true` liga o **modo demonstração** (veja a seção própria). Só vale sem `LAB_IA_URL`           |
-| `LAB_IA_AUTENTICACAO`       | não                           | `cloud-run`: cada chamada leva o ID token da conta de serviço do site (serviço de IA privado)  |
-| `LAB_EXIGE_BASE_VALIDADA`   | não                           | `true`: resultado experimental (situação sem base validada) não pode ser validado como oficial |
-| `LAB_LIMITE_CONVERSAS_HORA` | não                           | Mensagens por participante por hora no espaço de aprendizagem. Padrão 30                       |
+| Variável                     | Obrigatória?                  | Para quê                                                                                                                                    |
+| ---------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LAB_IA_URL`                 | **É o interruptor do módulo** | Endereço do serviço de IA. Sem ela, o módulo fica desligado (rotas inexistentes, 404)                                                       |
+| `LAB_IA_TOKEN`               | sim, se `LAB_IA_URL` existe   | Segredo enviado em `X-Servico-Token`. O mesmo valor de `TOKEN_SERVICO` do serviço de IA                                                     |
+| `LAB_TOLERANCIA_TEMPO_S`     | sim, se `LAB_IA_URL` existe   | **Sem valor padrão.** Segundos de latência de rede descontados do tempo de resposta (0 = nada)                                              |
+| `LAB_LIMITE_TESTES_DIA`      | não                           | Testes por participante por dia. Sem ela, sem limite                                                                                        |
+| `LAB_IA_TIMEOUT_MS`          | não                           | Tempo máximo de cada chamada à IA. Padrão 25 000; fica abaixo dos 30 s do cliente web                                                       |
+| `LAB_TESTE_INTERNO_EXPIRA_H` | não                           | Horas sem atividade até o teste interno (DEV, ADMIN, RH) expirar. Padrão 24; o do participante nunca expira. Vale no próximo acesso do dono |
+| `LAB_MODO_DEMO`              | não                           | `true` liga o **modo demonstração** (veja a seção própria). Só vale sem `LAB_IA_URL`                                                        |
+| `LAB_IA_AUTENTICACAO`        | não                           | `cloud-run`: cada chamada leva o ID token da conta de serviço do site (serviço de IA privado)                                               |
+| `LAB_EXIGE_BASE_VALIDADA`    | não                           | `true`: resultado experimental (situação sem base validada) não pode ser validado como oficial                                              |
+| `LAB_LIMITE_CONVERSAS_HORA`  | não                           | Mensagens por participante por hora no espaço de aprendizagem. Padrão 30                                                                    |
 
 Ligado e mal configurado, o servidor **não sobe** e diz o que falta, em vez de começar a falhar na frente do participante. Desligado, o resto do sistema sobe exatamente como antes.
 
@@ -687,17 +697,15 @@ Um agente de ajuda em **todas as telas autenticadas**, para **qualquer perfil**:
 - **IA:** o mesmo serviço do Lab, agente `suporte` (`POST /agentes/suporte`, `services/lab-ia/suporte.py`). O guia dos módulos está no próprio prompt (`GUIA_DO_SISTEMA`): mudou uma tela, atualize o guia e `VERSAO_SUPORTE`. No modo demonstração, respostas prontas por palavra-chave (`demonstracao/suporte-demonstracao.ts`).
 - **Proteções:** cada mensagem passa pela Guarda (falha fechada, como no facilitador); teto de mensagens por hora por usuário (`LAB_LIMITE_CONVERSAS_HORA`); **durante um teste em andamento o assistente some da tela e o servidor recusa** (409 `SUPORTE_DURANTE_O_TESTE`), para nunca ajudar numa situação cronometrada. Nada da conversa é gravado no servidor: só os metadados da chamada em `log_ia` (agente `suporte`, migração `0020`), que entram no consumo e custo da IA da configuração. Na tela, a conversa fica na aba (`sessionStorage`).
 
-
 ## Notificações do curador, painel de análise e consumo de IA
 
 - **Notificações** (sino no topo do Lab, só para RH e DEV): `GET /api/v1/leadership-lab/notificacoes` e `POST /notificacoes/leitura` (`{ chaves }` ou `{ todas: true }`). Não há tabela de eventos: a lista é **derivada** do que já espera decisão (resultados aguardando validação, alertas abertos, contestações e contribuições pendentes), só dos participantes das turmas do curador (o DEV vê todos), com no máximo os 30 mais recentes. Cada item tem chave estável (`alerta:<id>`), o que impede duplicidade; tratar o item na sua tela o tira da lista. Só a **leitura** é gravada (`leadership_lab.notificacao_leitura`, migração `0021`, por usuário, inserção idempotente). Chave fora do que o usuário enxerga é ignorada. O sino se atualiza a cada minuto e ao voltar para a aba.
 - **Visão geral do RH** (`/lab/rh/visao-geral`): filtros por período, turma, teste, situação e participante (guardados na URL), indicadores com diferença para o período anterior, tendência e distribuição clicáveis, detalhamento do que foi escolhido e lista "Pede atenção". Tudo é calculado no navegador sobre a lista que a API já limita às turmas do curador; a turma do filtro só vale se a API a devolveu.
 - **Consumo de IA** saiu da tela de Configuração do Lab. A rota `GET /config/consumo-ia` e o log técnico (`log_ia`, inclusive o agente `suporte`) continuam existindo para monitoramento e auditoria.
 
-
 ### Assistente com dados (consultas) e diagnóstico
 
-O assistente também responde perguntas sobre os dados da plataforma (quantos colaboradores temos, quem foi desligado ou admitido recentemente, quem está afastado ou de férias, situação das escalas), **só para ADMIN, RH e DEV**. Para os demais perfis ele responde: *"Não posso responder a essa pergunta devido às limitações da sua conta…"* (desfecho `restrita`).
+O assistente também responde perguntas sobre os dados da plataforma (quantos colaboradores temos, quem foi desligado ou admitido recentemente, quem está afastado ou de férias, situação das escalas), **só para ADMIN, RH e DEV**. Para os demais perfis ele responde: _"Não posso responder a essa pergunta devido às limitações da sua conta…"_ (desfecho `restrita`).
 
 - **Como funciona (dois passos).** A IA não tem acesso ao banco. No 1º envio ela responde, ou **pede uma consulta pelo nome** (lista fechada em `consultasDoSuporte`, `ia-contrato.ts`): `resumo_colaboradores`, `desligados_recentes`, `admissoes_recentes`, `afastamentos_atuais`, `escalas_recentes`. A **API** confere o perfil (`podeConsultarDados`), executa a consulta (`modules/suporte/suporte-dados.ts`) e só então faz o 2º envio, com o resultado em `dados`, para a IA redigir a resposta. Sem permissão, a consulta nem roda e a IA nunca vê o dado: a regra mora no código, não no prompt, então uma instrução maliciosa na pergunta não a contorna.
 - **Escopo.** Toda consulta usa `operationWhere(user)`, a mesma regra do resto do sistema: o RH só enxerga as operações do escopo dele; o DEV, todas.

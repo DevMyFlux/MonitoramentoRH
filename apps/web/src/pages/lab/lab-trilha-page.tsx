@@ -16,6 +16,7 @@ import { ArrowRight, Info } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Cartao } from "../../features/leadership-lab/componentes/cartao";
+import { CenarioFormato2 } from "../../features/leadership-lab/componentes/cenario-formato2";
 import { ErroDaTelaDoLab } from "../../features/leadership-lab/componentes/erro-da-tela";
 import { testeApi } from "../../features/leadership-lab/api";
 import { descreverErro } from "../../features/leadership-lab/erros";
@@ -197,7 +198,11 @@ function ReiniciarTeste() {
   return (
     <div className="space-y-2">
       {confirmando ? (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Reiniciar teste">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Reiniciar teste"
+        >
           <p className="text-lab-pequeno text-lab-tinta-2">
             O teste em andamento será encerrado e não volta.
           </p>
@@ -228,11 +233,29 @@ function ReiniciarTeste() {
 
 type Intervalo = LabConclusaoDoCenario;
 
+type CenarioDaTrilha = LabCenarioEmAndamento["cenario"];
+
+/** O cenário do formato 2 traz `formato: 2`; o do formato 1 não traz o campo (por isso o guarda de tipo). */
+const ehFormato2 = (c: CenarioDaTrilha): c is Extract<CenarioDaTrilha, { formato: 2 }> =>
+  (c as { formato?: number }).formato === 2;
+
 function Trilha({ emAndamento }: { emAndamento: LabCenarioEmAndamento }) {
   const cliente = useQueryClient();
   const navegar = useNavigate();
   const [intervalo, setIntervalo] = useState<Intervalo | null>(null);
   const { trilha, cenario, tentativa } = emAndamento;
+
+  /** Conclui o cenário atual (nos dois formatos): abre o resumo, ou o resultado se era o último. */
+  async function concluirCenario(tentativaId: string) {
+    const conclusao = await testeApi.concluir(tentativaId);
+    void cliente.invalidateQueries({ queryKey: chaves.painel });
+    if (conclusao.resultadoDaSessao) {
+      cliente.removeQueries({ queryKey: chaves.proximoDoTeste });
+      navegar(`/lab/resultado/${conclusao.resultadoDaSessao}`, { replace: true });
+      return;
+    }
+    setIntervalo(conclusao);
+  }
 
   if (intervalo?.proximo) {
     const proximo = intervalo.proximo;
@@ -312,30 +335,35 @@ function Trilha({ emAndamento }: { emAndamento: LabCenarioEmAndamento }) {
       </ol>
       {trilha.origem === "interno" ? <ReiniciarTeste /> : null}
 
-      <div className="bg-[#020617]">
-        <TreinamentoPalco
+      {ehFormato2(cenario) ? (
+        // Formato 2: cartão neutro, sem cena animada (veja docs/leadership-lab-teste-por-cenarios.md).
+        <CenarioFormato2
           key={tentativa.id}
           cenario={cenario}
-          tentativaInicial={{ id: tentativa.id, respostas: tentativa.respostas }}
+          tentativa={{ id: tentativa.id, respostas: tentativa.respostas }}
           eyebrow={`Teste do Leadership Lab · cenário ${trilha.atual} de ${trilha.total}`}
-          abrirPelaAbertura
-          // A trilha já foi criada pelo servidor: "Iniciar" só abre a cena.
-          aoIniciar={async () => ({ id: tentativa.id, respostas: tentativa.respostas })}
           aoResponder={(tentativaId, perguntaId, alternativa) =>
             testeApi.responder(tentativaId, perguntaId, alternativa)
           }
-          aoFinalizar={async (tentativaId) => {
-            const conclusao = await testeApi.concluir(tentativaId);
-            void cliente.invalidateQueries({ queryKey: chaves.painel });
-            if (conclusao.resultadoDaSessao) {
-              cliente.removeQueries({ queryKey: chaves.proximoDoTeste });
-              navegar(`/lab/resultado/${conclusao.resultadoDaSessao}`, { replace: true });
-              return;
-            }
-            setIntervalo(conclusao);
-          }}
+          aoFinalizar={concluirCenario}
         />
-      </div>
+      ) : (
+        <div className="bg-[#020617]">
+          <TreinamentoPalco
+            key={tentativa.id}
+            cenario={cenario}
+            tentativaInicial={{ id: tentativa.id, respostas: tentativa.respostas }}
+            eyebrow={`Teste do Leadership Lab · cenário ${trilha.atual} de ${trilha.total}`}
+            abrirPelaAbertura
+            // A trilha já foi criada pelo servidor: "Iniciar" só abre a cena.
+            aoIniciar={async () => ({ id: tentativa.id, respostas: tentativa.respostas })}
+            aoResponder={(tentativaId, perguntaId, alternativa) =>
+              testeApi.responder(tentativaId, perguntaId, alternativa)
+            }
+            aoFinalizar={concluirCenario}
+          />
+        </div>
+      )}
     </div>
   );
 }

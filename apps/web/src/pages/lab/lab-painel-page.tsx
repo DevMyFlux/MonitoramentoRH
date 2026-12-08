@@ -1,4 +1,4 @@
-import type { LabPainel, LabSkillDoPainel } from "@my-flux/shared";
+import { LAB_TEMPO_DE_REFERENCIA_S, type LabPainel, type LabSkillDoPainel } from "@my-flux/shared";
 import { ArrowRight } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -194,7 +194,11 @@ function PainelCompleto({ painel }: { painel: LabPainel }) {
           {...(indicadores.agilidadeMedia === null
             ? {}
             : { anel: { valor: indicadores.agilidadeMedia, tom: "info" as const } })}
-          detalhe="Quão rápido você decide, dentro do tempo"
+          detalhe={
+            painel.modoDoTeste === "cenarios"
+              ? `Seu tempo de resposta frente à referência de ${LAB_TEMPO_DE_REFERENCIA_S} s por pergunta`
+              : "Quão rápido você decide, dentro do tempo"
+          }
         />
         <Estatistica
           rotulo="Último teste"

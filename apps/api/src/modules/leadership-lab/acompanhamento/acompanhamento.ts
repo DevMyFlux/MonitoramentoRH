@@ -20,12 +20,13 @@ import {
   type LabAtor,
   type LabFiltroDoAcompanhamento,
   type NivelDeGovernanca,
-  type TreinoCenario,
+  type LeituraDoCenario,
   type TreinoDesfecho,
   type TreinoPublico,
   labFiltroDoAcompanhamentoSchema,
   labLimiteDoAcompanhamento,
-  treinoCenarioSchema,
+  lerConteudoDoCenario,
+  leituraDoCenario,
   treinoPublicos
 } from "@my-flux/shared";
 import type { AuthenticatedUser } from "@my-flux/types";
@@ -38,8 +39,9 @@ const arredondar = (n: number) => Math.round(n * 10) / 10;
 const media = (valores: number[]): number | null =>
   valores.length === 0 ? null : arredondar(valores.reduce((a, b) => a + b, 0) / valores.length);
 
-const cenarioDe = (conteudo: Prisma.JsonValue): TreinoCenario =>
-  treinoCenarioSchema.parse(conteudo);
+/** O cenário gravado (de qualquer formato) na leitura comum que o acompanhamento usa. */
+const cenarioDe = (conteudo: Prisma.JsonValue): LeituraDoCenario =>
+  leituraDoCenario(lerConteudoDoCenario(conteudo));
 const publicoDe = (valor: string | null): TreinoPublico | null =>
   valor !== null && (treinoPublicos as readonly string[]).includes(valor)
     ? (valor as TreinoPublico)
@@ -542,7 +544,7 @@ export class AcompanhamentoDoLab {
     });
 
     type Grupo = {
-      versao: { numero: number; cenarioId: string; slug: string; cenario: TreinoCenario };
+      versao: { numero: number; cenarioId: string; slug: string; cenario: LeituraDoCenario };
       pessoas: Set<string>;
       vezes: number;
       cumpridas: number;

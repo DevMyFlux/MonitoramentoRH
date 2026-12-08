@@ -20,8 +20,10 @@ import {
   temVinculo,
   TreinoErroDoMotor,
   treinoCenarioSchema,
-  validarCenarioImportado,
+  validarCenarioDeQualquerFormato,
+  TREINO_V2_SCENE_PACK,
   type TreinoProblemaDeAutoria,
+  type TreinoV2Aviso,
   visaoDoParticipante,
   type TreinoAtor,
   type TreinoCenario,
@@ -68,6 +70,17 @@ function inicioDoDiaEmSaoPaulo(agora: Date): Date {
 }
 
 type Db = PrismaClient;
+
+/** O que a gravação de um cenário precisa, de qualquer formato (veja validoOuErro). */
+type CenarioParaGravar = {
+  formato: 1 | 2;
+  conteudo: unknown;
+  slug: string;
+  title: string;
+  area: string;
+  publico: string | null;
+  scenePack: string;
+};
 
 export type RelatorioDeImportacao = {
   /** A posição do item na lista enviada (começa em 0). */
@@ -591,13 +604,35 @@ export class ServicoDeTreinamentos {
 
   validar(ator: TreinoAtor, conteudo: unknown) {
     this.exigirPapel(ator, "administrador");
-    const resultado = validarCenarioImportado(conteudo);
+    const resultado = validarCenarioDeQualquerFormato(conteudo);
     if (!resultado.ok) return { valido: false as const, problemas: resultado.problemas };
+    if (resultado.formato === 2) {
+      const c = resultado.cenario;
+      return {
+        valido: true as const,
+        problemas: [],
+        resumo: {
+          formato: 2 as const,
+          slug: c.slug,
+          titulo: c.title,
+          area: c.area,
+          scenePack: TREINO_V2_SCENE_PACK,
+          exemplo: c.exemplo,
+          publico: c.publico,
+          // No formato 2 cada pergunta é uma decisão; não há acontecimentos nem resultados em níveis.
+          decisoes: c.questions.length,
+          acontecimentos: 0,
+          resultados: 0,
+          avisos: resultado.avisos
+        }
+      };
+    }
     const c = resultado.cenario;
     return {
       valido: true as const,
       problemas: [],
       resumo: {
+        formato: 1 as const,
         slug: c.slug,
         titulo: c.title,
         area: c.area,
@@ -606,18 +641,32 @@ export class ServicoDeTreinamentos {
         publico: c.publico ?? null,
         decisoes: c.decisions.length,
         acontecimentos: c.events.length,
-        resultados: c.outcomes.length
+        resultados: c.outcomes.length,
+        avisos: [] as TreinoV2Aviso[]
       }
     };
   }
 
-  private validoOuErro(conteudo: unknown): TreinoCenario {
-    const resultado = validarCenarioImportado(conteudo);
+  /**
+   * Valida o conteúdo de qualquer formato e devolve o que a gravação precisa: o conteúdo normalizado e
+   * os campos que o cadastro do cenário espelha (slug, título, área, público, pacote de cena).
+   */
+  private validoOuErro(conteudo: unknown): CenarioParaGravar {
+    const resultado = validarCenarioDeQualquerFormato(conteudo);
     if (!resultado.ok)
       throw new HttpError(422, "TREINO_CENARIO_INVALIDO", "O cenário tem problemas de autoria.", {
         problemas: resultado.problemas
       });
-    return resultado.cenario;
+    const c = resultado.cenario;
+    return {
+      formato: resultado.formato,
+      conteudo: c,
+      slug: c.slug,
+      title: c.title,
+      area: c.area,
+      publico: c.publico ?? null,
+      scenePack: resultado.formato === 2 ? TREINO_V2_SCENE_PACK : (c as TreinoCenario).scenePack
+    };
   }
 
   /** ADMIN e DEV editam a configuração; o RH (e o DEV) só a leem. */
@@ -687,7 +736,7 @@ export class ServicoDeTreinamentos {
           data: {
             slug: cenario.slug,
             area: cenario.area,
-            publico: cenario.publico ?? null,
+            publico: cenario.publico,
             titulo: cenario.title,
             criadoPor: ator.userId,
             criadoEm: agora,
@@ -696,7 +745,7 @@ export class ServicoDeTreinamentos {
             versoes: {
               create: {
                 numero: 1,
-                conteudo: json(cenario),
+                conteudo: json(cenario.conteudo),
                 scenePack: cenario.scenePack,
                 criadoPor: ator.userId,
                 criadoEm: agora
@@ -731,7 +780,7 @@ export class ServicoDeTreinamentos {
     this.exigirPapel(ator, "administrador");
     const itens: RelatorioDeImportacao[] = [];
     for (const [indice, bruto] of brutos.entries()) {
-      const validado = validarCenarioImportado(bruto);
+      const validado = validarCenarioDeQualquerFormato(bruto);
       if (!validado.ok) {
         itens.push({
           indice,
@@ -783,22 +832,34 @@ export class ServicoDeTreinamentos {
         data: {
           cenarioId,
           numero,
-          conteudo: json(cenario),
+          conteudo: json(cenario.conteudo),
           scenePack: cenario.scenePack,
           criadoPor: ator.userId,
           criadoEm: agora
         }
       });
-      await tx.treinoCenario.update({
-        where: { id: cenarioId },
-        data: {
-          titulo: cenario.title,
-          area: cenario.area,
-          publico: cenario.publico ?? null,
-          alteradoPor: ator.userId,
-          alteradoEm: agora
-        }
+      // Título, área e público do cenário descrevem o que está EM USO. Enquanto não há versão aprovada,
+      // seguem o rascunho mais recente; depois, só mudam quando uma versão nova é aprovada.
+      const emUso = await tx.treinoCenarioVersao.count({
+        where: { cenarioId, aprovadoEm: { not: null } }
       });
+      if (emUso === 0) {
+        await tx.treinoCenario.update({
+          where: { id: cenarioId },
+          data: {
+            titulo: cenario.title,
+            area: cenario.area,
+            publico: cenario.publico,
+            alteradoPor: ator.userId,
+            alteradoEm: agora
+          }
+        });
+      } else {
+        await tx.treinoCenario.update({
+          where: { id: cenarioId },
+          data: { alteradoPor: ator.userId, alteradoEm: agora }
+        });
+      }
       await this.auditar(
         tx,
         ator,
@@ -806,7 +867,9 @@ export class ServicoDeTreinamentos {
         "treinamentos.cenario",
         cenarioId,
         { titulo: existente.titulo, area: existente.area },
-        { titulo: cenario.title, area: cenario.area, versao: numero }
+        emUso === 0
+          ? { titulo: cenario.title, area: cenario.area, versao: numero }
+          : { titulo: existente.titulo, area: existente.area, versao: numero }
       );
       return { id: cenarioId, versaoId: versao.id, numero };
     });
@@ -822,7 +885,7 @@ export class ServicoDeTreinamentos {
     if (versao.aprovadoEm)
       throw new HttpError(409, "TREINO_VERSAO_JA_APROVADA", "Esta versão já foi aprovada.");
     // O conteúdo gravado é revalidado: uma versão inválida nunca é aprovada.
-    this.validoOuErro(versao.conteudo);
+    const conteudo = this.validoOuErro(versao.conteudo);
     return this.db.$transaction(async (tx) => {
       const agora = this.agora();
       const alteradas = await tx.treinoCenarioVersao.updateMany({
@@ -831,9 +894,25 @@ export class ServicoDeTreinamentos {
       });
       if (alteradas.count === 0)
         throw new HttpError(409, "TREINO_VERSAO_JA_APROVADA", "Esta versão já foi aprovada.");
+      // Título, área e público passam a refletir a versão aprovada MAIS NOVA (aprovar uma antiga, quando
+      // já existe uma aprovada mais nova, não os muda).
+      const maisNovaAprovada = await tx.treinoCenarioVersao.count({
+        where: { cenarioId, aprovadoEm: { not: null }, numero: { gt: versao.numero } }
+      });
       await tx.treinoCenario.update({
         where: { id: cenarioId },
-        data: { status: "aprovado", alteradoPor: ator.userId, alteradoEm: agora }
+        data: {
+          status: "aprovado",
+          ...(maisNovaAprovada === 0
+            ? {
+                titulo: conteudo.title,
+                area: conteudo.area,
+                publico: conteudo.publico
+              }
+            : {}),
+          alteradoPor: ator.userId,
+          alteradoEm: agora
+        }
       });
       await this.auditar(tx, ator, "APPROVE", "treinamentos.cenario_versao", versaoId, null, {
         cenarioId,
@@ -943,6 +1022,13 @@ export class ServicoDeTreinamentos {
       );
     if (!turma.ativa)
       throw new HttpError(409, "TREINO_TURMA_INATIVA", "Esta turma não está ativa.");
+    // O formato 2 (3 alternativas, sem cena animada) só roda no teste por cenários do Lab.
+    if ((versao.conteudo as { formato?: unknown } | null)?.formato === 2)
+      throw new HttpError(
+        409,
+        "TREINO_FORMATO_SO_NO_LAB",
+        "Este cenário é do formato 2 e só é usado no teste por cenários do Leadership Lab; não pode ser atribuído a uma turma."
+      );
     return this.db.$transaction(async (tx) => {
       const agora = this.agora();
       const atribuicao = await tx.treinoAtribuicao.create({

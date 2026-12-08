@@ -114,7 +114,9 @@ describe.skipIf(!integrationEnabled)("rotas dos Treinamentos Interativos", () =>
     ({ buildApp } = await import("../../app.js"));
     const { prisma } = await import("../../lib/prisma.js");
     desligarPrisma = () => prisma.$disconnect();
-    app = await buildApp({ treinamentos: { config: { limiteTentativasDia: null }, abertoParaComum: true } });
+    app = await buildApp({
+      treinamentos: { config: { limiteTentativasDia: null }, abertoParaComum: true }
+    });
 
     papeis.COMUM = banco.base.roleId;
     for (const [nome, nivel] of [
@@ -471,8 +473,151 @@ describe.skipIf(!integrationEnabled)("rotas dos Treinamentos Interativos", () =>
     expect(auditada[0].n).toBe(1);
   });
 
+  it("título, área e público do cenário seguem a versão em uso: um rascunho novo não os muda; aprovar sim", async () => {
+    const versao = (titulo: string, publico: string) => ({
+      ...structuredClone(plantao),
+      slug: "teste-metadados-da-versao",
+      title: titulo,
+      publico
+    });
+    const linha = async () =>
+      (
+        await consulta(`SELECT titulo, publico, status FROM treinamentos.cenario WHERE id = $1`, [
+          id
+        ])
+      )[0];
+
+    const criado = await chamar(admin, "POST", "/cenarios", {
+      conteudo: versao("Título da v1", "rh")
+    });
+    expect(criado.statusCode, criado.body).toBe(201);
+    const id = criado.json().data.id as string;
+    const v1 = criado.json().data.versaoId as string;
+
+    // Sem versão aprovada, o cenário segue o rascunho mais recente (a lista da configuração).
+    const rascunho = await chamar(admin, "POST", `/cenarios/${id}/versoes`, {
+      conteudo: versao("Título da v2 (rascunho)", "rh")
+    });
+    expect(await linha()).toMatchObject({ titulo: "Título da v2 (rascunho)", publico: "rh" });
+    expect(
+      (await chamar(admin, "POST", `/cenarios/${id}/aprovar`, { versaoId: v1 })).statusCode
+    ).toBe(200);
+    expect(await linha()).toMatchObject({
+      titulo: "Título da v1",
+      publico: "rh",
+      status: "aprovado"
+    });
+
+    // Com a v1 em uso, uma v3 em rascunho que muda título e público NÃO muda o cenário.
+    const v3 = await chamar(admin, "POST", `/cenarios/${id}/versoes`, {
+      conteudo: versao("Título da v3", "administrativo-geral")
+    });
+    expect(v3.statusCode, v3.body).toBe(201);
+    expect(await linha()).toMatchObject({
+      titulo: "Título da v1",
+      publico: "rh",
+      status: "aprovado"
+    });
+
+    // Ao aprovar a v3, o cenário passa a refletir o que foi aprovado.
+    expect(
+      (
+        await chamar(admin, "POST", `/cenarios/${id}/aprovar`, {
+          versaoId: v3.json().data.versaoId
+        })
+      ).statusCode
+    ).toBe(200);
+    expect(await linha()).toMatchObject({
+      titulo: "Título da v3",
+      publico: "administrativo-geral",
+      status: "aprovado"
+    });
+
+    // Aprovar uma versão mais antiga (a v2) não desfaz a mais nova.
+    expect(
+      (
+        await chamar(admin, "POST", `/cenarios/${id}/aprovar`, {
+          versaoId: rascunho.json().data.versaoId
+        })
+      ).statusCode
+    ).toBe(200);
+    expect(await linha()).toMatchObject({
+      titulo: "Título da v3",
+      publico: "administrativo-geral"
+    });
+  });
+
+  it("formato 2: valida, importa como rascunho, aprova e NÃO deixa atribuir a uma turma", async () => {
+    const pacote = JSON.parse(
+      readFileSync(
+        new URL("../../../../../docs/cenarios-lab-v2/cenarios_leadership.json", import.meta.url),
+        "utf8"
+      )
+    ) as { cenarios: Record<string, unknown>[] };
+    const [a, b] = pacote.cenarios as [Record<string, unknown>, Record<string, unknown>];
+
+    // validar: aceita o item do pacote (reequilibrado: sem aviso de viés de tamanho)
+    const v = await chamar(admin, "POST", "/cenarios/validar", { conteudo: a });
+    expect(v.statusCode, v.body).toBe(200);
+    expect(v.json().data).toMatchObject({
+      valido: true,
+      resumo: { formato: 2, slug: "adm-01", publico: "administrativo-geral", decisoes: 5 }
+    });
+    expect(v.json().data.resumo.avisos).toEqual([]);
+    // ...e avisa do viés (aviso, não erro) quando a certa é sempre a mais longa
+    const enviesado = structuredClone(a) as { perguntas: { alternativas: { t: string; a: boolean }[] }[] };
+    for (const p of enviesado.perguntas)
+      for (const alt of p.alternativas) if (alt.a) alt.t = `${alt.t} ${"e ainda explicar o motivo ".repeat(4)}`;
+    const venv = await chamar(admin, "POST", "/cenarios/validar", { conteudo: enviesado });
+    expect(venv.statusCode, venv.body).toBe(200);
+    expect(venv.json().data).toMatchObject({ valido: true });
+    expect(venv.json().data.resumo.avisos[0]).toMatchObject({ codigo: "aderente-mais-longa" });
+
+    // importar: cria como rascunho, repetido é "já existe", inválido traz o caminho
+    const ruim = { ...b, publico: "XXX" };
+    const imp = await chamar(admin, "POST", "/cenarios/importar", { cenarios: [a, a, ruim] });
+    expect(imp.statusCode, imp.body).toBe(200);
+    expect(imp.json().data).toMatchObject({ criados: 1, jaExistem: 1, invalidos: 1 });
+    const criado = imp.json().data.itens[0] as { cenarioId: string };
+    const lista = (await chamar(admin, "GET", "/cenarios")).json().data as {
+      id: string;
+      slug: string;
+      status: string;
+      publico: string | null;
+      versoes: { id: string; scenePack: string }[];
+    }[];
+    const linha = lista.find((c) => c.id === criado.cenarioId)!;
+    expect(linha).toMatchObject({
+      slug: "adm-01",
+      status: "rascunho",
+      publico: "administrativo-geral"
+    });
+    expect(linha.versoes[0]!.scenePack).toBe("formato-2");
+
+    // aprovar: segue o fluxo de sempre (ADMIN); atribuir a turma é recusado: o formato 2 é do teste do Lab
+    const aprovado = await chamar(admin, "POST", `/cenarios/${criado.cenarioId}/aprovar`, {
+      versaoId: linha.versoes[0]!.id
+    });
+    expect(aprovado.statusCode, aprovado.body).toBe(200);
+    const atribuir = await chamar(admin, "POST", "/atribuicoes", {
+      versaoId: linha.versoes[0]!.id,
+      turmaId: turmaA
+    });
+    expect(atribuir.statusCode).toBe(409);
+    expect(atribuir.json().code).toBe("TREINO_FORMATO_SO_NO_LAB");
+
+    // nova versão do mesmo cenário em formato 2 também passa (mesmo slug)
+    const v2 = await chamar(admin, "POST", `/cenarios/${criado.cenarioId}/versoes`, {
+      conteudo: a
+    });
+    expect(v2.statusCode, v2.body).toBe(201);
+    expect(v2.json().data.numero).toBe(2);
+  });
+
   it("limite de tentativas por dia, quando configurado", async () => {
-    const limitado = await buildApp({ treinamentos: { config: { limiteTentativasDia: 1 }, abertoParaComum: true } });
+    const limitado = await buildApp({
+      treinamentos: { config: { limiteTentativasDia: 1 }, abertoParaComum: true }
+    });
     try {
       const novo = await participante(turmaA);
       const primeira = await chamar(

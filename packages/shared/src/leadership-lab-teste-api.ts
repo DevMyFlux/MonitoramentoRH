@@ -10,8 +10,8 @@ import { treinoPublicos } from "./treinamento-schema.js";
 const publico = z.enum(treinoPublicos);
 const origem = z.enum(labOrigens);
 
-/** O cenário como o participante o vê durante o teste (visaoDoParticipante). */
-export const labCenarioDoTesteSchema = z.object({
+/** O cenário do formato 1 como o participante o vê durante o teste (visaoDoParticipante). */
+export const labCenarioDoTesteV1Schema = z.object({
   slug: z.string(),
   area: z.string(),
   title: z.string(),
@@ -30,6 +30,39 @@ export const labCenarioDoTesteSchema = z.object({
     })
   )
 });
+
+/**
+ * O cenário do formato 2 como o participante o vê (visaoDoParticipanteV2): cena e pergunta em texto, 3
+ * alternativas e a PONTE de cada pergunta, só se a anterior já foi respondida (nula antes disso).
+ */
+export const labCenarioDoTesteV2Schema = z.object({
+  formato: z.literal(2),
+  slug: z.string(),
+  area: z.string(),
+  title: z.string(),
+  tema: z.string(),
+  visual: z.string(),
+  intro: z.string(),
+  exemplo: z.boolean(),
+  scenePack: z.string(),
+  questions: z.array(
+    z.object({
+      id: z.string(),
+      cena: z.string(),
+      prompt: z.string(),
+      ponte: z.string().nullable(),
+      alternatives: z.array(z.object({ indice: z.number().int(), text: z.string() }))
+    })
+  )
+});
+export type LabCenarioDoTesteV2 = z.infer<typeof labCenarioDoTesteV2Schema>;
+export type LabCenarioDoTesteV1 = z.infer<typeof labCenarioDoTesteV1Schema>;
+
+/** O cenário durante o teste, em qualquer formato (o 2 traz `formato: 2`; o 1 não traz o campo). */
+export const labCenarioDoTesteSchema = z.union([
+  labCenarioDoTesteV2Schema,
+  labCenarioDoTesteV1Schema
+]);
 
 /** A reação de uma alternativa: aparece só depois de escolher. */
 export const labReacaoSchema = z.object({
@@ -98,8 +131,11 @@ export type LabTesteProxima = z.infer<typeof labTesteProximaSchema>;
 
 /** POST /teste/:id/respostas. */
 export const labRespostaDeCenarioSchema = labRespostaDoCenarioSchema.extend({
-  respondidas: z.number().int()
+  respondidas: z.number().int(),
+  /** Só no formato 2: a ponte da pergunta seguinte, já ligada à alternativa escolhida. */
+  ponteDaProxima: z.string().nullable().optional()
 });
+export type LabRespostaDeCenario = z.infer<typeof labRespostaDeCenarioSchema>;
 
 const desfechoSchema = z.object({
   events: z.array(
@@ -149,6 +185,8 @@ export const labResultadoDosCenariosSchema = z.object({
   cenarios: z.array(
     z.object({
       ordem: z.number().int(),
+      /** 1 ou 2; ausente (servidor antigo) vale 1. */
+      formato: z.union([z.literal(1), z.literal(2)]).optional(),
       titulo: z.string(),
       area: z.string(),
       exemplo: z.boolean(),

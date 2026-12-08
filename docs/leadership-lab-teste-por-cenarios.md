@@ -10,6 +10,17 @@ conduzido pela IA continua no código, atrás de uma chave, para reverter.
 | -------------------- | ------------------------------- | --------------------------------------------------- |
 | `LAB_TESTE_MODO`     | `cenarios` (padrão) ou `legado` | `cenarios`: a trilha. `legado`: as situações da IA. |
 | `LAB_TESTE_CENARIOS` | inteiro de 1 a 10 (padrão 3)    | Quantos cenários compõem um teste.                  |
+| `LAB_TESTE_FORMATO`  | `1` (padrão) ou `2`             | O formato dos cenários servidos (veja abaixo).      |
+
+**Formato dos cenários.** O formato 1 é o dos 40 cenários de `docs/cenarios-lab/` (4 alternativas, cena
+animada, acontecimentos e resultados). O formato 2 é o dos 40 cenários de `docs/cenarios-lab-v2/` (3
+alternativas, 1 aderente por pergunta, ponte pela resposta anterior, encerramento por faixa de
+aderentes; só cartão de texto). Uma trilha usa **um formato só**, o do ambiente: um cenário aprovado do
+outro formato **não é servido**. Por isso aprovar cenários do formato 2 não muda nada para os
+participantes até `LAB_TESTE_FORMATO=2` ser ligado (e voltar a `1` desfaz). No formato 2, a aderência
+é `aderentes ÷ 5 × 100` e a faixa do encerramento sai da contagem (4–5 alto, 2–3 médio, 0–1 baixo, ou
+o `faixas` do próprio cenário). O cenário do formato 2 não pode ser atribuído a uma turma de
+Treinamentos (409 `TREINO_FORMATO_SO_NO_LAB`).
 
 O painel (`GET /leadership-lab/painel`) informa `modoDoTeste`, e a tela escolhe a trilha ou o legado.
 Em `cenarios`, `POST /sessoes` (teste da IA) responde 409 `LAB_MODO_CENARIOS`; em `legado`, a trilha
@@ -100,13 +111,13 @@ Migração `0025_treinamentos_configuracao` (aditiva, com `down.sql`).
 Uma tela só para RH, ADMIN e DEV (substitui o antigo "Acompanhamento de treinamentos"; `/treinamentos/rh`
 redireciona para cá). Rotas `GET /api/v1/leadership-lab/acompanhamento/...`:
 
-| Rota | O que devolve |
-| --- | --- |
-| `resumo` | totais, funil (cadastrados → iniciaram → concluíram), por turma, por público, testes internos à parte e as opções dos filtros |
-| `pessoas` | cada pessoa com turmas, nível, área e o último teste |
-| `pessoas/:id` | a linha do tempo da pessoa: por cenário, as 5 decisões (cumpriu ou não), os desfechos, as alternativas escolhidas, os tempos, as contestações e a comparação com o grupo |
-| `cenarios` | por cenário e versão: decisões mais descumpridas e alternativas mais escolhidas |
-| `exportar?visao=sessoes\|cenarios` | CSV (`;`, vírgula decimal, BOM) com os **mesmos filtros e a mesma visibilidade** |
+| Rota                               | O que devolve                                                                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `resumo`                           | totais, funil (cadastrados → iniciaram → concluíram), por turma, por público, testes internos à parte e as opções dos filtros                                            |
+| `pessoas`                          | cada pessoa com turmas, nível, área e o último teste                                                                                                                     |
+| `pessoas/:id`                      | a linha do tempo da pessoa: por cenário, as 5 decisões (cumpriu ou não), os desfechos, as alternativas escolhidas, os tempos, as contestações e a comparação com o grupo |
+| `cenarios`                         | por cenário e versão: decisões mais descumpridas e alternativas mais escolhidas                                                                                          |
+| `exportar?visao=sessoes\|cenarios` | CSV (`;`, vírgula decimal, BOM) com os **mesmos filtros e a mesma visibilidade**                                                                                         |
 
 Filtros (todas as rotas): `turmaId`, `publico`, `nivel`, `areaId`, `de`, `ate` (AAAA-MM-DD) e `status`
 (`em_andamento` ou `concluida`). Eles vão na URL da tela, que dá para compartilhar.
@@ -154,3 +165,13 @@ Integração com banco real (`trilha/trilha.integration.test.ts`), tela (`lab-tr
 fluxo por teclado no Chromium: `LAB_E2E=1 pnpm --filter @my-flux/api test:e2e`
 (`leadership-lab/e2e/trilha.e2e.test.ts`). O acompanhamento e as contestações têm integração própria
 (`acompanhamento/acompanhamento.integration.test.ts`) e testes de tela (`lab-acompanhamento.test.tsx`).
+
+## Rampa de dificuldade (formato 2)
+
+Cada cenário do formato 2 traz `dificuldade`: **1 = comum, 2 = média, 3 = difícil** (opcional; sem ele, vale 2). A trilha sobe de nível a cada cenário: com 3 cenários, o 1º é comum, o 2º médio e o 3º difícil.
+
+- **Escolha** (`apps/api/src/modules/leadership-lab/trilha/rampa.ts`): cada posição tem um nível-alvo (3 cenários: 1, 2, 3; 1 cenário: 1; 2: 1 e 3). Os inéditos vêm antes dos já feitos; entre os candidatos vale o nível mais perto do alvo (empate: sorteio nos inéditos, o feito há mais tempo nos já feitos). Se faltar cenário do nível-alvo, a trilha usa o mais próximo e **sai sempre em ordem crescente de nível**.
+- **Formato 1:** não muda. Sem nível, todos valem 2 e a escolha é a de sempre.
+- **O nível não vai ao navegador** e **não pesa na nota**: a aderência continua sendo aderentes ÷ 5 × 100.
+- **Atribuição de nível:** em `docs/cenarios-lab-v2/cenarios_leadership.json` (campo `dificuldade`); a classificação e os critérios estão em `scripts/vies/dificuldade.mjs`. Distribuição atual: por público, 3 comuns, 4 médios e 3 difíceis.
+- O validador de importação (`node scripts/importar-cenarios-v2.mjs <arquivo>`) mostra a distribuição por público e avisa quando falta algum nível.

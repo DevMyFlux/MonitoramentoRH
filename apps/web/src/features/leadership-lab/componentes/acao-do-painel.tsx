@@ -1,5 +1,5 @@
 import type { LabAcaoDoPainel } from "@my-flux/shared";
-import { labSituacaoDoMarco } from "@my-flux/shared";
+import { LAB_TEMPO_DE_REFERENCIA_S, labSituacaoDoMarco } from "@my-flux/shared";
 import { Play } from "lucide-react";
 import { BotaoLink, Button, MensagemDeErro } from "../ui";
 import type { ErroDaTela } from "../erros";
@@ -58,7 +58,7 @@ export function AcaoDoPainel({
       <CartaoDeTreinamento
         eyebrow="Próximo teste"
         titulo="Pronto para o próximo teste"
-        descricao="O teste é uma sequência de cenários do dia a dia de gestão, escolhidos para o seu público. Você decide, vê o que acontece e entende por quê. Sem limite de tempo."
+        descricao={`O teste é uma sequência de cenários do dia a dia de gestão, escolhidos para o seu público. Você decide, vê o que acontece e entende por quê. Não há limite de tempo: a agilidade compara o seu tempo de resposta com uma referência de ${LAB_TEMPO_DE_REFERENCIA_S} s por pergunta.`}
         acao={
           <BotaoLink to="/lab/teste" size="lg" icon={<Play size={16} aria-hidden="true" />}>
             Iniciar teste

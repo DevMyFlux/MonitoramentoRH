@@ -46,6 +46,12 @@ export type ConfigDoMotor = {
    * na configuração injetada pelos testes = legado, para os testes antigos seguirem iguais.
    */
   modoDoTeste?: LabModoDeTeste;
+  /**
+   * O formato dos cenários que o teste por cenários serve (LAB_TESTE_FORMATO): 1 (padrão: os de 4
+   * alternativas e cena animada) ou 2 (os de 3 alternativas, com ponte). Uma trilha usa um formato só.
+   * Cenário do outro formato, mesmo aprovado, não é servido: ligar o formato 2 é uma decisão explícita.
+   */
+  formatoDoTeste?: 1 | 2;
   /** Quantos cenários compõem um teste (LAB_TESTE_CENARIOS; padrão 3). */
   cenariosPorTeste?: number;
   /**
@@ -92,6 +98,14 @@ function modoDoTeste(env: Record<string, string | undefined>): LabModoDeTeste {
   );
 }
 
+/** LAB_TESTE_FORMATO: "1" (padrão) ou "2". Outro valor é erro de configuração. */
+function formatoDoTeste(env: Record<string, string | undefined>): 1 | 2 {
+  const bruto = env.LAB_TESTE_FORMATO?.trim();
+  if (!bruto || bruto === "1") return 1;
+  if (bruto === "2") return 2;
+  throw new ConfigDoLabInvalida(`LAB_TESTE_FORMATO aceita "1" ou "2" (recebido: "${bruto}").`);
+}
+
 export function lerConfigDoLab(env: Record<string, string | undefined>): ConfigDoMotor {
   const toleranciaTempoS = numero(env, "LAB_TOLERANCIA_TEMPO_S", { inteiro: false, minimo: 0 });
   if (toleranciaTempoS === undefined) {
@@ -102,6 +116,7 @@ export function lerConfigDoLab(env: Record<string, string | undefined>): ConfigD
   }
   return {
     modoDoTeste: modoDoTeste(env),
+    formatoDoTeste: formatoDoTeste(env),
     cenariosPorTeste: Math.min(
       LAB_CENARIOS_POR_TESTE_MAXIMO,
       numero(env, "LAB_TESTE_CENARIOS", { inteiro: true, minimo: 1 }) ??

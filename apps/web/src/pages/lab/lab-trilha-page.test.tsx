@@ -4,8 +4,12 @@
 import {
   type LabCenarioEmAndamento,
   type LabTesteProxima,
+  ponteDaProximaV2,
+  reacaoV2,
   validarCenarioImportado,
-  visaoDoParticipante
+  validarEnvelopeV2,
+  visaoDoParticipante,
+  visaoDoParticipanteV2
 } from "@my-flux/shared";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -25,7 +29,13 @@ vi.mock("../../features/treinamentos/palco/movimento", () => ({
 vi.mock("../../features/leadership-lab/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../features/leadership-lab/api")>()),
   labApi: { painel: vi.fn() },
-  testeApi: { proxima: vi.fn(), iniciar: vi.fn(), responder: vi.fn(), concluir: vi.fn(), reiniciar: vi.fn() }
+  testeApi: {
+    proxima: vi.fn(),
+    iniciar: vi.fn(),
+    responder: vi.fn(),
+    concluir: vi.fn(),
+    reiniciar: vi.fn()
+  }
 }));
 const teste = vi.mocked(testeApi);
 const lab = vi.mocked(labApi);
@@ -282,6 +292,67 @@ describe("a trilha no Palco", () => {
     expect(
       (screen.getByRole("button", { name: "Ver o desfecho" }) as HTMLButtonElement).disabled
     ).toBe(false);
+  });
+});
+
+describe("a trilha no formato 2", () => {
+  const relatorio = validarEnvelopeV2(
+    JSON.parse(
+      readFileSync(
+        resolve(process.cwd(), "../../docs/cenarios-lab-v2/cenarios_leadership.json"),
+        "utf8"
+      )
+    )
+  );
+  if (!relatorio.ok || !relatorio.itens[0]?.ok) throw new Error("fixture do formato 2 inválida");
+  const v2 = relatorio.itens[0].cenario;
+  const emAndamentoV2 = (): LabCenarioEmAndamento => ({
+    ...emAndamento(1),
+    cenario: visaoDoParticipanteV2(v2, {}) as LabCenarioEmAndamento["cenario"],
+    tentativa: { id: "t1", iniciadaEm: "2026-11-24T12:00:00Z", respostas: [] }
+  });
+
+  it("um cenário do formato 2 abre no cartão neutro (não no Palco) e responde pela mesma API", async () => {
+    teste.proxima.mockResolvedValue(emAndamentoV2());
+    teste.responder.mockResolvedValue({
+      perguntaId: "q1",
+      alternativa: 1,
+      reacao: reacaoV2(v2, "q1", 1),
+      respondidas: 1,
+      ponteDaProxima: ponteDaProximaV2(v2, "q1", 1)
+    });
+    abrir();
+    expect(await screen.findByRole("heading", { name: v2.title })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Iniciar" })).toBeNull(); // o botão do Palco
+    await userEvent.click(screen.getByTestId("comecar-cenario"));
+    await userEvent.click(screen.getAllByRole("radio")[1]!);
+    await userEvent.click(screen.getByTestId("confirmar-resposta"));
+    expect(teste.responder).toHaveBeenCalledWith("t1", "q1", 1);
+    expect(await screen.findByTestId("reacao")).toBeTruthy();
+    await userEvent.click(screen.getByTestId("proxima-pergunta"));
+    expect(screen.getByTestId("ponte").textContent).toBe(v2.questions[1]!.ponte!.B);
+  });
+
+  it("concluir o último cenário do formato 2 leva ao resultado da sessão", async () => {
+    const tudo = v2.questions.map((_, i) => ({
+      perguntaId: `q${i + 1}`,
+      alternativa: 0,
+      reacao: reacaoV2(v2, `q${i + 1}`, 0)
+    }));
+    teste.proxima.mockResolvedValue({
+      ...emAndamentoV2(),
+      tentativa: { id: "t1", iniciadaEm: "2026-11-24T12:00:00Z", respostas: tudo }
+    });
+    teste.concluir.mockResolvedValue({
+      ordem: 3,
+      desfecho: { events: [], outcomes: [] },
+      proximo: null,
+      resultadoDaSessao: "s1"
+    });
+    abrir();
+    await userEvent.click(await screen.findByTestId("concluir-cenario"));
+    expect(teste.concluir).toHaveBeenCalledWith("t1");
+    expect(await screen.findByText("tela do resultado")).toBeTruthy();
   });
 });
 

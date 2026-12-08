@@ -102,6 +102,14 @@ describe("resultado do teste por cenários", () => {
     expect(screen.getByText(/Texto de exemplo, ainda em validação/)).toBeTruthy();
   });
 
+  it("a agilidade explica que o tempo é comparado com a referência por pergunta", () => {
+    renderizar(<ResultadoDosCenarios resultado={resultado()} />);
+    const numeros = within(screen.getByRole("region", { name: "Números do teste" }));
+    expect(
+      numeros.getByText("Seu tempo de resposta frente à referência de 60 s por pergunta")
+    ).toBeTruthy();
+  });
+
   it("avisa que ainda será validado, que é experimental, e deixa contestar por cenário", () => {
     renderizar(<ResultadoDosCenarios resultado={resultado()} />);
     expect(screen.getByText(/ainda será validado pelo RH/)).toBeTruthy();
@@ -109,6 +117,46 @@ describe("resultado do teste por cenários", () => {
     expect(
       screen.getByRole("option", { name: "Cenário 1: Checklist de OS incompleto" })
     ).toBeTruthy();
+  });
+
+  it("formato 2: fala em perguntas e alternativa aderente, e mostra o que se esperava", () => {
+    const base = resultado();
+    const c = base.cenarios[0]!;
+    renderizar(
+      <ResultadoDosCenarios
+        resultado={{
+          ...base,
+          cenarios: [
+            {
+              ...c,
+              formato: 2,
+              scenePack: "formato-2",
+              decisoes: [
+                {
+                  id: "q1",
+                  label: "O que fazer primeiro?",
+                  procedure: "Listar e avisar.",
+                  cumpriu: true
+                },
+                {
+                  id: "q2",
+                  label: "O que fazer com os vencidos?",
+                  procedure: "Pedir agendamento.",
+                  cumpriu: false
+                }
+              ]
+            }
+          ]
+        }}
+      />
+    );
+    const numeros = within(screen.getByRole("region", { name: "Números do teste" }));
+    expect(numeros.getByText("1 de 2 perguntas com a alternativa aderente")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "As 5 perguntas" })).toBeTruthy();
+    expect(screen.getByLabelText("Aderente")).toBeTruthy();
+    expect(screen.getByLabelText("Não aderente")).toBeTruthy();
+    expect(screen.getByText(/O esperado: Pedir agendamento\./)).toBeTruthy();
+    expect(screen.queryByLabelText("Cumprida")).toBeNull();
   });
 
   it("resultado interno: avisa que não entra nos números e não oferece contestação", () => {
@@ -126,6 +174,12 @@ describe("botão do painel no modo por cenários", () => {
     aoIniciar: vi.fn(),
     modoDoTeste: "cenarios" as const
   };
+
+  it("iniciar: avisa que não há limite de tempo e qual é a referência da agilidade", () => {
+    renderizar(<AcaoDoPainel acao={painel().acao} {...props} />);
+    expect(screen.getByText(/Não há limite de tempo/)).toBeTruthy();
+    expect(screen.getByText(/referência de 60 s por pergunta/)).toBeTruthy();
+  });
 
   it("iniciar: leva à tela do teste (que tem o próprio botão), sem chamar a API do teste da IA", () => {
     const acao = painel().acao;
