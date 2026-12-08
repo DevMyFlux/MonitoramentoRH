@@ -18,7 +18,8 @@ import {
   TREINO_V2_ALTERNATIVAS,
   treinoCenarioV2Schema,
   treinoV2IdsDeAlternativa,
-  type TreinoCenarioV2
+  type TreinoCenarioV2,
+  type TreinoV2Rumo
 } from "./treinamento-schema-v2.js";
 
 /** O "pacote de cena" gravado para o formato 2 (que não tem cena animada: só um cartão neutro). */
@@ -40,11 +41,66 @@ function perguntaDe(cenario: TreinoCenarioV2, perguntaId: string) {
   return { pergunta, posicao };
 }
 
-function alternativaDe(cenario: TreinoCenarioV2, perguntaId: string, escolha: number) {
+type PerguntaBase = TreinoCenarioV2["questions"][number];
+/** O que uma pergunta mostra: a base ou a variante do rumo da história (mesmo formato, sem `variantes`). */
+export type PerguntaVigenteV2 = Pick<PerguntaBase, "cena" | "pergunta" | "ponte" | "alternativas">;
+
+/**
+ * O rumo da história na posição `posicao`: pelas respostas JÁ dadas antes dela (0 não aderentes =
+ * favorável, 1 = tenso, 2 ou mais = crítico). Para na primeira resposta que falta.
+ */
+export function rumoV2(
+  cenario: TreinoCenarioV2,
+  posicao: number,
+  escolhas: TreinoEscolhas
+): TreinoV2Rumo {
+  let erros = 0;
+  for (let j = 0; j < posicao; j++) {
+    const escolha = escolhas[treinoV2IdDaPergunta(j)];
+    if (escolha === undefined) break;
+    const alternativa = perguntaVigenteV2(cenario, j, escolhas).alternativas[escolha];
+    if (alternativa && !alternativa.aderente) erros += 1;
+  }
+  return erros === 0 ? "favoravel" : erros === 1 ? "tenso" : "critico";
+}
+
+/**
+ * A pergunta que vale na posição `posicao`, dadas as respostas anteriores. Sem variantes (ou sem a
+ * variante do rumo, ou sem a pergunta anterior respondida), vale a pergunta base: o cenário linear de
+ * sempre continua igual. Uma resposta futura nunca entra na conta.
+ */
+export function perguntaVigenteV2(
+  cenario: TreinoCenarioV2,
+  posicao: number,
+  escolhas: TreinoEscolhas
+): PerguntaVigenteV2 {
+  const base = cenario.questions[posicao]!;
+  const anteriorRespondida =
+    posicao === 0 || escolhas[treinoV2IdDaPergunta(posicao - 1)] !== undefined;
+  const variante =
+    anteriorRespondida && posicao > 0
+      ? base.variantes?.[rumoV2(cenario, posicao, escolhas)]
+      : undefined;
+  const corpo = variante ?? base;
+  return {
+    cena: corpo.cena,
+    pergunta: corpo.pergunta,
+    ponte: corpo.ponte ?? base.ponte,
+    alternativas: corpo.alternativas
+  };
+}
+
+function alternativaDe(
+  cenario: TreinoCenarioV2,
+  perguntaId: string,
+  escolha: number,
+  anteriores: TreinoEscolhas = {}
+) {
   const { pergunta, posicao } = perguntaDe(cenario, perguntaId);
+  const vigente = perguntaVigenteV2(cenario, posicao, anteriores);
   const alternativa =
     Number.isInteger(escolha) && escolha >= 0 && escolha < TREINO_V2_ALTERNATIVAS
-      ? pergunta.alternativas[escolha]
+      ? vigente.alternativas[escolha]
       : undefined;
   if (!alternativa)
     throw new TreinoErroDoMotor(
@@ -65,7 +121,7 @@ export function decisoesV2(cenario: TreinoCenarioV2, escolhas: TreinoEscolhas): 
         "TREINO_DECISOES_INCOMPLETAS",
         `Falta a resposta da pergunta "${id}".`
       );
-    decisoes[id] = alternativaDe(cenario, id, escolha).alternativa.aderente;
+    decisoes[id] = alternativaDe(cenario, id, escolha, escolhas).alternativa.aderente;
   });
   return decisoes;
 }
@@ -110,14 +166,39 @@ export function desfechoV2(cenario: TreinoCenarioV2, decisoes: TreinoDecisoes): 
 export function reacaoV2(
   cenario: TreinoCenarioV2,
   perguntaId: string,
-  escolha: number
+  escolha: number,
+  anteriores: TreinoEscolhas = {}
 ): TreinoBeat {
-  const { alternativa } = alternativaDe(cenario, perguntaId, escolha);
+  const { alternativa } = alternativaDe(cenario, perguntaId, escolha, anteriores);
   return {
     tone: alternativa.aderente ? "good" : "bad",
     title: alternativa.aderente ? "Aderente" : "Não aderente",
     text: alternativa.reacao,
-    scene: {}
+    scene: alternativa.efeito ?? {}
+  };
+}
+
+/**
+ * A pergunta seguinte já resolvida pela história: a ponte ligada à alternativa escolhida agora e a
+ * variante do rumo (que inclui esta resposta). Nula na última pergunta. `anteriores` são as respostas
+ * dadas ANTES desta.
+ */
+export function proximaPerguntaV2(
+  cenario: TreinoCenarioV2,
+  perguntaId: string,
+  escolha: number,
+  anteriores: TreinoEscolhas = {}
+) {
+  const { posicao } = alternativaDe(cenario, perguntaId, escolha, anteriores);
+  const proxima = cenario.questions[posicao + 1];
+  if (!proxima) return null;
+  const vigente = perguntaVigenteV2(cenario, posicao + 1, { ...anteriores, [perguntaId]: escolha });
+  return {
+    id: treinoV2IdDaPergunta(posicao + 1),
+    cena: vigente.cena,
+    prompt: vigente.pergunta,
+    ponte: vigente.ponte?.[treinoV2IdsDeAlternativa[escolha]!] ?? null,
+    alternatives: vigente.alternativas.map((a, indice) => ({ indice, text: a.texto }))
   };
 }
 
@@ -125,12 +206,10 @@ export function reacaoV2(
 export function ponteDaProximaV2(
   cenario: TreinoCenarioV2,
   perguntaId: string,
-  escolha: number
+  escolha: number,
+  anteriores: TreinoEscolhas = {}
 ): string | null {
-  const { posicao } = alternativaDe(cenario, perguntaId, escolha);
-  const proxima = cenario.questions[posicao + 1];
-  if (!proxima?.ponte) return null;
-  return proxima.ponte[treinoV2IdsDeAlternativa[escolha]!];
+  return proximaPerguntaV2(cenario, perguntaId, escolha, anteriores)?.ponte ?? null;
 }
 
 /**
@@ -147,11 +226,13 @@ export function visaoDoParticipanteV2(cenario: TreinoCenarioV2, escolhas: Treino
     visual: cenario.visual,
     intro: cenario.intro,
     exemplo: cenario.exemplo,
-    scenePack: TREINO_V2_SCENE_PACK,
-    questions: cenario.questions.map((q, i) => {
-      // A ponte só existe se a pergunta anterior foi respondida com uma alternativa válida.
+    scenePack: cenario.scenePack ?? TREINO_V2_SCENE_PACK,
+    questions: cenario.questions.map((_, i) => {
+      // A ponte só existe se a pergunta anterior foi respondida com uma alternativa válida; a variante
+      // do rumo também (as seguintes mostram a pergunta base, sem revelar nada do que ainda vem).
       const idEscolhido =
         i === 0 ? undefined : treinoV2IdsDeAlternativa[escolhas[treinoV2IdDaPergunta(i - 1)] ?? -1];
+      const q = perguntaVigenteV2(cenario, i, escolhas);
       return {
         id: treinoV2IdDaPergunta(i),
         cena: q.cena,
@@ -200,7 +281,10 @@ export type LeituraDoCenario = {
   questions: { id: string; prompt: string; alternatives: { text: string }[] }[];
 };
 
-export function leituraDoCenario(conteudo: ConteudoDeCenario): LeituraDoCenario {
+export function leituraDoCenario(
+  conteudo: ConteudoDeCenario,
+  escolhas: TreinoEscolhas = {}
+): LeituraDoCenario {
   if (conteudo.formato === 1) {
     const c = conteudo.cenario;
     return {
@@ -228,15 +312,22 @@ export function leituraDoCenario(conteudo: ConteudoDeCenario): LeituraDoCenario 
     publico: c.publico,
     exemplo: c.exemplo,
     scenePack: TREINO_V2_SCENE_PACK,
-    decisions: c.questions.map((q, i) => ({
-      id: treinoV2IdDaPergunta(i),
-      label: q.pergunta,
-      procedure: q.alternativas.find((a) => a.aderente)?.texto ?? ""
-    })),
-    questions: c.questions.map((q, i) => ({
-      id: treinoV2IdDaPergunta(i),
-      prompt: q.pergunta,
-      alternatives: q.alternativas.map((a) => ({ text: a.texto }))
-    }))
+    // Com as respostas dadas, cada pergunta é a variante que o participante de fato viu.
+    decisions: c.questions.map((_, i) => {
+      const q = perguntaVigenteV2(c, i, escolhas);
+      return {
+        id: treinoV2IdDaPergunta(i),
+        label: q.pergunta,
+        procedure: q.alternativas.find((a) => a.aderente)?.texto ?? ""
+      };
+    }),
+    questions: c.questions.map((_, i) => {
+      const q = perguntaVigenteV2(c, i, escolhas);
+      return {
+        id: treinoV2IdDaPergunta(i),
+        prompt: q.pergunta,
+        alternatives: q.alternativas.map((a) => ({ text: a.texto }))
+      };
+    })
   };
 }

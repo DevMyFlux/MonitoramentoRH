@@ -30,12 +30,17 @@ const slug = z
   .regex(/^[a-z][a-z0-9_-]{0,47}$/, "Use letras minúsculas, números, _ ou - (até 48).");
 const texto = (max: number) => z.string().trim().min(1).max(max);
 
+/** Comandos de cena: chave e valor curtos (o pacote de cena decide o que cada um faz). */
+const efeitoSchema = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]{0,23}$/), z.string().max(80));
+
 const alternativaSchema = z.strictObject({
   id: z.enum(treinoV2IdsDeAlternativa),
   texto: texto(240),
   /** O que acontece com essa escolha: só aparece DEPOIS de responder. */
   reacao: texto(240),
-  aderente: z.boolean()
+  aderente: z.boolean(),
+  /** Efeito visível da escolha na cena (comandos do pacote de cena). Opcional. */
+  efeito: efeitoSchema.optional()
 });
 
 const ponteSchema = z.strictObject({
@@ -44,12 +49,31 @@ const ponteSchema = z.strictObject({
   C: texto(240)
 });
 
-const perguntaSchema = z.strictObject({
+/** Os "rumos" da história: pelo número de respostas não aderentes até ali (0, 1, 2 ou mais). */
+export const treinoV2Rumos = ["favoravel", "tenso", "critico"] as const;
+export type TreinoV2Rumo = (typeof treinoV2Rumos)[number];
+
+const corpoDePerguntaSchema = z.strictObject({
   cena: texto(160),
   pergunta: texto(200),
   /** Ausente na 1ª pergunta; obrigatória nas demais (veja a validação abaixo). */
   ponte: ponteSchema.optional(),
   alternativas: z.array(alternativaSchema).length(TREINO_V2_ALTERNATIVAS)
+});
+
+/**
+ * Variantes da pergunta por rumo da história (da 2ª pergunta em diante). Cada uma é uma situação com
+ * cena, contexto, pergunta e 3 alternativas (1 aderente) próprias; a que falta cai na pergunta base.
+ * A resposta continua gravada pela posição (q2…q5): a variante vigente se recalcula pelas respostas.
+ */
+const perguntaSchema = corpoDePerguntaSchema.extend({
+  variantes: z
+    .strictObject({
+      favoravel: corpoDePerguntaSchema.optional(),
+      tenso: corpoDePerguntaSchema.optional(),
+      critico: corpoDePerguntaSchema.optional()
+    })
+    .optional()
 });
 
 const faixasSchema = z.strictObject({
@@ -76,6 +100,11 @@ const cenarioV2BaseSchema = z.strictObject({
   locale: z.string().trim().min(2).max(10).default("pt-BR"),
   /** Conteúdo ainda não validado pela área responsável. A tela avisa. */
   exemplo: z.boolean().default(false),
+  /**
+   * O pacote de cena (o mundo animado) deste cenário. Ausente = o padrão do formato 2. Um pacote que a
+   * tela não conhece cai no cenário genérico (fundo escuro), nunca quebra.
+   */
+  scenePack: slug.optional(),
   questions: z.array(perguntaSchema).length(TREINO_V2_PERGUNTAS),
   encerramento: z.strictObject({ alto: texto(240), medio: texto(240), baixo: texto(240) }),
   faixas: faixasSchema.default({ altoMin: 4, medioMin: 2 })
@@ -85,20 +114,35 @@ export const treinoCenarioV2Schema = cenarioV2BaseSchema.superRefine((cenario, c
   const problema = (path: (string | number)[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
 
-  cenario.questions.forEach((pergunta, i) => {
-    const ids = pergunta.alternativas.map((a) => a.id).join("");
-    if (ids !== treinoV2IdsDeAlternativa.join(""))
-      problema(
-        ["questions", i, "alternativas"],
-        "As alternativas precisam ter os ids A, B e C, nessa ordem."
-      );
-
-    const aderentes = pergunta.alternativas.filter((a) => a.aderente).length;
+  const conferirAlternativas = (
+    alternativas: { id: string; aderente: boolean }[],
+    caminho: (string | number)[]
+  ) => {
+    if (alternativas.map((a) => a.id).join("") !== treinoV2IdsDeAlternativa.join(""))
+      problema(caminho, "As alternativas precisam ter os ids A, B e C, nessa ordem.");
+    const aderentes = alternativas.filter((a) => a.aderente).length;
     if (aderentes !== 1)
       problema(
-        ["questions", i, "alternativas"],
+        caminho,
         `Cada pergunta precisa de exatamente 1 alternativa aderente (tem ${aderentes}).`
       );
+  };
+
+  cenario.questions.forEach((pergunta, i) => {
+    conferirAlternativas(pergunta.alternativas, ["questions", i, "alternativas"]);
+
+    if (pergunta.variantes !== undefined) {
+      if (i === 0)
+        problema(
+          ["questions", i, "variantes"],
+          "A primeira pergunta não tem variantes (não há resposta anterior para ramificar)."
+        );
+      for (const rumo of treinoV2Rumos) {
+        const variante = pergunta.variantes[rumo];
+        if (!variante) continue;
+        conferirAlternativas(variante.alternativas, ["questions", i, "variantes", rumo, "alternativas"]);
+      }
+    }
 
     if (i === 0 && pergunta.ponte !== undefined)
       problema(

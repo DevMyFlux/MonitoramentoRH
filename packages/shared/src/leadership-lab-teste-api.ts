@@ -133,7 +133,21 @@ export type LabTesteProxima = z.infer<typeof labTesteProximaSchema>;
 export const labRespostaDeCenarioSchema = labRespostaDoCenarioSchema.extend({
   respondidas: z.number().int(),
   /** Só no formato 2: a ponte da pergunta seguinte, já ligada à alternativa escolhida. */
-  ponteDaProxima: z.string().nullable().optional()
+  ponteDaProxima: z.string().nullable().optional(),
+  /**
+   * Só no formato 2: a pergunta seguinte já resolvida pela história (a variante do rumo, com a ponte
+   * ligada à resposta). Nula na última. Quem não a usa continua com a pergunta que já tem.
+   */
+  proximaPergunta: z
+    .object({
+      id: z.string(),
+      cena: z.string(),
+      prompt: z.string(),
+      ponte: z.string().nullable(),
+      alternatives: z.array(z.object({ indice: z.number().int(), text: z.string() }))
+    })
+    .nullable()
+    .optional()
 });
 export type LabRespostaDeCenario = z.infer<typeof labRespostaDeCenarioSchema>;
 
