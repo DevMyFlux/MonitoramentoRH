@@ -336,7 +336,7 @@ function Trilha({ emAndamento }: { emAndamento: LabCenarioEmAndamento }) {
       {trilha.origem === "interno" ? <ReiniciarTeste /> : null}
 
       {ehFormato2(cenario) ? (
-        // Formato 2: cartão neutro, sem cena animada (veja docs/leadership-lab-teste-por-cenarios.md).
+        // Formato 2: o texto e as 3 alternativas num painel dentro do Palco animado (veja docs/leadership-lab-teste-por-cenarios.md).
         <CenarioFormato2
           key={tentativa.id}
           cenario={cenario}

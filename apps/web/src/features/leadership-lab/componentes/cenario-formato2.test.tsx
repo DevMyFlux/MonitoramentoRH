@@ -10,7 +10,7 @@ import {
   validarEnvelopeV2,
   visaoDoParticipanteV2
 } from "@my-flux/shared";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -97,10 +97,12 @@ describe("o cenário do formato 2", () => {
     const reacao = await screen.findByTestId("reacao");
     expect(reacao.textContent).toContain("Aderente.");
     expect(reacao.textContent).toContain(bruto.questions[0]!.alternativas[aderente]!.reacao);
-    // Depois de responder, as alternativas ficam travadas (não dá para trocar a resposta).
-    expect(screen.getAllByRole("radio").every((r) => (r as HTMLInputElement).disabled)).toBe(true);
+    // Depois de responder, vem o momento da consequência: as alternativas saem (não dá para trocar a
+    // resposta) e fica a escolha feita, com a reação.
+    expect(screen.queryAllByRole("radio")).toHaveLength(0);
+    expect(screen.getByText(/Você escolheu:/)).toBeTruthy();
     // A reação mora numa região que o leitor de tela anuncia.
-    expect(within(screen.getByRole("status")).getByTestId("reacao")).toBeTruthy();
+    expect(screen.getByTestId("reacao").closest('[role="status"]')).toBeTruthy();
   });
 
   it("uma escolha fora do aderente é dita em texto ('Não aderente'), não só pela cor", async () => {
@@ -110,6 +112,38 @@ describe("o cenário do formato 2", () => {
     await escolher(errada);
     await confirmar();
     expect((await screen.findByTestId("reacao")).textContent).toContain("Não aderente.");
+  });
+
+  it("a história ramifica: a pergunta seguinte chega da resposta com cena e alternativas próprias", async () => {
+    const aoResponder = vi.fn(
+      async (_t: string, perguntaId: string, alternativa: number): Promise<LabRespostaDeCenario> => ({
+        perguntaId,
+        alternativa,
+        reacao: reacaoV2(bruto, perguntaId, alternativa),
+        respondidas: 1,
+        ponteDaProxima: "Ponte da história.",
+        proximaPergunta: {
+          id: "q2",
+          cena: "Corredor, o chefe espera.",
+          prompt: "Pergunta da variante tensa?",
+          ponte: "Ponte da história.",
+          alternatives: [
+            { indice: 0, text: "Variante A" },
+            { indice: 1, text: "Variante B" },
+            { indice: 2, text: "Variante C" }
+          ]
+        }
+      })
+    );
+    montar({ aoResponder });
+    await userEvent.click(screen.getByTestId("comecar-cenario"));
+    await escolher(0);
+    await confirmar();
+    await userEvent.click(await screen.findByTestId("proxima-pergunta"));
+    expect(screen.getByRole("heading", { name: "Pergunta da variante tensa?" })).toBeTruthy();
+    expect(screen.getByText("Corredor, o chefe espera.")).toBeTruthy();
+    expect(screen.getByText("Variante B")).toBeTruthy();
+    expect(screen.queryByText(bruto.questions[1]!.pergunta)).toBeNull();
   });
 
   it("a ponte da pergunta seguinte é a ligada à alternativa escolhida; as outras não aparecem", async () => {

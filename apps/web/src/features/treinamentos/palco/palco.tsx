@@ -77,6 +77,8 @@ export type PropsDoPalco = {
   tremor?: number;
   /** Incrementar dispara o clarão branco. */
   clarao?: number;
+  /** Incrementar dispara o corte cinematográfico (varredura de luz) entre dois acontecimentos. */
+  transicao?: number;
   /** Rótulo do plano e horário no HUD. */
   hud: { titulo: string; hora?: string };
   telaCheia: { ativa: boolean; alternar: () => void };
@@ -94,6 +96,7 @@ export function Palco({
   plano,
   tremor = 0,
   clarao = 0,
+  transicao = 0,
   hud,
   telaCheia,
   legenda,
@@ -146,6 +149,13 @@ export function Palco({
           key={clarao}
           aria-hidden="true"
           className="palco-clarao pointer-events-none absolute inset-0"
+        />
+      ) : null}
+      {transicao > 0 && !reduzido ? (
+        <div
+          key={transicao}
+          aria-hidden="true"
+          className="palco-corte pointer-events-none absolute inset-0 z-[5]"
         />
       ) : null}
       <div
