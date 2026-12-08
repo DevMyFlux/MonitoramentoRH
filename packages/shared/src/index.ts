@@ -19,6 +19,7 @@ export * from "./schedule-templates.js";
 export * from "./shift-pattern.js";
 export * from "./suporte-api.js";
 export * from "./treinamento-schema.js";
+export * from "./treinamento-schema-v2.js";
 export * from "./treinamento-motor.js";
 export * from "./treinamento-importacao.js";
 export * from "./leadership-lab-teste.js";
