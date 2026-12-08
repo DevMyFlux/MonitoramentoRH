@@ -1,0 +1,499 @@
+{
+  "formato": 2,
+  "slug": "rh-10-ramificado",
+  "area": "rh",
+  "title": "A promoção contestada",
+  "tema": "Justiça e critérios",
+  "dificuldade": 3,
+  "visual": "Balança luminosa que oscila entre dois perfis; critérios flutuando como esferas que se encaixam.",
+  "intro": "Uma promoção foi concedida a um colaborador e outro, mais antigo, contesta. O gestor diz que decidiu por mérito.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "A contestação.",
+      "pergunta": "Como receber?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ouvir, agradecer a abertura e explicar que irá analisar os critérios.",
+          "reacao": "Ele se sente respeitado.",
+          "aderente": true,
+          "efeito": {
+            "colab": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Explicar que a promoção foi decisão do gestor e que não cabe rever.",
+          "reacao": "Ele se sente ignorado.",
+          "aderente": false,
+          "efeito": {
+            "colab": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que vai pedir ao gestor para rever a promoção.",
+          "reacao": "Promessa que não pode cumprir.",
+          "aderente": false,
+          "efeito": {
+            "colab": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Critérios.",
+      "pergunta": "O que verificar?",
+      "ponte": {
+        "A": "Você levanta os critérios.",
+        "B": "Você pede ao gestor justificativas.",
+        "C": "Você analisa o histórico."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "O tempo de casa de cada um, que costuma ser o critério mais objetivo.",
+          "reacao": "Ignora o mérito.",
+          "aderente": false,
+          "efeito": {
+            "balanca": "viesada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Se o promovido tem boa relação com o gestor e com a equipe.",
+          "reacao": "Foco errado.",
+          "aderente": false,
+          "efeito": {
+            "balanca": "viesada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Se havia critérios claros e consistência com casos semelhantes.",
+          "reacao": "A análise é objetiva.",
+          "aderente": true,
+          "efeito": {
+            "balanca": "criterios",
+            "criterios": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do RH, 10h. O colaborador contesta mais firme, citando o tempo de casa.",
+          "pergunta": "O que verificar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "O tempo de casa de cada um, que costuma ser o critério mais objetivo.",
+              "reacao": "Ignora o mérito.",
+              "aderente": false,
+              "efeito": {
+                "balanca": "viesada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Se o promovido tem boa relação com o gestor e com a equipe.",
+              "reacao": "Foco errado.",
+              "aderente": false,
+              "efeito": {
+                "balanca": "viesada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Se havia critérios claros e consistência com casos semelhantes.",
+              "reacao": "A análise é objetiva.",
+              "aderente": true,
+              "efeito": {
+                "balanca": "criterios",
+                "criterios": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Resultado da análise.",
+      "pergunta": "Como devolver ao colaborador?",
+      "ponte": {
+        "A": "Há inconsistências.",
+        "B": "Os critérios eram vagos.",
+        "C": "Os critérios eram claros e foram seguidos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar os critérios e mostrar um plano de crescimento.",
+          "reacao": "Ele entende e se engaja.",
+          "aderente": true,
+          "efeito": {
+            "colab": "ok",
+            "plano": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Responder que a promoção seguiu o processo da empresa e foi legítima.",
+          "reacao": "Ele continua insatisfeito.",
+          "aderente": false,
+          "efeito": {
+            "colab": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Comparar os dois colaboradores para mostrar por que um foi escolhido.",
+          "reacao": "Cria rivalidade.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala reservada, 15h. Ele quer saber se o processo foi justo.",
+          "pergunta": "Como devolver ao colaborador?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar os critérios e mostrar um plano de crescimento.",
+              "reacao": "Ele entende e se engaja.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Responder que a promoção seguiu o processo da empresa e foi legítima.",
+              "reacao": "Ele continua insatisfeito.",
+              "aderente": false,
+              "efeito": {
+                "colab": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comparar os dois colaboradores para mostrar por que um foi escolhido.",
+              "reacao": "Cria rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala reservada, 15h. Ele já falou com colegas e a contestação virou assunto de corredor.",
+          "pergunta": "Como devolver ao colaborador?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar os critérios e mostrar um plano de crescimento.",
+              "reacao": "Ele entende e se engaja.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "plano": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Responder que a promoção seguiu o processo da empresa e foi legítima.",
+              "reacao": "Ele continua insatisfeito.",
+              "aderente": false,
+              "efeito": {
+                "colab": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comparar os dois colaboradores para mostrar por que um foi escolhido.",
+              "reacao": "Cria rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Plano de crescimento.",
+      "pergunta": "Como estruturar?",
+      "ponte": {
+        "A": "Ele aceita o plano.",
+        "B": "Ele fica ressentido.",
+        "C": "Ele pede apoio."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Definir metas, treinamentos e revisão com o gestor.",
+          "reacao": "O caminho fica claro.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "colab": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Orientar que ele aguarde a próxima oportunidade, sem plano definido.",
+          "reacao": "A motivação cai.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que ele será considerado na próxima promoção da área.",
+          "reacao": "Cria expectativa irreal.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "colab": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 11h. Ele aceitou ouvir, mas pergunta o que muda para ele na prática.",
+          "pergunta": "Como estruturar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir metas, treinamentos e revisão com o gestor.",
+              "reacao": "O caminho fica claro.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "colab": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Orientar que ele aguarde a próxima oportunidade, sem plano definido.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que ele será considerado na próxima promoção da área.",
+              "reacao": "Cria expectativa irreal.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "colab": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 11h. Ele já avalia outras propostas e ouve sem muita esperança.",
+          "pergunta": "Como estruturar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir metas, treinamentos e revisão com o gestor.",
+              "reacao": "O caminho fica claro.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "colab": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Orientar que ele aguarde a próxima oportunidade, sem plano definido.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que ele será considerado na próxima promoção da área.",
+              "reacao": "Cria expectativa irreal.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "colab": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Processo.",
+      "pergunta": "O que melhorar na empresa?",
+      "ponte": {
+        "A": "O clima se acalma.",
+        "B": "Há dúvidas gerais.",
+        "C": "Há dúvidas na equipe."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Manter a autonomia dos gestores para decidir as promoções das áreas.",
+          "reacao": "Inconsistência.",
+          "aderente": false,
+          "efeito": {
+            "criterios": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Publicar critérios de promoção e padronizar a decisão.",
+          "reacao": "Futuros casos serão mais transparentes.",
+          "aderente": true,
+          "efeito": {
+            "criterios": "ok",
+            "balanca": "criterios",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Manter o processo e reforçar com os gestores o valor da discrição.",
+          "reacao": "Os conflitos se repetem.",
+          "aderente": false,
+          "efeito": {
+            "criterios": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Semana seguinte. Outro colaborador pergunta como funcionam as promoções.",
+          "pergunta": "O que melhorar na empresa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter a autonomia dos gestores para decidir as promoções das áreas.",
+              "reacao": "Inconsistência.",
+              "aderente": false,
+              "efeito": {
+                "criterios": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Publicar critérios de promoção e padronizar a decisão.",
+              "reacao": "Futuros casos serão mais transparentes.",
+              "aderente": true,
+              "efeito": {
+                "criterios": "ok",
+                "balanca": "criterios",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter o processo e reforçar com os gestores o valor da discrição.",
+              "reacao": "Os conflitos se repetem.",
+              "aderente": false,
+              "efeito": {
+                "criterios": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Semana seguinte. Mais duas contestações chegam ao RH.",
+          "pergunta": "O que melhorar na empresa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter a autonomia dos gestores para decidir as promoções das áreas.",
+              "reacao": "Inconsistência.",
+              "aderente": false,
+              "efeito": {
+                "criterios": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Publicar critérios de promoção e padronizar a decisão.",
+              "reacao": "Futuros casos serão mais transparentes.",
+              "aderente": true,
+              "efeito": {
+                "criterios": "ok",
+                "balanca": "criterios",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter o processo e reforçar com os gestores o valor da discrição.",
+              "reacao": "Os conflitos se repetem.",
+              "aderente": false,
+              "efeito": {
+                "criterios": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você tratou a contestação com escuta, critérios e transparência.",
+    "medio": "Você tratou o caso, mas faltou melhorar o processo.",
+    "baixo": "A contestação foi ignorada; reveja critérios e comunicação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-promocao-contestada"
+}

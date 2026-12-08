@@ -1,0 +1,490 @@
+{
+  "formato": 2,
+  "slug": "sup-07-ramificado",
+  "area": "manutencao",
+  "title": "A peça que não chega",
+  "tema": "Gestão de recursos e compras",
+  "dificuldade": 2,
+  "visual": "Mapa logístico com rota pontilhada que se interrompe; caminhão em animação travando em um ponto.",
+  "intro": "Uma bomba de água essencial quebrou e a peça de reposição tem prazo de 20 dias. A área solicitante precisa do equipamento em 5.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Orçamento chegando.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aguardar os 20 dias do fornecedor sem buscar outra opção.",
+          "reacao": "A operação para.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Comprar o mais caro por urgência, sem comparar alternativas.",
+          "reacao": "O orçamento estoura.",
+          "aderente": false,
+          "efeito": {
+            "aprovacao": "sem",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Avaliar alternativas (equivalente, reparo, locação) e o risco de cada.",
+          "reacao": "Surgem três caminhos viáveis.",
+          "aderente": true,
+          "efeito": {
+            "rota": "alternativa",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Locação versus reparo.",
+      "pergunta": "Qual opção levar à decisão?",
+      "ponte": {
+        "A": "Sem alternativas, só resta a espera.",
+        "B": "A compra emergencial vai exigir aprovação.",
+        "C": "Você tem três opções."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que a área opere com restrição, sem estudo prévio.",
+          "reacao": "Gera risco sem controle.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Locação temporária enquanto a peça original chega.",
+          "reacao": "A operação continua e o custo é conhecido.",
+          "aderente": true,
+          "efeito": {
+            "bomba": "locada",
+            "prazo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reparo improvisado com peças da casa, sem garantia.",
+          "reacao": "O reparo cede em dias.",
+          "aderente": false,
+          "efeito": {
+            "bomba": "reparo",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de compras, 10h. Os três caminhos estão na mesa e a área cobra uma resposta.",
+          "pergunta": "Qual opção levar à decisão?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que a área opere com restrição, sem estudo prévio.",
+              "reacao": "Gera risco sem controle.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Locação temporária enquanto a peça original chega.",
+              "reacao": "A operação continua e o custo é conhecido.",
+              "aderente": true,
+              "efeito": {
+                "bomba": "locada",
+                "prazo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reparo improvisado com peças da casa, sem garantia.",
+              "reacao": "O reparo cede em dias.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "reparo",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pedido de aprovação.",
+      "pergunta": "Como justificar?",
+      "ponte": {
+        "A": "A aprovação depende do gestor.",
+        "B": "A locação foi aprovada em princípio.",
+        "C": "Falta justificar o gasto."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Contratar a locação antes da aprovação, para ganhar tempo.",
+          "reacao": "Gera problema de compliance.",
+          "aderente": false,
+          "efeito": {
+            "aprovacao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Encaminhar um e-mail longo e confuso, com todo o histórico.",
+          "reacao": "A aprovação demora.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apresentar custo, risco de não agir e prazo em uma página.",
+          "reacao": "A aprovação sai no mesmo dia.",
+          "aderente": true,
+          "efeito": {
+            "aprovacao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 14h. A locação é a melhor opção, mas o gestor ainda não viu a proposta.",
+          "pergunta": "Como justificar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contratar a locação antes da aprovação, para ganhar tempo.",
+              "reacao": "Gera problema de compliance.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Encaminhar um e-mail longo e confuso, com todo o histórico.",
+              "reacao": "A aprovação demora.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apresentar custo, risco de não agir e prazo em uma página.",
+              "reacao": "A aprovação sai no mesmo dia.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, 14h. Três dias já passaram e a área pergunta se alguém vai decidir.",
+          "pergunta": "Como justificar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Contratar a locação antes da aprovação, para ganhar tempo.",
+              "reacao": "Gera problema de compliance.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Encaminhar um e-mail longo e confuso, com todo o histórico.",
+              "reacao": "A aprovação demora.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apresentar custo, risco de não agir e prazo em uma página.",
+              "reacao": "A aprovação sai no mesmo dia.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Instalação do equipamento locado.",
+      "pergunta": "Como garantir uma instalação segura?",
+      "ponte": {
+        "A": "O equipamento está em operação.",
+        "B": "A aprovação atrasa.",
+        "C": "A locação chega."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Liberar logo o equipamento para a área ganhar tempo de uso.",
+          "reacao": "Uma falha de conexão para tudo.",
+          "aderente": false,
+          "efeito": {
+            "bomba": "falha",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Seguir o checklist, testar e registrar antes de liberar.",
+          "reacao": "A operação segue sem problema.",
+          "aderente": true,
+          "efeito": {
+            "bomba": "locada",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Delegar a instalação a um terceiro, sem acompanhar.",
+          "reacao": "Erros passam despercebidos.",
+          "aderente": false,
+          "efeito": {
+            "bomba": "falha",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Casa de bombas, 9h. O equipamento chegou e a área quer usá-lo agora.",
+          "pergunta": "Como garantir uma instalação segura?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Liberar logo o equipamento para a área ganhar tempo de uso.",
+              "reacao": "Uma falha de conexão para tudo.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Seguir o checklist, testar e registrar antes de liberar.",
+              "reacao": "A operação segue sem problema.",
+              "aderente": true,
+              "efeito": {
+                "bomba": "locada",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Delegar a instalação a um terceiro, sem acompanhar.",
+              "reacao": "Erros passam despercebidos.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Casa de bombas, 9h. A área reclama da demora e pressiona para ligar o equipamento.",
+          "pergunta": "Como garantir uma instalação segura?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Liberar logo o equipamento para a área ganhar tempo de uso.",
+              "reacao": "Uma falha de conexão para tudo.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Seguir o checklist, testar e registrar antes de liberar.",
+              "reacao": "A operação segue sem problema.",
+              "aderente": true,
+              "efeito": {
+                "bomba": "locada",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Delegar a instalação a um terceiro, sem acompanhar.",
+              "reacao": "Erros passam despercebidos.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Troca definitiva.",
+      "pergunta": "Como finalizar o ciclo?",
+      "ponte": {
+        "A": "A peça chega com atraso.",
+        "B": "A peça original chega.",
+        "C": "A peça está a caminho."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Trocar durante o horário de pico para acabar logo com isso.",
+          "reacao": "Parada não programada.",
+          "aderente": false,
+          "efeito": {
+            "bomba": "falha",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Manter a locação para sempre, em vez de trocar a peça.",
+          "reacao": "O custo cresce sem controle.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Planejar a troca fora do pico, devolver a locação e registrar.",
+          "reacao": "Fecha-se o ciclo com lições para o estoque mínimo.",
+          "aderente": true,
+          "efeito": {
+            "bomba": "definitiva",
+            "prazo": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Dia 20. A peça chegou e a área não quer parar a operação.",
+          "pergunta": "Como finalizar o ciclo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Trocar durante o horário de pico para acabar logo com isso.",
+              "reacao": "Parada não programada.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter a locação para sempre, em vez de trocar a peça.",
+              "reacao": "O custo cresce sem controle.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Planejar a troca fora do pico, devolver a locação e registrar.",
+              "reacao": "Fecha-se o ciclo com lições para o estoque mínimo.",
+              "aderente": true,
+              "efeito": {
+                "bomba": "definitiva",
+                "prazo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Dia 20. A peça chegou, o custo da locação já pesou e a pressão é para trocar logo.",
+          "pergunta": "Como finalizar o ciclo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Trocar durante o horário de pico para acabar logo com isso.",
+              "reacao": "Parada não programada.",
+              "aderente": false,
+              "efeito": {
+                "bomba": "falha",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter a locação para sempre, em vez de trocar a peça.",
+              "reacao": "O custo cresce sem controle.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Planejar a troca fora do pico, devolver a locação e registrar.",
+              "reacao": "Fecha-se o ciclo com lições para o estoque mínimo.",
+              "aderente": true,
+              "efeito": {
+                "bomba": "definitiva",
+                "prazo": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você buscou alternativas, justificou com dados e fechou o ciclo.",
+    "medio": "Você resolveu a urgência, mas deixou lacunas de processo.",
+    "baixo": "A decisão foi reativa; reveja alternativas e justificativas."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-peca-nao-chega"
+}

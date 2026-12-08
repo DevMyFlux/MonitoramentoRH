@@ -1,0 +1,487 @@
+{
+  "formato": 2,
+  "slug": "coo-01-ramificado",
+  "area": "gestao",
+  "title": "O corte de orçamento",
+  "tema": "Decisão e gestão de recursos",
+  "dificuldade": 3,
+  "visual": "Gráfico de barras em 3D que encolhe em camadas; moedas virando blocos translúcidos; tons de azul-marinho e dourado.",
+  "intro": "A diretoria comunica um corte de 15% no orçamento do trimestre. Sua coordenação tem contratos, compras e pedidos de três supervisores.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "E-mail da diretoria.",
+      "pergunta": "Qual é o primeiro passo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aplicar o corte de 15% igual em cada área, por justiça.",
+          "reacao": "Áreas críticas são prejudicadas.",
+          "aderente": false,
+          "efeito": {
+            "corte": "proporcional",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aguardar uma semana por detalhes da diretoria.",
+          "reacao": "O prazo escorre.",
+          "aderente": false,
+          "efeito": {
+            "diretoria": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levantar os gastos e separar fixos, obrigatórios e adiáveis.",
+          "reacao": "Você enxerga onde há margem.",
+          "aderente": true,
+          "efeito": {
+            "corte": "criterioso",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pedidos concorrentes.",
+      "pergunta": "Como decidir o que cortar?",
+      "ponte": {
+        "A": "O corte linear gera reclamações imediatas.",
+        "B": "A espera deixa só 10 dias para agir.",
+        "C": "Com os dados, surgem 8% adiáveis."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Decidir rápido o que cortar e avisar os supervisores.",
+          "reacao": "Perde-se a adesão.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aplicar critérios de risco e impacto com os supervisores.",
+          "reacao": "O corte tem lógica explicável.",
+          "aderente": true,
+          "efeito": {
+            "corte": "criterioso",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Cortar primeiro da área com menos peso na empresa.",
+          "reacao": "Gera injustiça.",
+          "aderente": false,
+          "efeito": {
+            "corte": "proporcional",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala dos supervisores, 10h. O corte ainda é um número solto e cada um defende o seu pedido.",
+          "pergunta": "Como decidir o que cortar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Decidir rápido o que cortar e avisar os supervisores.",
+              "reacao": "Perde-se a adesão.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aplicar critérios de risco e impacto com os supervisores.",
+              "reacao": "O corte tem lógica explicável.",
+              "aderente": true,
+              "efeito": {
+                "corte": "criterioso",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cortar primeiro da área com menos peso na empresa.",
+              "reacao": "Gera injustiça.",
+              "aderente": false,
+              "efeito": {
+                "corte": "proporcional",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Contratos renováveis.",
+      "pergunta": "Como cobrir o restante?",
+      "ponte": {
+        "A": "Os supervisores estão divididos.",
+        "B": "Os critérios foram aceitos.",
+        "C": "Ainda há 7% a cobrir."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Renegociar contratos com fornecedores e rever escopos.",
+          "reacao": "Surgem economias sem perder serviço.",
+          "aderente": true,
+          "efeito": {
+            "contratos": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cancelar o contrato mais caro do trimestre para fechar a conta logo.",
+          "reacao": "Um serviço crítico para.",
+          "aderente": false,
+          "efeito": {
+            "corte": "drastico",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Adiar parte dos pagamentos até o orçamento do próximo trimestre.",
+          "reacao": "Multas e desgaste.",
+          "aderente": false,
+          "efeito": {
+            "contratos": "multa",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa de contratos, 14h. Falta cobrir uma parte e os supervisores desconfiam dos critérios.",
+          "pergunta": "Como cobrir o restante?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Renegociar contratos com fornecedores e rever escopos.",
+              "reacao": "Surgem economias sem perder serviço.",
+              "aderente": true,
+              "efeito": {
+                "contratos": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cancelar o contrato mais caro do trimestre para fechar a conta logo.",
+              "reacao": "Um serviço crítico para.",
+              "aderente": false,
+              "efeito": {
+                "corte": "drastico",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Adiar parte dos pagamentos até o orçamento do próximo trimestre.",
+              "reacao": "Multas e desgaste.",
+              "aderente": false,
+              "efeito": {
+                "contratos": "multa",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa de contratos, 14h. Dois supervisores contestam o corte e a conta ainda não fecha.",
+          "pergunta": "Como cobrir o restante?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Renegociar contratos com fornecedores e rever escopos.",
+              "reacao": "Surgem economias sem perder serviço.",
+              "aderente": true,
+              "efeito": {
+                "contratos": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cancelar o contrato mais caro do trimestre para fechar a conta logo.",
+              "reacao": "Um serviço crítico para.",
+              "aderente": false,
+              "efeito": {
+                "corte": "drastico",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Adiar parte dos pagamentos até o orçamento do próximo trimestre.",
+              "reacao": "Multas e desgaste.",
+              "aderente": false,
+              "efeito": {
+                "contratos": "multa",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Comunicação à equipe.",
+      "pergunta": "Como comunicar a mudança?",
+      "ponte": {
+        "A": "A renegociação rendeu 5%.",
+        "B": "O fornecedor reagiu mal.",
+        "C": "Falta pouco para a meta."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar o motivo, mostrar os critérios e ouvir as dúvidas.",
+          "reacao": "A equipe entende e colabora.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar o assunto para quando alguém perguntar sobre as mudanças.",
+          "reacao": "A desconfiança aumenta.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Enviar um comunicado objetivo, apenas com os números do corte.",
+          "reacao": "Cresce o boato.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 9h. Os boatos sobre demissões já circulam e a equipe quer respostas.",
+          "pergunta": "Como comunicar a mudança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar o motivo, mostrar os critérios e ouvir as dúvidas.",
+              "reacao": "A equipe entende e colabora.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar o assunto para quando alguém perguntar sobre as mudanças.",
+              "reacao": "A desconfiança aumenta.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Enviar um comunicado objetivo, apenas com os números do corte.",
+              "reacao": "Cresce o boato.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 9h. A equipe soube do corte pelos corredores e a confiança está abalada.",
+          "pergunta": "Como comunicar a mudança?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar o motivo, mostrar os critérios e ouvir as dúvidas.",
+              "reacao": "A equipe entende e colabora.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar o assunto para quando alguém perguntar sobre as mudanças.",
+              "reacao": "A desconfiança aumenta.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Enviar um comunicado objetivo, apenas com os números do corte.",
+              "reacao": "Cresce o boato.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prestação de contas.",
+      "pergunta": "Como relatar à diretoria?",
+      "ponte": {
+        "A": "A meta foi atingida.",
+        "B": "A meta foi superada.",
+        "C": "A meta ficou próxima."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apresentar resultados, riscos assumidos e recomendações.",
+          "reacao": "A diretoria valoriza a transparência.",
+          "aderente": true,
+          "efeito": {
+            "diretoria": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Destacar os cortes sem prejuízo e deixar de lado os que mais doeram.",
+          "reacao": "Os problemas surgirão depois.",
+          "aderente": false,
+          "efeito": {
+            "diretoria": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar a economia total e deixar os detalhes para quem pedir.",
+          "reacao": "Os riscos passam despercebidos.",
+          "aderente": false,
+          "efeito": {
+            "diretoria": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sexta, 15h. A diretoria espera o relatório e há cortes que doeram mais do que o previsto.",
+          "pergunta": "Como relatar à diretoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar resultados, riscos assumidos e recomendações.",
+              "reacao": "A diretoria valoriza a transparência.",
+              "aderente": true,
+              "efeito": {
+                "diretoria": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Destacar os cortes sem prejuízo e deixar de lado os que mais doeram.",
+              "reacao": "Os problemas surgirão depois.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar a economia total e deixar os detalhes para quem pedir.",
+              "reacao": "Os riscos passam despercebidos.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sexta, 15h. A diretoria já ouviu reclamações de fora e quer saber o que não foi dito.",
+          "pergunta": "Como relatar à diretoria?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar resultados, riscos assumidos e recomendações.",
+              "reacao": "A diretoria valoriza a transparência.",
+              "aderente": true,
+              "efeito": {
+                "diretoria": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Destacar os cortes sem prejuízo e deixar de lado os que mais doeram.",
+              "reacao": "Os problemas surgirão depois.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar a economia total e deixar os detalhes para quem pedir.",
+              "reacao": "Os riscos passam despercebidos.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você cortou com critério, diálogo e transparência.",
+    "medio": "Você atingiu a meta com algumas lacunas de critério ou comunicação.",
+    "baixo": "O corte foi reativo; reveja critérios e comunicação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-corte-orcamento"
+}

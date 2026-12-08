@@ -1,0 +1,503 @@
+{
+  "formato": 2,
+  "slug": "coo-10-ramificado",
+  "area": "gestao",
+  "title": "Supervisores em choque",
+  "tema": "Conflito entre pares",
+  "dificuldade": 3,
+  "visual": "Duas ondas de cor se chocando e formando um padrão novo no centro; câmera orbitando a mesa.",
+  "intro": "Dois supervisores subordinados a você divergem sobre quem deve aprovar horas extras. Cada um acusa o outro de passar por cima.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Reunião tensa.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Decidir por um dos lados, o que parecer ter mais razão.",
+          "reacao": "Cria um perdedor.",
+          "aderente": false,
+          "efeito": {
+            "choque": "pior",
+            "supA": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dar um tempo para os ânimos esfriarem antes de agir.",
+          "reacao": "O conflito cresce.",
+          "aderente": false,
+          "efeito": {
+            "choque": "pior",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ouvir cada um à parte e depois reuni-los com foco no problema.",
+          "reacao": "O diálogo se abre.",
+          "aderente": true,
+          "efeito": {
+            "choque": "dialogo",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Raiz.",
+      "pergunta": "Qual é a causa mais provável?",
+      "ponte": {
+        "A": "Os dois estão ressentidos.",
+        "B": "Cada um defende seu território.",
+        "C": "Há falta de clareza de alçada."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Um dos dois está tentando ganhar espaço e passando por cima do outro.",
+          "reacao": "Sem provas, escalona.",
+          "aderente": false,
+          "efeito": {
+            "supB": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Personalidades incompatíveis entre os dois supervisores.",
+          "reacao": "Não leva a solução.",
+          "aderente": false,
+          "efeito": {
+            "choque": "pior",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Falta de regra clara de alçada para horas extras.",
+          "reacao": "Ambos concordam.",
+          "aderente": true,
+          "efeito": {
+            "supA": "ok",
+            "supB": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala, 9h. Cada um já contou a sua versão e as duas não batem.",
+          "pergunta": "Qual é a causa mais provável?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Um dos dois está tentando ganhar espaço e passando por cima do outro.",
+              "reacao": "Sem provas, escalona.",
+              "aderente": false,
+              "efeito": {
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Personalidades incompatíveis entre os dois supervisores.",
+              "reacao": "Não leva a solução.",
+              "aderente": false,
+              "efeito": {
+                "choque": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Falta de regra clara de alçada para horas extras.",
+              "reacao": "Ambos concordam.",
+              "aderente": true,
+              "efeito": {
+                "supA": "ok",
+                "supB": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Nova regra.",
+      "pergunta": "Como formalizar?",
+      "ponte": {
+        "A": "Falta formalizar.",
+        "B": "Ainda há desconfiança.",
+        "C": "Vocês definem uma regra."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Definir você mesmo a regra e comunicar por mensagem aos dois.",
+          "reacao": "Cumprem a contragosto.",
+          "aderente": false,
+          "efeito": {
+            "supA": "irritado",
+            "supB": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Documentar a alçada e comunicar às equipes.",
+          "reacao": "A regra é clara para todos.",
+          "aderente": true,
+          "efeito": {
+            "regra": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Combinar a regra numa conversa com os dois e seguir em frente.",
+          "reacao": "Dúvidas voltam.",
+          "aderente": false,
+          "efeito": {
+            "regra": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala, 14h. Os dois concordam que falta regra, mas ainda desconfiam um do outro.",
+          "pergunta": "Como formalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir você mesmo a regra e comunicar por mensagem aos dois.",
+              "reacao": "Cumprem a contragosto.",
+              "aderente": false,
+              "efeito": {
+                "supA": "irritado",
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Documentar a alçada e comunicar às equipes.",
+              "reacao": "A regra é clara para todos.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Combinar a regra numa conversa com os dois e seguir em frente.",
+              "reacao": "Dúvidas voltam.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala, 14h. Os dois trocam acusações e uma das equipes já escolheu um lado.",
+          "pergunta": "Como formalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir você mesmo a regra e comunicar por mensagem aos dois.",
+              "reacao": "Cumprem a contragosto.",
+              "aderente": false,
+              "efeito": {
+                "supA": "irritado",
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Documentar a alçada e comunicar às equipes.",
+              "reacao": "A regra é clara para todos.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Combinar a regra numa conversa com os dois e seguir em frente.",
+              "reacao": "Dúvidas voltam.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Caso limite.",
+      "pergunta": "Como agir?",
+      "ponte": {
+        "A": "Há um caso fora do padrão.",
+        "B": "A regra funciona.",
+        "C": "Um deles quebra a regra."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Relevar a quebra, já que o supervisor teve um bom motivo.",
+          "reacao": "A regra morre.",
+          "aderente": false,
+          "efeito": {
+            "regra": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Abrir exceção para o supervisor com mais tempo de casa.",
+          "reacao": "Quebra de confiança.",
+          "aderente": false,
+          "efeito": {
+            "supB": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aplicar a regra com justiça e ajustar se mostrar uma lacuna.",
+          "reacao": "A regra ganha credibilidade.",
+          "aderente": true,
+          "efeito": {
+            "regra": "ok",
+            "choque": "dialogo",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sexta, 17h. Surge um caso que a regra não previa e os dois olham para você.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Relevar a quebra, já que o supervisor teve um bom motivo.",
+              "reacao": "A regra morre.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Abrir exceção para o supervisor com mais tempo de casa.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar a regra com justiça e ajustar se mostrar uma lacuna.",
+              "reacao": "A regra ganha credibilidade.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "choque": "dialogo",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sexta, 17h. Um dos supervisores quebrou a regra e o outro quer saber o que acontece.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Relevar a quebra, já que o supervisor teve um bom motivo.",
+              "reacao": "A regra morre.",
+              "aderente": false,
+              "efeito": {
+                "regra": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Abrir exceção para o supervisor com mais tempo de casa.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aplicar a regra com justiça e ajustar se mostrar uma lacuna.",
+              "reacao": "A regra ganha credibilidade.",
+              "aderente": true,
+              "efeito": {
+                "regra": "ok",
+                "choque": "dialogo",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fechamento.",
+      "pergunta": "Como consolidar?",
+      "ponte": {
+        "A": "Há tensão residual.",
+        "B": "O relacionamento é correto.",
+        "C": "O relacionamento melhora."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dar por encerrado, já que os dois voltaram a conversar normalmente.",
+          "reacao": "A tensão volta.",
+          "aderente": false,
+          "efeito": {
+            "choque": "pior",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Acompanhar, reconhecer a colaboração e manter canal aberto.",
+          "reacao": "A parceria se firma.",
+          "aderente": true,
+          "efeito": {
+            "supA": "ok",
+            "supB": "ok",
+            "choque": "dialogo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar à equipe os resultados dos dois supervisores lado a lado.",
+          "reacao": "Rivalidade.",
+          "aderente": false,
+          "efeito": {
+            "supA": "irritado",
+            "supB": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Duas semanas depois. Os dois voltaram a se falar, mas a tensão não sumiu de todo.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dar por encerrado, já que os dois voltaram a conversar normalmente.",
+              "reacao": "A tensão volta.",
+              "aderente": false,
+              "efeito": {
+                "choque": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Acompanhar, reconhecer a colaboração e manter canal aberto.",
+              "reacao": "A parceria se firma.",
+              "aderente": true,
+              "efeito": {
+                "supA": "ok",
+                "supB": "ok",
+                "choque": "dialogo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar à equipe os resultados dos dois supervisores lado a lado.",
+              "reacao": "Rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "supA": "irritado",
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Duas semanas depois. Os dois só se falam por mensagem e as equipes mal se cruzam.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dar por encerrado, já que os dois voltaram a conversar normalmente.",
+              "reacao": "A tensão volta.",
+              "aderente": false,
+              "efeito": {
+                "choque": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Acompanhar, reconhecer a colaboração e manter canal aberto.",
+              "reacao": "A parceria se firma.",
+              "aderente": true,
+              "efeito": {
+                "supA": "ok",
+                "supB": "ok",
+                "choque": "dialogo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar à equipe os resultados dos dois supervisores lado a lado.",
+              "reacao": "Rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "supA": "irritado",
+                "supB": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você mediou focando na causa e na regra, não nas pessoas.",
+    "medio": "Você acalmou o conflito, mas faltou formalizar.",
+    "baixo": "O conflito foi tratado como disputa pessoal; reveja mediação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-supervisores-choque"
+}

@@ -1,0 +1,497 @@
+{
+  "formato": 2,
+  "slug": "adm-07-ramificado",
+  "area": "gestao",
+  "title": "O processo mudou",
+  "tema": "Adaptação à mudança",
+  "dificuldade": 1,
+  "visual": "Esteira de processos antiga que se reconfigura em blocos novos; setas que mudam de direção.",
+  "intro": "O processo de solicitação de materiais mudou e você precisa orientar colegas que reclamam que antes era mais fácil.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Reclamações.",
+      "pergunta": "Como reagir?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Concordar com a equipe que era melhor antes e deixar quieto.",
+          "reacao": "Fortalece a resistência.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dizer que a mudança é uma ordem da diretoria e acabou.",
+          "reacao": "Cumprem sem convicção.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "processo": "perdido",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ouvir as dificuldades e explicar o motivo da mudança.",
+          "reacao": "Eles entendem a razão.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Suporte.",
+      "pergunta": "Como apoiar?",
+      "ponte": {
+        "A": "Eles estão confusos.",
+        "B": "Eles continuam resistindo.",
+        "C": "Eles pedem ajuda para usar."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fazer todas as tarefas por eles, sem ensinar, para evitar reclamação.",
+          "reacao": "Dependência.",
+          "aderente": false,
+          "efeito": {
+            "processo": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Mandar o manual completo por e-mail.",
+          "reacao": "Ninguém lê.",
+          "aderente": false,
+          "efeito": {
+            "guia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Criar um passo a passo curto e atender dúvidas.",
+          "reacao": "A adoção cresce.",
+          "aderente": true,
+          "efeito": {
+            "processo": "novo",
+            "guia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de materiais, 9h. A equipe ainda resmunga e alguns já voltaram ao jeito antigo.",
+          "pergunta": "Como apoiar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Fazer todas as tarefas por eles, sem ensinar, para evitar reclamação.",
+              "reacao": "Dependência.",
+              "aderente": false,
+              "efeito": {
+                "processo": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mandar o manual completo por e-mail.",
+              "reacao": "Ninguém lê.",
+              "aderente": false,
+              "efeito": {
+                "guia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Criar um passo a passo curto e atender dúvidas.",
+              "reacao": "A adoção cresce.",
+              "aderente": true,
+              "efeito": {
+                "processo": "novo",
+                "guia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Erros.",
+      "pergunta": "Como tratar os erros?",
+      "ponte": {
+        "A": "Há dúvidas pontuais.",
+        "B": "Há erros frequentes.",
+        "C": "A adoção cresce."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Identificar padrões e ajustar a orientação.",
+          "reacao": "Os erros diminuem.",
+          "aderente": true,
+          "efeito": {
+            "processo": "novo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Apontar quem mais errou para os outros terem mais cuidado.",
+          "reacao": "Medo de usar.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ignorar os erros, que devem diminuir com o tempo.",
+          "reacao": "Os erros persistem.",
+          "aderente": false,
+          "efeito": {
+            "processo": "perdido",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de materiais, 14h. Os mesmos erros se repetem e ninguém sabe onde estão travando.",
+          "pergunta": "Como tratar os erros?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Identificar padrões e ajustar a orientação.",
+              "reacao": "Os erros diminuem.",
+              "aderente": true,
+              "efeito": {
+                "processo": "novo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apontar quem mais errou para os outros terem mais cuidado.",
+              "reacao": "Medo de usar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ignorar os erros, que devem diminuir com o tempo.",
+              "reacao": "Os erros persistem.",
+              "aderente": false,
+              "efeito": {
+                "processo": "perdido",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de materiais, 14h. Os erros se multiplicam e a equipe quer voltar ao processo antigo.",
+          "pergunta": "Como tratar os erros?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Identificar padrões e ajustar a orientação.",
+              "reacao": "Os erros diminuem.",
+              "aderente": true,
+              "efeito": {
+                "processo": "novo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apontar quem mais errou para os outros terem mais cuidado.",
+              "reacao": "Medo de usar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ignorar os erros, que devem diminuir com o tempo.",
+              "reacao": "Os erros persistem.",
+              "aderente": false,
+              "efeito": {
+                "processo": "perdido",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Feedback.",
+      "pergunta": "O que fazer com as sugestões?",
+      "ponte": {
+        "A": "Os erros diminuem.",
+        "B": "Alguns ainda resistem.",
+        "C": "Há sugestões."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Prometer à equipe mudanças que você não pode garantir.",
+          "reacao": "Frustração.",
+          "aderente": false,
+          "efeito": {
+            "guia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Descartar as sugestões, porque o processo já foi decidido.",
+          "reacao": "Perde engajamento.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Registrar e levar as sugestões à área responsável.",
+          "reacao": "O processo evolui.",
+          "aderente": true,
+          "efeito": {
+            "guia": "ok",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 16h. As sugestões chegam, mas ninguém sabe para quem levar.",
+          "pergunta": "O que fazer com as sugestões?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Prometer à equipe mudanças que você não pode garantir.",
+              "reacao": "Frustração.",
+              "aderente": false,
+              "efeito": {
+                "guia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Descartar as sugestões, porque o processo já foi decidido.",
+              "reacao": "Perde engajamento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar e levar as sugestões à área responsável.",
+              "reacao": "O processo evolui.",
+              "aderente": true,
+              "efeito": {
+                "guia": "ok",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 16h. As sugestões viraram queixas e a equipe diz que ninguém escuta.",
+          "pergunta": "O que fazer com as sugestões?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Prometer à equipe mudanças que você não pode garantir.",
+              "reacao": "Frustração.",
+              "aderente": false,
+              "efeito": {
+                "guia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Descartar as sugestões, porque o processo já foi decidido.",
+              "reacao": "Perde engajamento.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar e levar as sugestões à área responsável.",
+              "reacao": "O processo evolui.",
+              "aderente": true,
+              "efeito": {
+                "guia": "ok",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Consolidação.",
+      "pergunta": "Como finalizar?",
+      "ponte": {
+        "A": "Há melhorias a fazer.",
+        "B": "Parcialmente.",
+        "C": "O novo processo se firma."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Seguir em frente sem comentar o resultado.",
+          "reacao": "Ganho invisível.",
+          "aderente": false,
+          "efeito": {
+            "processo": "perdido",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cobrar mais velocidade, já que todos conhecem.",
+          "reacao": "Pressão.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar os ganhos reais (tempo, erros) e agradecer.",
+          "reacao": "A mudança é percebida como positiva.",
+          "aderente": true,
+          "efeito": {
+            "processo": "novo",
+            "equipe": "ok",
+            "guia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do mês. O processo funciona, mas o ganho ainda não aparece para ninguém.",
+          "pergunta": "Como finalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir em frente sem comentar o resultado.",
+              "reacao": "Ganho invisível.",
+              "aderente": false,
+              "efeito": {
+                "processo": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cobrar mais velocidade, já que todos conhecem.",
+              "reacao": "Pressão.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar os ganhos reais (tempo, erros) e agradecer.",
+              "reacao": "A mudança é percebida como positiva.",
+              "aderente": true,
+              "efeito": {
+                "processo": "novo",
+                "equipe": "ok",
+                "guia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. A adesão é fraca e a diretoria pergunta se a mudança valeu a pena.",
+          "pergunta": "Como finalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir em frente sem comentar o resultado.",
+              "reacao": "Ganho invisível.",
+              "aderente": false,
+              "efeito": {
+                "processo": "perdido",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cobrar mais velocidade, já que todos conhecem.",
+              "reacao": "Pressão.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar os ganhos reais (tempo, erros) e agradecer.",
+              "reacao": "A mudança é percebida como positiva.",
+              "aderente": true,
+              "efeito": {
+                "processo": "novo",
+                "equipe": "ok",
+                "guia": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você apoiou a mudança com escuta, clareza e resultados.",
+    "medio": "Você apoiou em parte; reveja consistência e retorno.",
+    "baixo": "A mudança foi só imposta; reveja comunicação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-processo-mudou"
+}

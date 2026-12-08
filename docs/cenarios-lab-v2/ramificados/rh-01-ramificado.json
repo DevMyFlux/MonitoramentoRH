@@ -1,0 +1,504 @@
+{
+  "formato": 2,
+  "slug": "rh-01-ramificado",
+  "area": "rh",
+  "title": "A conversa difícil",
+  "tema": "Feedback e comunicação",
+  "dificuldade": 2,
+  "visual": "Sala minimalista com duas cadeiras; fala de cada pessoa vira ondas de cor que se misturam ou se repelem.",
+  "intro": "Um gestor pede que o RH o ajude a dar um feedback negativo a uma analista com bom histórico, mas queda recente de desempenho.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O gestor chega ansioso.",
+      "pergunta": "Como orientar o gestor?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Oferecer-se para dar o feedback no lugar do gestor.",
+          "reacao": "O gestor perde a autoridade.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Sugerir que fale de forma geral para não magoar a analista.",
+          "reacao": "O feedback fica vago.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "vaga",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir fatos, exemplos e um objetivo claro para a conversa.",
+          "reacao": "Ele organiza o que dirá.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "A analista na sala.",
+      "pergunta": "Como a conversa deve abrir?",
+      "ponte": {
+        "A": "O RH assume a conversa.",
+        "B": "O gestor leva um feedback genérico.",
+        "C": "O gestor tem fatos claros."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Com elogios longos antes da crítica, para suavizar o impacto.",
+          "reacao": "Ela estranha e desconfia.",
+          "aderente": false,
+          "efeito": {
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Com contexto, fato observável e pergunta aberta à visão dela.",
+          "reacao": "Ela se abre e explica o que está acontecendo.",
+          "aderente": true,
+          "efeito": {
+            "conversa": "aberta",
+            "analista": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Com a crítica direta e dura, sem rodeios nem contexto.",
+          "reacao": "Ela se defende.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "dura",
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 10h. O gestor chega tenso e a analista já percebe que a conversa é séria.",
+          "pergunta": "Como a conversa deve abrir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Com elogios longos antes da crítica, para suavizar o impacto.",
+              "reacao": "Ela estranha e desconfia.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Com contexto, fato observável e pergunta aberta à visão dela.",
+              "reacao": "Ela se abre e explica o que está acontecendo.",
+              "aderente": true,
+              "efeito": {
+                "conversa": "aberta",
+                "analista": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Com a crítica direta e dura, sem rodeios nem contexto.",
+              "reacao": "Ela se defende.",
+              "aderente": false,
+              "efeito": {
+                "conversa": "dura",
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "A causa aparece.",
+      "pergunta": "O que fazer com essa informação?",
+      "ponte": {
+        "A": "Ela se mostra confusa sem entender o motivo.",
+        "B": "Ela revela um problema pessoal que afeta o trabalho.",
+        "C": "Ela reage com raiva."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Tratar com sigilo, oferecer apoio e ajustar a carga por um tempo.",
+          "reacao": "Ela sente acolhimento.",
+          "aderente": true,
+          "efeito": {
+            "causa": "ok",
+            "analista": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Compartilhar com a equipe para gerar compreensão e ajuda.",
+          "reacao": "Quebra de confiança.",
+          "aderente": false,
+          "efeito": {
+            "causa": "vazada",
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ignorar a informação e manter a cobrança de resultados.",
+          "reacao": "Cresce o desgaste.",
+          "aderente": false,
+          "efeito": {
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 10h30. A analista se fechou e responde só por monossílabos.",
+          "pergunta": "O que fazer com essa informação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar com sigilo, oferecer apoio e ajustar a carga por um tempo.",
+              "reacao": "Ela sente acolhimento.",
+              "aderente": true,
+              "efeito": {
+                "causa": "ok",
+                "analista": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Compartilhar com a equipe para gerar compreensão e ajuda.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "causa": "vazada",
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ignorar a informação e manter a cobrança de resultados.",
+              "reacao": "Cresce o desgaste.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de reunião, 10h30. A analista cruza os braços e diz que não tem nada a falar.",
+          "pergunta": "O que fazer com essa informação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar com sigilo, oferecer apoio e ajustar a carga por um tempo.",
+              "reacao": "Ela sente acolhimento.",
+              "aderente": true,
+              "efeito": {
+                "causa": "ok",
+                "analista": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Compartilhar com a equipe para gerar compreensão e ajuda.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "causa": "vazada",
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ignorar a informação e manter a cobrança de resultados.",
+              "reacao": "Cresce o desgaste.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Plano.",
+      "pergunta": "Como formalizar?",
+      "ponte": {
+        "A": "Há um plano de apoio combinado.",
+        "B": "A tensão persiste.",
+        "C": "Falta clareza do que se espera."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Não registrar nada para não formalizar a situação.",
+          "reacao": "Cada lado lembra de uma forma.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aplicar uma advertência formal para marcar a gravidade.",
+          "reacao": "Medida desproporcional.",
+          "aderente": false,
+          "efeito": {
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Registrar metas, apoio combinado e data de revisão.",
+          "reacao": "Ambos sabem o que esperar.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim da manhã. A causa está dita, mas a analista ainda hesita em confiar.",
+          "pergunta": "Como formalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Não registrar nada para não formalizar a situação.",
+              "reacao": "Cada lado lembra de uma forma.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aplicar uma advertência formal para marcar a gravidade.",
+              "reacao": "Medida desproporcional.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar metas, apoio combinado e data de revisão.",
+              "reacao": "Ambos sabem o que esperar.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim da manhã. Ela sai da sala em silêncio e o gestor não sabe o que fazer a seguir.",
+          "pergunta": "Como formalizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Não registrar nada para não formalizar a situação.",
+              "reacao": "Cada lado lembra de uma forma.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aplicar uma advertência formal para marcar a gravidade.",
+              "reacao": "Medida desproporcional.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar metas, apoio combinado e data de revisão.",
+              "reacao": "Ambos sabem o que esperar.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Revisão.",
+      "pergunta": "Como conduzir?",
+      "ponte": {
+        "A": "Na revisão, há avanços parciais.",
+        "B": "Na revisão, quase nada mudou.",
+        "C": "Na revisão, há avanços."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Encerrar o acompanhamento assim que o prazo vencer.",
+          "reacao": "O problema volta.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Destacar só as falhas que ainda restam, sem elogiar.",
+          "reacao": "A motivação cai.",
+          "aderente": false,
+          "efeito": {
+            "analista": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reconhecer a melhora, tratar o que falta e ajustar o apoio.",
+          "reacao": "A relação se fortalece.",
+          "aderente": true,
+          "efeito": {
+            "conversa": "aberta",
+            "analista": "ok",
+            "gestor": "ok",
+            "plano": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Trinta dias depois. Há melhora, mas o plano precisa de um novo ajuste.",
+          "pergunta": "Como conduzir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o acompanhamento assim que o prazo vencer.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Destacar só as falhas que ainda restam, sem elogiar.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reconhecer a melhora, tratar o que falta e ajustar o apoio.",
+              "reacao": "A relação se fortalece.",
+              "aderente": true,
+              "efeito": {
+                "conversa": "aberta",
+                "analista": "ok",
+                "gestor": "ok",
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Trinta dias depois. O desempenho não voltou e a analista evita o gestor.",
+          "pergunta": "Como conduzir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o acompanhamento assim que o prazo vencer.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Destacar só as falhas que ainda restam, sem elogiar.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "analista": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reconhecer a melhora, tratar o que falta e ajustar o apoio.",
+              "reacao": "A relação se fortalece.",
+              "aderente": true,
+              "efeito": {
+                "conversa": "aberta",
+                "analista": "ok",
+                "gestor": "ok",
+                "plano": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você preparou, acolheu e acompanhou o feedback.",
+    "medio": "Você conduziu bem em parte; reveja especificidade e acompanhamento.",
+    "baixo": "O feedback gerou defesa; reveja preparação e escuta."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-conversa-dificil"
+}

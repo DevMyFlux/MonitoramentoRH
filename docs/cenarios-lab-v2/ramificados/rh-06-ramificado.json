@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "rh-06-ramificado",
+  "area": "rh",
+  "title": "Primeiro mês, última semana",
+  "tema": "Onboarding",
+  "dificuldade": 1,
+  "visual": "Crachá novo que ganha brilho a cada passo; corredor de portas que se abrem uma a uma.",
+  "intro": "Uma nova coordenadora está há quase um mês e já cogita sair. Relata que ninguém explicou o que esperam dela.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Conversa de check-in.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar que todos passam por isso no primeiro mês.",
+          "reacao": "Ela se sente ignorada.",
+          "aderente": false,
+          "efeito": {
+            "coord": "desanimada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ouvir sem defender, perguntar o que faltou e o que ajudaria.",
+          "reacao": "Ela lista lacunas claras.",
+          "aderente": true,
+          "efeito": {
+            "coord": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Culpar o gestor dela pela falta de acolhimento que ela sentiu na chegada.",
+          "reacao": "O foco sai do problema.",
+          "aderente": false,
+          "efeito": {
+            "coord": "desanimada",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Lacunas.",
+      "pergunta": "Como agir?",
+      "ponte": {
+        "A": "Ela relata falta de acolhimento.",
+        "B": "Faltam metas e contexto.",
+        "C": "Ela menciona falta de acessos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Oferecer troca de área já na primeira reclamação dela, sem investigar.",
+          "reacao": "Foge do problema.",
+          "aderente": false,
+          "efeito": {
+            "trilha": "perdida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Alinhar com o gestor um plano de 60 dias com metas e apoio.",
+          "reacao": "Ela sente direção.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "trilha": "plano",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir que ela se adapte, porque o ritmo da área é esse.",
+          "reacao": "A insatisfação cresce.",
+          "aderente": false,
+          "efeito": {
+            "coord": "desanimada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do RH, 11h. Ela já listou o que faltou, mas segue incerta sobre ficar.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Oferecer troca de área já na primeira reclamação dela, sem investigar.",
+              "reacao": "Foge do problema.",
+              "aderente": false,
+              "efeito": {
+                "trilha": "perdida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Alinhar com o gestor um plano de 60 dias com metas e apoio.",
+              "reacao": "Ela sente direção.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "trilha": "plano",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que ela se adapte, porque o ritmo da área é esse.",
+              "reacao": "A insatisfação cresce.",
+              "aderente": false,
+              "efeito": {
+                "coord": "desanimada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "O gestor.",
+      "pergunta": "Como orientar o gestor?",
+      "ponte": {
+        "A": "O gestor pede ajuda.",
+        "B": "O plano é aceito.",
+        "C": "O gestor reage com resistência."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Evitar o assunto com o gestor para não criar atrito.",
+          "reacao": "O problema volta.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Criticar o gestor publicamente pela falta de acolhimento.",
+          "reacao": "Gera defesa.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar o impacto da falta de onboarding e propor acompanhamento.",
+          "reacao": "Ele assume sua parte.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do gestor, 15h. Ele acha que a coordenadora está exagerando.",
+          "pergunta": "Como orientar o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Evitar o assunto com o gestor para não criar atrito.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criticar o gestor publicamente pela falta de acolhimento.",
+              "reacao": "Gera defesa.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar o impacto da falta de onboarding e propor acompanhamento.",
+              "reacao": "Ele assume sua parte.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala do gestor, 15h. Ele já soube que ela cogitou sair e se sente acusado.",
+          "pergunta": "Como orientar o gestor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Evitar o assunto com o gestor para não criar atrito.",
+              "reacao": "O problema volta.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Criticar o gestor publicamente pela falta de acolhimento.",
+              "reacao": "Gera defesa.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar o impacto da falta de onboarding e propor acompanhamento.",
+              "reacao": "Ele assume sua parte.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Acompanhamento.",
+      "pergunta": "Como acompanhar?",
+      "ponte": {
+        "A": "Há resultados iniciais.",
+        "B": "A rotina é irregular.",
+        "C": "A rotina começa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Só perguntar de vez em quando se há algum problema.",
+          "reacao": "Respostas superficiais.",
+          "aderente": false,
+          "efeito": {
+            "checkins": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Esperar o fim do período de experiência para avaliar.",
+          "reacao": "Perde-se a chance de corrigir.",
+          "aderente": false,
+          "efeito": {
+            "trilha": "perdida",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Fazer check-ins quinzenais com ela e o gestor.",
+          "reacao": "Os ajustes são rápidos.",
+          "aderente": true,
+          "efeito": {
+            "checkins": "ok",
+            "trilha": "plano",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Segunda, 9h. O plano existe, mas ninguém combinou como vai ser acompanhado.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Só perguntar de vez em quando se há algum problema.",
+              "reacao": "Respostas superficiais.",
+              "aderente": false,
+              "efeito": {
+                "checkins": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar o fim do período de experiência para avaliar.",
+              "reacao": "Perde-se a chance de corrigir.",
+              "aderente": false,
+              "efeito": {
+                "trilha": "perdida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fazer check-ins quinzenais com ela e o gestor.",
+              "reacao": "Os ajustes são rápidos.",
+              "aderente": true,
+              "efeito": {
+                "checkins": "ok",
+                "trilha": "plano",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Segunda, 9h. Duas semanas sem conversa e ela está de novo sem saber o que esperam dela.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Só perguntar de vez em quando se há algum problema.",
+              "reacao": "Respostas superficiais.",
+              "aderente": false,
+              "efeito": {
+                "checkins": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar o fim do período de experiência para avaliar.",
+              "reacao": "Perde-se a chance de corrigir.",
+              "aderente": false,
+              "efeito": {
+                "trilha": "perdida",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fazer check-ins quinzenais com ela e o gestor.",
+              "reacao": "Os ajustes são rápidos.",
+              "aderente": true,
+              "efeito": {
+                "checkins": "ok",
+                "trilha": "plano",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Melhoria do processo.",
+      "pergunta": "O que fazer com o aprendizado?",
+      "ponte": {
+        "A": "Ela decide ficar.",
+        "B": "Ela está em dúvida.",
+        "C": "Ela se engaja."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Cobrar mais dos gestores, sem dar estrutura nem roteiro.",
+          "reacao": "Sem apoio, nada muda.",
+          "aderente": false,
+          "efeito": {
+            "roteiro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Tratar como caso isolado, já que as outras chegadas foram bem.",
+          "reacao": "O problema se repete.",
+          "aderente": false,
+          "efeito": {
+            "roteiro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Padronizar um roteiro de onboarding para todas as chegadas.",
+          "reacao": "O próximo novato terá uma experiência melhor.",
+          "aderente": true,
+          "efeito": {
+            "roteiro": "ok",
+            "coord": "ok",
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do mês. Ela ficou, mas outro novato chega na segunda e ninguém sabe o que fazer.",
+          "pergunta": "O que fazer com o aprendizado?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Cobrar mais dos gestores, sem dar estrutura nem roteiro.",
+              "reacao": "Sem apoio, nada muda.",
+              "aderente": false,
+              "efeito": {
+                "roteiro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar como caso isolado, já que as outras chegadas foram bem.",
+              "reacao": "O problema se repete.",
+              "aderente": false,
+              "efeito": {
+                "roteiro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Padronizar um roteiro de onboarding para todas as chegadas.",
+              "reacao": "O próximo novato terá uma experiência melhor.",
+              "aderente": true,
+              "efeito": {
+                "roteiro": "ok",
+                "coord": "ok",
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. Outra chegada já tem queixas parecidas e os gestores se defendem.",
+          "pergunta": "O que fazer com o aprendizado?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Cobrar mais dos gestores, sem dar estrutura nem roteiro.",
+              "reacao": "Sem apoio, nada muda.",
+              "aderente": false,
+              "efeito": {
+                "roteiro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar como caso isolado, já que as outras chegadas foram bem.",
+              "reacao": "O problema se repete.",
+              "aderente": false,
+              "efeito": {
+                "roteiro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Padronizar um roteiro de onboarding para todas as chegadas.",
+              "reacao": "O próximo novato terá uma experiência melhor.",
+              "aderente": true,
+              "efeito": {
+                "roteiro": "ok",
+                "coord": "ok",
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você transformou um risco de saída em um processo de acolhimento.",
+    "medio": "Você tratou o caso, mas deixou o processo pela metade.",
+    "baixo": "O onboarding ficou ao acaso; reveja acolhimento e estrutura."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-primeiro-mes"
+}

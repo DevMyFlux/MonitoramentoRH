@@ -1,0 +1,500 @@
+{
+  "formato": 2,
+  "slug": "adm-04-ramificado",
+  "area": "gestao",
+  "title": "O colaborador irritado",
+  "tema": "Atendimento e empatia",
+  "dificuldade": 1,
+  "visual": "Balcão de atendimento em perspectiva; ondas de cor vermelha que esfriam para azul conforme as respostas.",
+  "intro": "Um colaborador chega ao seu balcão, irritado, porque seu pagamento de benefício veio errado pelo segundo mês.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "A abordagem.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar com calma que o processo é complexo e demora mesmo.",
+          "reacao": "Ele se irrita mais.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir que ele volte outro dia, quando estiver mais calmo.",
+          "reacao": "Ele se sente ignorado.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ouvir sem interromper, reconhecer o incômodo e pedir detalhes.",
+          "reacao": "Ele se acalma.",
+          "aderente": true,
+          "efeito": {
+            "animo": "esfriando",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Investigação.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Ele levanta a voz.",
+        "B": "Ele ameaça escalar.",
+        "C": "Ele detalha o problema."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Prometer que resolve hoje, mesmo sem ter checado o caso.",
+          "reacao": "Promessa vazia.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Passar o caso para outra área, sem repassar o que ele contou.",
+          "reacao": "Ele repete tudo.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Conferir o histórico, achar a causa e informar um prazo.",
+          "reacao": "Ele percebe ação concreta.",
+          "aderente": true,
+          "efeito": {
+            "animo": "esfriando",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Balcão. Ele ainda levanta a voz e as pessoas na fila começam a olhar.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Prometer que resolve hoje, mesmo sem ter checado o caso.",
+              "reacao": "Promessa vazia.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Passar o caso para outra área, sem repassar o que ele contou.",
+              "reacao": "Ele repete tudo.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Conferir o histórico, achar a causa e informar um prazo.",
+              "reacao": "Ele percebe ação concreta.",
+              "aderente": true,
+              "efeito": {
+                "animo": "esfriando",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Causa.",
+      "pergunta": "Como tratar?",
+      "ponte": {
+        "A": "Você encontra um erro do sistema.",
+        "B": "Você não encontra a causa.",
+        "C": "Você encontra um erro de cadastro."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar que esse tipo de caso não é da sua área.",
+          "reacao": "Perde a confiança.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Abrir a correção, acompanhar e retornar ao colaborador.",
+          "reacao": "O caso é encerrado com rastreio.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "animo": "calmo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Corrigir direto no sistema, sem abrir registro, para ser rápido.",
+          "reacao": "Sem trilha.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Balcão. Ele cruzou os braços, desconfiado: já ouviu três promessas neste caso.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar que esse tipo de caso não é da sua área.",
+              "reacao": "Perde a confiança.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Abrir a correção, acompanhar e retornar ao colaborador.",
+              "reacao": "O caso é encerrado com rastreio.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "animo": "calmo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Corrigir direto no sistema, sem abrir registro, para ser rápido.",
+              "reacao": "Sem trilha.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Balcão. Ele ameaça levar o caso à diretoria e a fila inteira acompanha.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar que esse tipo de caso não é da sua área.",
+              "reacao": "Perde a confiança.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Abrir a correção, acompanhar e retornar ao colaborador.",
+              "reacao": "O caso é encerrado com rastreio.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "animo": "calmo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Corrigir direto no sistema, sem abrir registro, para ser rápido.",
+              "reacao": "Sem trilha.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Retorno.",
+      "pergunta": "Como dar retorno?",
+      "ponte": {
+        "A": "A correção atrasou.",
+        "B": "A correção foi feita.",
+        "C": "A correção está em andamento."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Avisar proativamente o resultado e pedir confirmação.",
+          "reacao": "Ele agradece.",
+          "aderente": true,
+          "efeito": {
+            "animo": "calmo",
+            "chefia": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Não responder, já que o problema foi resolvido no sistema.",
+          "reacao": "O problema escala.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esperar ele cobrar de novo para só então dar retorno.",
+          "reacao": "Nova irritação.",
+          "aderente": false,
+          "efeito": {
+            "animo": "pior",
+            "chefia": "irritada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Dois dias depois. Ele ainda não recebeu nenhum retorno e liga de novo.",
+          "pergunta": "Como dar retorno?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Avisar proativamente o resultado e pedir confirmação.",
+              "reacao": "Ele agradece.",
+              "aderente": true,
+              "efeito": {
+                "animo": "calmo",
+                "chefia": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não responder, já que o problema foi resolvido no sistema.",
+              "reacao": "O problema escala.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esperar ele cobrar de novo para só então dar retorno.",
+              "reacao": "Nova irritação.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Dois dias depois. Ele aparece na sala da chefia, furioso, sem ninguém ter respondido nada.",
+          "pergunta": "Como dar retorno?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Avisar proativamente o resultado e pedir confirmação.",
+              "reacao": "Ele agradece.",
+              "aderente": true,
+              "efeito": {
+                "animo": "calmo",
+                "chefia": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não responder, já que o problema foi resolvido no sistema.",
+              "reacao": "O problema escala.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esperar ele cobrar de novo para só então dar retorno.",
+              "reacao": "Nova irritação.",
+              "aderente": false,
+              "efeito": {
+                "animo": "pior",
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prevenção.",
+      "pergunta": "O que propor?",
+      "ponte": {
+        "A": "O caso foi resolvido.",
+        "B": "O caso gerou reclamação.",
+        "C": "O caso foi parcialmente resolvido."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Tratar como um caso isolado, já resolvido para essa pessoa.",
+          "reacao": "Outros colaboradores sofrem.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Levantar casos semelhantes e corrigir a causa na origem.",
+          "reacao": "O erro deixa de se repetir.",
+          "aderente": true,
+          "efeito": {
+            "chefia": "ok",
+            "registro": "ok",
+            "animo": "calmo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer à chefia que o sistema é ruim e não há o que fazer.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "chefia": "irritada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do mês. Outro colaborador chega com o mesmo problema.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar como um caso isolado, já resolvido para essa pessoa.",
+              "reacao": "Outros colaboradores sofrem.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Levantar casos semelhantes e corrigir a causa na origem.",
+              "reacao": "O erro deixa de se repetir.",
+              "aderente": true,
+              "efeito": {
+                "chefia": "ok",
+                "registro": "ok",
+                "animo": "calmo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer à chefia que o sistema é ruim e não há o que fazer.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. Três colaboradores reclamam do mesmo erro e a chefia cobra explicação.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar como um caso isolado, já resolvido para essa pessoa.",
+              "reacao": "Outros colaboradores sofrem.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Levantar casos semelhantes e corrigir a causa na origem.",
+              "reacao": "O erro deixa de se repetir.",
+              "aderente": true,
+              "efeito": {
+                "chefia": "ok",
+                "registro": "ok",
+                "animo": "calmo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer à chefia que o sistema é ruim e não há o que fazer.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "chefia": "irritada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você ouviu, resolveu e tratou a causa.",
+    "medio": "Você resolveu o caso, mas faltou prevenir.",
+    "baixo": "O atendimento foi defensivo; reveja empatia e retorno."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-colaborador-irritado"
+}

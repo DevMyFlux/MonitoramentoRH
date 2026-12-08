@@ -1,0 +1,489 @@
+{
+  "formato": 2,
+  "slug": "coo-08-ramificado",
+  "area": "gestao",
+  "title": "Compra emergencial",
+  "tema": "Decisão e conformidade",
+  "dificuldade": 2,
+  "visual": "Carrinho de compras holográfico cercado por selos de aprovação que acendem em sequência.",
+  "intro": "Uma falha inesperada exige a compra imediata de um item de R$ 42 mil. O processo normal leva 10 dias.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Item urgente.",
+      "pergunta": "Qual é o primeiro passo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Comprar direto com o fornecedor de confiança, sem esperar aprovação.",
+          "reacao": "Quebra de regra.",
+          "aderente": false,
+          "efeito": {
+            "fluxo": "quebrado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Acionar o fluxo emergencial com justificativa e aprovação.",
+          "reacao": "O processo é acelerado dentro das regras.",
+          "aderente": true,
+          "efeito": {
+            "fluxo": "ok",
+            "prazo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esperar o fluxo normal de compras, mesmo com a urgência.",
+          "reacao": "A operação para.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Cotações.",
+      "pergunta": "Como escolher o fornecedor?",
+      "ponte": {
+        "A": "A compra direta gera questionamento.",
+        "B": "Há aprovação em andamento.",
+        "C": "A espera trava a operação."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Escolher o fornecedor amigo, pela agilidade.",
+          "reacao": "Conflito de interesses.",
+          "aderente": false,
+          "efeito": {
+            "cotacoes": "amigo",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Escolher o primeiro fornecedor que atender o telefone.",
+          "reacao": "Preço acima do mercado.",
+          "aderente": false,
+          "efeito": {
+            "cotacoes": "uma",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir ao menos três cotações rápidas e comparar prazo e preço.",
+          "reacao": "Você escolhe com base em dados.",
+          "aderente": true,
+          "efeito": {
+            "cotacoes": "tres",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Telefone, 10h. O fornecedor amigo já ligou duas vezes oferecendo ajuda.",
+          "pergunta": "Como escolher o fornecedor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Escolher o fornecedor amigo, pela agilidade.",
+              "reacao": "Conflito de interesses.",
+              "aderente": false,
+              "efeito": {
+                "cotacoes": "amigo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Escolher o primeiro fornecedor que atender o telefone.",
+              "reacao": "Preço acima do mercado.",
+              "aderente": false,
+              "efeito": {
+                "cotacoes": "uma",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir ao menos três cotações rápidas e comparar prazo e preço.",
+              "reacao": "Você escolhe com base em dados.",
+              "aderente": true,
+              "efeito": {
+                "cotacoes": "tres",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Decisão.",
+      "pergunta": "Como decidir?",
+      "ponte": {
+        "A": "Há divergência de preço.",
+        "B": "Há uma cotação só.",
+        "C": "Há três cotações."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Decidir pelo melhor preço e não registrar a comparação.",
+          "reacao": "Fica indefensável depois.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Adiar a decisão até conseguir mais cotações, mesmo com a urgência.",
+          "reacao": "O prazo vence.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Registrar a comparação e a justificativa da escolha.",
+          "reacao": "A decisão é rastreável.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de compras, 11h. Há duas boas propostas e pouco tempo para decidir.",
+          "pergunta": "Como decidir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Decidir pelo melhor preço e não registrar a comparação.",
+              "reacao": "Fica indefensável depois.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Adiar a decisão até conseguir mais cotações, mesmo com a urgência.",
+              "reacao": "O prazo vence.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar a comparação e a justificativa da escolha.",
+              "reacao": "A decisão é rastreável.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de compras, 11h. A decisão não tem registro e o gestor já pergunta por quê.",
+          "pergunta": "Como decidir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Decidir pelo melhor preço e não registrar a comparação.",
+              "reacao": "Fica indefensável depois.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Adiar a decisão até conseguir mais cotações, mesmo com a urgência.",
+              "reacao": "O prazo vence.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar a comparação e a justificativa da escolha.",
+              "reacao": "A decisão é rastreável.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Entrega.",
+      "pergunta": "Como acompanhar?",
+      "ponte": {
+        "A": "Há atraso na entrega.",
+        "B": "O fornecedor confirma.",
+        "C": "O pedido foi feito."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Acompanhar a entrega, conferir o item e documentar.",
+          "reacao": "Tudo conforme o pedido.",
+          "aderente": true,
+          "efeito": {
+            "entrega": "conferida",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Receber o item sem conferir, por confiança.",
+          "reacao": "Item errado passa.",
+          "aderente": false,
+          "efeito": {
+            "entrega": "errada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aceitar atrasos do fornecedor sem registrar.",
+          "reacao": "Falta base para cobrança.",
+          "aderente": false,
+          "efeito": {
+            "entrega": "atrasada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Almoxarifado, 15h. O item chegou, mas o motorista tem pressa e o pedido não está à mão.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar a entrega, conferir o item e documentar.",
+              "reacao": "Tudo conforme o pedido.",
+              "aderente": true,
+              "efeito": {
+                "entrega": "conferida",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Receber o item sem conferir, por confiança.",
+              "reacao": "Item errado passa.",
+              "aderente": false,
+              "efeito": {
+                "entrega": "errada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar atrasos do fornecedor sem registrar.",
+              "reacao": "Falta base para cobrança.",
+              "aderente": false,
+              "efeito": {
+                "entrega": "atrasada",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Almoxarifado, 15h. A entrega atrasou um dia e ninguém anotou nada.",
+          "pergunta": "Como acompanhar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Acompanhar a entrega, conferir o item e documentar.",
+              "reacao": "Tudo conforme o pedido.",
+              "aderente": true,
+              "efeito": {
+                "entrega": "conferida",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Receber o item sem conferir, por confiança.",
+              "reacao": "Item errado passa.",
+              "aderente": false,
+              "efeito": {
+                "entrega": "errada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar atrasos do fornecedor sem registrar.",
+              "reacao": "Falta base para cobrança.",
+              "aderente": false,
+              "efeito": {
+                "entrega": "atrasada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Pós-compra.",
+      "pergunta": "Como fechar?",
+      "ponte": {
+        "A": "O item foi instalado.",
+        "B": "O item chegou com defeito.",
+        "C": "O item operou bem."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar a lição, rever o estoque mínimo e relatar o caso.",
+          "reacao": "O risco futuro diminui.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "fluxo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Esquecer o caso, já que a compra foi concluída a tempo.",
+          "reacao": "Repete-se.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Culpar o fornecedor pela demora e encerrar o assunto por aí.",
+          "reacao": "Sem aprendizado.",
+          "aderente": false,
+          "efeito": {
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Semana seguinte. A urgência passou e o assunto parece enterrado.",
+          "pergunta": "Como fechar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar a lição, rever o estoque mínimo e relatar o caso.",
+              "reacao": "O risco futuro diminui.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "fluxo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esquecer o caso, já que a compra foi concluída a tempo.",
+              "reacao": "Repete-se.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar o fornecedor pela demora e encerrar o assunto por aí.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Semana seguinte. Outra área quer comprar por fora e cita o seu caso como precedente.",
+          "pergunta": "Como fechar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar a lição, rever o estoque mínimo e relatar o caso.",
+              "reacao": "O risco futuro diminui.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "fluxo": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esquecer o caso, já que a compra foi concluída a tempo.",
+              "reacao": "Repete-se.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar o fornecedor pela demora e encerrar o assunto por aí.",
+              "reacao": "Sem aprendizado.",
+              "aderente": false,
+              "efeito": {
+                "registro": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você foi rápido dentro das regras e deixou rastro das decisões.",
+    "medio": "Você resolveu o caso, mas com lacunas de registro.",
+    "baixo": "A urgência atropelou o processo; reveja conformidade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-compra-emergencial"
+}

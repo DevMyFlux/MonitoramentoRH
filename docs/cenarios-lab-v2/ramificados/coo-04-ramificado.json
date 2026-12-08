@@ -1,0 +1,497 @@
+{
+  "formato": 2,
+  "slug": "coo-04-ramificado",
+  "area": "gestao",
+  "title": "Números que não fecham",
+  "tema": "Prestação de contas",
+  "dificuldade": 3,
+  "visual": "Planilha em 3D com células que se alinham e desalinham; um número piscando em vermelho.",
+  "intro": "Na prestação de contas mensal, o saldo de uma conta diverge em R$ 18 mil do relatório do financeiro. Faltam dois dias para a reunião.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Divergência.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Reconciliar lançamento a lançamento, buscando a origem.",
+          "reacao": "Você isola a divergência em três lançamentos.",
+          "aderente": true,
+          "efeito": {
+            "saldo": "origem",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Levar a divergência à reunião e discutir lá.",
+          "reacao": "O problema aparecerá em público.",
+          "aderente": false,
+          "efeito": {
+            "diretoria": "irritada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Lançar um ajuste temporário e investigar depois.",
+          "reacao": "Isso mascara o problema.",
+          "aderente": false,
+          "efeito": {
+            "saldo": "mascarado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Lançamentos suspeitos.",
+      "pergunta": "Como apurar?",
+      "ponte": {
+        "A": "Três lançamentos são suspeitos.",
+        "B": "O tempo está curto.",
+        "C": "O ajuste esconde, mas um colega percebe."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir ao financeiro que explique a diferença do relatório deles.",
+          "reacao": "Cria conflito sem provas.",
+          "aderente": false,
+          "efeito": {
+            "financeiro": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Cancelar o lançamento duvidoso para a conta voltar a bater.",
+          "reacao": "Compromete a trilha de auditoria.",
+          "aderente": false,
+          "efeito": {
+            "lancamento": "apagado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Cruzar com comprovantes e ouvir quem fez os lançamentos.",
+          "reacao": "Descobre um lançamento duplicado.",
+          "aderente": true,
+          "efeito": {
+            "lancamento": "achado",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 9h. Três lançamentos suspeitos e nenhum comprovante à mão.",
+          "pergunta": "Como apurar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir ao financeiro que explique a diferença do relatório deles.",
+              "reacao": "Cria conflito sem provas.",
+              "aderente": false,
+              "efeito": {
+                "financeiro": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Cancelar o lançamento duvidoso para a conta voltar a bater.",
+              "reacao": "Compromete a trilha de auditoria.",
+              "aderente": false,
+              "efeito": {
+                "lancamento": "apagado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cruzar com comprovantes e ouvir quem fez os lançamentos.",
+              "reacao": "Descobre um lançamento duplicado.",
+              "aderente": true,
+              "efeito": {
+                "lancamento": "achado",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Erro ou irregularidade?",
+      "pergunta": "Como tratar?",
+      "ponte": {
+        "A": "Há dúvida entre erro e fraude.",
+        "B": "Você ainda não tem certeza.",
+        "C": "A duplicidade está confirmada."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Corrigir por estorno documentado e avisar o gestor.",
+          "reacao": "A correção fica rastreável.",
+          "aderente": true,
+          "efeito": {
+            "saldo": "corrigido",
+            "lancamento": "achado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Corrigir no lançamento original, que é mais simples que um estorno.",
+          "reacao": "Sem rastro, ressurgem dúvidas.",
+          "aderente": false,
+          "efeito": {
+            "saldo": "mascarado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apontar na reunião quem fez o lançamento duplicado, por transparência.",
+          "reacao": "Há injustiça possível.",
+          "aderente": false,
+          "efeito": {
+            "financeiro": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 14h. A pessoa dos lançamentos está nervosa e o financeiro quer um culpado.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Corrigir por estorno documentado e avisar o gestor.",
+              "reacao": "A correção fica rastreável.",
+              "aderente": true,
+              "efeito": {
+                "saldo": "corrigido",
+                "lancamento": "achado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir no lançamento original, que é mais simples que um estorno.",
+              "reacao": "Sem rastro, ressurgem dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "saldo": "mascarado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apontar na reunião quem fez o lançamento duplicado, por transparência.",
+              "reacao": "Há injustiça possível.",
+              "aderente": false,
+              "efeito": {
+                "financeiro": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, 14h. A trilha de auditoria falhou e há dois números diferentes circulando.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Corrigir por estorno documentado e avisar o gestor.",
+              "reacao": "A correção fica rastreável.",
+              "aderente": true,
+              "efeito": {
+                "saldo": "corrigido",
+                "lancamento": "achado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir no lançamento original, que é mais simples que um estorno.",
+              "reacao": "Sem rastro, ressurgem dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "saldo": "mascarado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apontar na reunião quem fez o lançamento duplicado, por transparência.",
+              "reacao": "Há injustiça possível.",
+              "aderente": false,
+              "efeito": {
+                "financeiro": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Causa raiz.",
+      "pergunta": "O que propor?",
+      "ponte": {
+        "A": "O gestor agradece a transparência.",
+        "B": "O gestor pergunta por que não soube antes.",
+        "C": "Você precisa explicar o processo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir cuidado à equipe nos lançamentos.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Trocar a pessoa responsável pelos lançamentos.",
+          "reacao": "Não resolve a causa.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Criar uma conferência dupla antes do fechamento.",
+          "reacao": "O erro é evitado no futuro.",
+          "aderente": true,
+          "efeito": {
+            "conferencia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Tarde. O saldo bate, mas o erro nasceu de um hábito que ninguém questionou.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir cuidado à equipe nos lançamentos.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Trocar a pessoa responsável pelos lançamentos.",
+              "reacao": "Não resolve a causa.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Criar uma conferência dupla antes do fechamento.",
+              "reacao": "O erro é evitado no futuro.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Tarde. O erro já se repetiu em outra conta e o saldo ainda não bate.",
+          "pergunta": "O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir cuidado à equipe nos lançamentos.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Trocar a pessoa responsável pelos lançamentos.",
+              "reacao": "Não resolve a causa.",
+              "aderente": false,
+              "efeito": {
+                "conferencia": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Criar uma conferência dupla antes do fechamento.",
+              "reacao": "O erro é evitado no futuro.",
+              "aderente": true,
+              "efeito": {
+                "conferencia": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Reunião de prestação de contas.",
+      "pergunta": "Como apresentar?",
+      "ponte": {
+        "A": "O processo ficou burocrático.",
+        "B": "Há dúvida sobre o novo fluxo.",
+        "C": "O processo está ajustado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar à diretoria que a divergência veio de uma falha do sistema.",
+          "reacao": "Perde credibilidade.",
+          "aderente": false,
+          "efeito": {
+            "diretoria": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Mostrar o saldo já corrigido, sem entrar no histórico da divergência.",
+          "reacao": "A divergência retorna.",
+          "aderente": false,
+          "efeito": {
+            "saldo": "mascarado",
+            "diretoria": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar a divergência, a causa, a correção e a prevenção.",
+          "reacao": "A reunião reconhece a maturidade.",
+          "aderente": true,
+          "efeito": {
+            "saldo": "corrigido",
+            "diretoria": "ok",
+            "conferencia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de prestação de contas. A diretoria quer saber o que aconteceu antes de olhar o número.",
+          "pergunta": "Como apresentar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar à diretoria que a divergência veio de uma falha do sistema.",
+              "reacao": "Perde credibilidade.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mostrar o saldo já corrigido, sem entrar no histórico da divergência.",
+              "reacao": "A divergência retorna.",
+              "aderente": false,
+              "efeito": {
+                "saldo": "mascarado",
+                "diretoria": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar a divergência, a causa, a correção e a prevenção.",
+              "reacao": "A reunião reconhece a maturidade.",
+              "aderente": true,
+              "efeito": {
+                "saldo": "corrigido",
+                "diretoria": "ok",
+                "conferencia": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de prestação de contas. Alguém da diretoria já sabe da divergência e espera para ver o que você diz.",
+          "pergunta": "Como apresentar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar à diretoria que a divergência veio de uma falha do sistema.",
+              "reacao": "Perde credibilidade.",
+              "aderente": false,
+              "efeito": {
+                "diretoria": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mostrar o saldo já corrigido, sem entrar no histórico da divergência.",
+              "reacao": "A divergência retorna.",
+              "aderente": false,
+              "efeito": {
+                "saldo": "mascarado",
+                "diretoria": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar a divergência, a causa, a correção e a prevenção.",
+              "reacao": "A reunião reconhece a maturidade.",
+              "aderente": true,
+              "efeito": {
+                "saldo": "corrigido",
+                "diretoria": "ok",
+                "conferencia": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você tratou o erro com rastreabilidade e prevenção.",
+    "medio": "Você corrigiu o erro, mas deixou lacunas de transparência.",
+    "baixo": "O número foi acomodado em vez de explicado; reveja integridade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-numeros-nao-fecham"
+}

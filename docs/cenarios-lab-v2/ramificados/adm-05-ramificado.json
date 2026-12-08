@@ -1,0 +1,497 @@
+{
+  "formato": 2,
+  "slug": "adm-05-ramificado",
+  "area": "gestao",
+  "title": "Fechamento do ponto",
+  "tema": "Prazos e organização",
+  "dificuldade": 2,
+  "visual": "Calendário com dias em contagem regressiva; horas em fita luminosa que se alinham.",
+  "intro": "Faltam 24 horas para o fechamento do ponto e há 40 inconsistências não tratadas, algumas dependentes de gestores.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Lista de inconsistências.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Tratar por ordem alfabética, para não privilegiar ninguém.",
+          "reacao": "Os críticos ficam para o fim.",
+          "aderente": false,
+          "efeito": {
+            "calendario": "estourado",
+            "pendencias": "crescendo",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Classificar por tipo e responsável e priorizar o que trava o pagamento.",
+          "reacao": "O trabalho se organiza.",
+          "aderente": true,
+          "efeito": {
+            "calendario": "organizado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aprovar todas as pendências de uma vez para fechar logo o ponto.",
+          "reacao": "Gera erros.",
+          "aderente": false,
+          "efeito": {
+            "calendario": "estourado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Cobrança.",
+      "pergunta": "Como cobrar os gestores?",
+      "ponte": {
+        "A": "Nenhum gestor foi acionado.",
+        "B": "12 casos dependem de gestores.",
+        "C": "O tempo corre."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Enviar a lista objetiva com prazo e consequência.",
+          "reacao": "A maioria responde.",
+          "aderente": true,
+          "efeito": {
+            "gestores": "ok",
+            "pendencias": "tratadas",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Resolver as pendências no lugar dos gestores, sem validar com eles.",
+          "reacao": "Risco de erro.",
+          "aderente": false,
+          "efeito": {
+            "gestores": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir aos gestores que olhem as pendências quando puderem.",
+          "reacao": "Ninguém prioriza.",
+          "aderente": false,
+          "efeito": {
+            "pendencias": "crescendo",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 9h. Os críticos ainda estão no fim da fila e o relógio já mostra menos de 20 horas.",
+          "pergunta": "Como cobrar os gestores?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Enviar a lista objetiva com prazo e consequência.",
+              "reacao": "A maioria responde.",
+              "aderente": true,
+              "efeito": {
+                "gestores": "ok",
+                "pendencias": "tratadas",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Resolver as pendências no lugar dos gestores, sem validar com eles.",
+              "reacao": "Risco de erro.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir aos gestores que olhem as pendências quando puderem.",
+              "reacao": "Ninguém prioriza.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Casos restantes.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Restam poucos casos.",
+        "B": "Há um caso de alto impacto.",
+        "C": "Restam muitos casos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Tratar os de maior impacto, registrar os pendentes e avisar o ajuste.",
+          "reacao": "Os impactos são mínimos.",
+          "aderente": true,
+          "efeito": {
+            "pendencias": "tratadas",
+            "prazo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar os pendentes de lado, já que são poucos e de baixo valor para a folha.",
+          "reacao": "Colaboradores prejudicados.",
+          "aderente": false,
+          "efeito": {
+            "pendencias": "crescendo",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Prorrogar o prazo de fechamento sem avisar ninguém da folha.",
+          "reacao": "Surpresa.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 15h. Metade dos gestores respondeu; a outra metade nem abriu a lista.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar os de maior impacto, registrar os pendentes e avisar o ajuste.",
+              "reacao": "Os impactos são mínimos.",
+              "aderente": true,
+              "efeito": {
+                "pendencias": "tratadas",
+                "prazo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar os pendentes de lado, já que são poucos e de baixo valor para a folha.",
+              "reacao": "Colaboradores prejudicados.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Prorrogar o prazo de fechamento sem avisar ninguém da folha.",
+              "reacao": "Surpresa.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 15h. Os gestores reclamam do tom e o prazo aperta de verdade.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Tratar os de maior impacto, registrar os pendentes e avisar o ajuste.",
+              "reacao": "Os impactos são mínimos.",
+              "aderente": true,
+              "efeito": {
+                "pendencias": "tratadas",
+                "prazo": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Deixar os pendentes de lado, já que são poucos e de baixo valor para a folha.",
+              "reacao": "Colaboradores prejudicados.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Prorrogar o prazo de fechamento sem avisar ninguém da folha.",
+              "reacao": "Surpresa.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Comunicação.",
+      "pergunta": "Como informar?",
+      "ponte": {
+        "A": "O fechamento foi feito.",
+        "B": "O fechamento foi feito com ressalvas.",
+        "C": "O fechamento atrasou."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Informar o que foi tratado, o que ficou e quando será resolvido.",
+          "reacao": "Transparência e confiança.",
+          "aderente": true,
+          "efeito": {
+            "gestores": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Informar que os gestores atrasaram e por isso houve pendências.",
+          "reacao": "Atritos.",
+          "aderente": false,
+          "efeito": {
+            "gestores": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Não informar, para não gerar preocupação desnecessária.",
+          "reacao": "Dúvidas.",
+          "aderente": false,
+          "efeito": {
+            "pendencias": "crescendo",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sexta, 8h. Restam pendências e a folha pergunta o que vai acontecer.",
+          "pergunta": "Como informar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar o que foi tratado, o que ficou e quando será resolvido.",
+              "reacao": "Transparência e confiança.",
+              "aderente": true,
+              "efeito": {
+                "gestores": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar que os gestores atrasaram e por isso houve pendências.",
+              "reacao": "Atritos.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não informar, para não gerar preocupação desnecessária.",
+              "reacao": "Dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sexta, 8h. A folha já ouviu três versões diferentes e ninguém sabe o que fica de fora.",
+          "pergunta": "Como informar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar o que foi tratado, o que ficou e quando será resolvido.",
+              "reacao": "Transparência e confiança.",
+              "aderente": true,
+              "efeito": {
+                "gestores": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar que os gestores atrasaram e por isso houve pendências.",
+              "reacao": "Atritos.",
+              "aderente": false,
+              "efeito": {
+                "gestores": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não informar, para não gerar preocupação desnecessária.",
+              "reacao": "Dúvidas.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Melhoria.",
+      "pergunta": "O que melhorar?",
+      "ponte": {
+        "A": "O ciclo fechou bem.",
+        "B": "O ciclo foi difícil.",
+        "C": "O ciclo deixou aprendizados."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Criar uma rotina semanal para não acumular tudo no fim do mês.",
+          "reacao": "O fechamento fica leve.",
+          "aderente": true,
+          "efeito": {
+            "calendario": "organizado",
+            "prazo": "ok",
+            "pendencias": "tratadas",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir mais gente para o fechamento do mês, sem analisar a causa do acúmulo.",
+          "reacao": "Não trata a causa.",
+          "aderente": false,
+          "efeito": {
+            "pendencias": "crescendo",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Seguir igual, porque o fechamento sempre acaba saindo.",
+          "reacao": "Repete o aperto.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Segunda, 10h. O fechamento saiu, mas deixou cicatrizes na equipe.",
+          "pergunta": "O que melhorar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Criar uma rotina semanal para não acumular tudo no fim do mês.",
+              "reacao": "O fechamento fica leve.",
+              "aderente": true,
+              "efeito": {
+                "calendario": "organizado",
+                "prazo": "ok",
+                "pendencias": "tratadas",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais gente para o fechamento do mês, sem analisar a causa do acúmulo.",
+              "reacao": "Não trata a causa.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir igual, porque o fechamento sempre acaba saindo.",
+              "reacao": "Repete o aperto.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Segunda, 10h. O fechamento saiu aos trancos e o próximo já parece igual.",
+          "pergunta": "O que melhorar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Criar uma rotina semanal para não acumular tudo no fim do mês.",
+              "reacao": "O fechamento fica leve.",
+              "aderente": true,
+              "efeito": {
+                "calendario": "organizado",
+                "prazo": "ok",
+                "pendencias": "tratadas",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais gente para o fechamento do mês, sem analisar a causa do acúmulo.",
+              "reacao": "Não trata a causa.",
+              "aderente": false,
+              "efeito": {
+                "pendencias": "crescendo",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Seguir igual, porque o fechamento sempre acaba saindo.",
+              "reacao": "Repete o aperto.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você organizou, cobrou e preveniu com rotina.",
+    "medio": "Você fechou, mas deixou o aperto se repetir.",
+    "baixo": "O fechamento foi no improviso; reveja organização."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-fechamento-ponto"
+}

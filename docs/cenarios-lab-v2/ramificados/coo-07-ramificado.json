@@ -1,0 +1,501 @@
+{
+  "formato": 2,
+  "slug": "coo-07-ramificado",
+  "area": "gestao",
+  "title": "A cobrança da diretoria",
+  "tema": "Comunicação ascendente",
+  "dificuldade": 2,
+  "visual": "Elevador de vidro subindo por andares de um prédio; luz mudando de tom a cada andar.",
+  "intro": "O diretor aponta, em reunião aberta, que o relatório da sua coordenação veio com atraso e dados incompletos.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Reunião aberta.",
+      "pergunta": "Qual é sua reação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Defender-se explicando que os culpados foram outros da equipe.",
+          "reacao": "Clima tenso.",
+          "aderente": false,
+          "efeito": {
+            "diretor": "irritado",
+            "equipe": "cansada",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ficar em silêncio e esperar a diretoria terminar de falar.",
+          "reacao": "Parece indiferença.",
+          "aderente": false,
+          "efeito": {
+            "diretor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reconhecer o ponto, pedir detalhes e combinar um retorno.",
+          "reacao": "O diretor percebe maturidade.",
+          "aderente": true,
+          "efeito": {
+            "diretor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Investigação.",
+      "pergunta": "O que fazer a seguir?",
+      "ponte": {
+        "A": "O clima azedou.",
+        "B": "O silêncio foi mal interpretado.",
+        "C": "Você combinou um retorno em 24h."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Levantar a causa do atraso e dos dados incompletos com a equipe.",
+          "reacao": "A causa é um fluxo de informação quebrado.",
+          "aderente": true,
+          "efeito": {
+            "fluxo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Reescrever o relatório sozinho, à noite, para entregar logo.",
+          "reacao": "Resolve hoje, mas não a causa.",
+          "aderente": false,
+          "efeito": {
+            "relatorio": "reescrito",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Repreender a equipe toda pelo atraso na entrega do relatório.",
+          "reacao": "A equipe se retrai.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala da equipe, 9h. A conversa com o diretor azedou e todos esperam o seu próximo passo.",
+          "pergunta": "O que fazer a seguir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Levantar a causa do atraso e dos dados incompletos com a equipe.",
+              "reacao": "A causa é um fluxo de informação quebrado.",
+              "aderente": true,
+              "efeito": {
+                "fluxo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reescrever o relatório sozinho, à noite, para entregar logo.",
+              "reacao": "Resolve hoje, mas não a causa.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "reescrito",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Repreender a equipe toda pelo atraso na entrega do relatório.",
+              "reacao": "A equipe se retrai.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Retorno ao diretor.",
+      "pergunta": "Como reportar?",
+      "ponte": {
+        "A": "Você tem a causa.",
+        "B": "Falta informação.",
+        "C": "Você tem parte da causa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apenas pedir desculpas pelo atraso e prometer atenção.",
+          "reacao": "Falta ação concreta.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Justificar o atraso pelo volume de trabalho, sem apresentar plano.",
+          "reacao": "Parece desculpa.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "diretor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apresentar causa, correção imediata e prevenção.",
+          "reacao": "O diretor aprova o plano.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "diretor": "ok",
+            "relatorio": "completo",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do diretor, 16h. Ele tem pouco tempo e já ouviu duas explicações sobre o atraso.",
+          "pergunta": "Como reportar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apenas pedir desculpas pelo atraso e prometer atenção.",
+              "reacao": "Falta ação concreta.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Justificar o atraso pelo volume de trabalho, sem apresentar plano.",
+              "reacao": "Parece desculpa.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "diretor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apresentar causa, correção imediata e prevenção.",
+              "reacao": "O diretor aprova o plano.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "diretor": "ok",
+                "relatorio": "completo",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala do diretor, 16h. O relatório de hoje também saiu incompleto e a paciência acabou.",
+          "pergunta": "Como reportar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apenas pedir desculpas pelo atraso e prometer atenção.",
+              "reacao": "Falta ação concreta.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Justificar o atraso pelo volume de trabalho, sem apresentar plano.",
+              "reacao": "Parece desculpa.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "diretor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apresentar causa, correção imediata e prevenção.",
+              "reacao": "O diretor aprova o plano.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "diretor": "ok",
+                "relatorio": "completo",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Execução.",
+      "pergunta": "Como garantir?",
+      "ponte": {
+        "A": "O diretor quer prazos.",
+        "B": "O diretor pede acompanhamento.",
+        "C": "O plano foi aprovado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Definir responsáveis, prazos e checkpoints semanais.",
+          "reacao": "A execução é consistente.",
+          "aderente": true,
+          "efeito": {
+            "fluxo": "ok",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fazer tudo sozinho nas próximas entregas para garantir o prazo.",
+          "reacao": "Sobrecarga.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "cansada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Confiar que todos farão a sua parte sem precisar acompanhar.",
+          "reacao": "Os prazos escorregam.",
+          "aderente": false,
+          "efeito": {
+            "relatorio": "atrasado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Segunda, 8h. O plano foi aprovado, mas a execução depende de todo mundo.",
+          "pergunta": "Como garantir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir responsáveis, prazos e checkpoints semanais.",
+              "reacao": "A execução é consistente.",
+              "aderente": true,
+              "efeito": {
+                "fluxo": "ok",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer tudo sozinho nas próximas entregas para garantir o prazo.",
+              "reacao": "Sobrecarga.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Confiar que todos farão a sua parte sem precisar acompanhar.",
+              "reacao": "Os prazos escorregam.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "atrasado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Segunda, 8h. O prazo da semana já escorregou e a diretoria pergunta pelo plano.",
+          "pergunta": "Como garantir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Definir responsáveis, prazos e checkpoints semanais.",
+              "reacao": "A execução é consistente.",
+              "aderente": true,
+              "efeito": {
+                "fluxo": "ok",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer tudo sozinho nas próximas entregas para garantir o prazo.",
+              "reacao": "Sobrecarga.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "cansada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Confiar que todos farão a sua parte sem precisar acompanhar.",
+              "reacao": "Os prazos escorregam.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "atrasado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Próxima reunião.",
+      "pergunta": "Como se apresentar?",
+      "ponte": {
+        "A": "O relatório melhora.",
+        "B": "Ainda há ajustes.",
+        "C": "O diretor nota a evolução."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Seguir como se nada tivesse acontecido, sem tocar no assunto.",
+          "reacao": "Perde a oportunidade.",
+          "aderente": false,
+          "efeito": {
+            "plano": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Mostrar a evolução com dados e propor melhorias.",
+          "reacao": "A confiança se restabelece.",
+          "aderente": true,
+          "efeito": {
+            "diretor": "ok",
+            "relatorio": "completo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir à diretoria o reconhecimento pelo esforço de recuperação.",
+          "reacao": "Soa deslocado.",
+          "aderente": false,
+          "efeito": {
+            "diretor": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Próxima reunião. O diretor olha para você, esperando ver se algo mudou.",
+          "pergunta": "Como se apresentar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir como se nada tivesse acontecido, sem tocar no assunto.",
+              "reacao": "Perde a oportunidade.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mostrar a evolução com dados e propor melhorias.",
+              "reacao": "A confiança se restabelece.",
+              "aderente": true,
+              "efeito": {
+                "diretor": "ok",
+                "relatorio": "completo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir à diretoria o reconhecimento pelo esforço de recuperação.",
+              "reacao": "Soa deslocado.",
+              "aderente": false,
+              "efeito": {
+                "diretor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Próxima reunião. O diretor repete a cobrança antes mesmo de você falar.",
+          "pergunta": "Como se apresentar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Seguir como se nada tivesse acontecido, sem tocar no assunto.",
+              "reacao": "Perde a oportunidade.",
+              "aderente": false,
+              "efeito": {
+                "plano": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mostrar a evolução com dados e propor melhorias.",
+              "reacao": "A confiança se restabelece.",
+              "aderente": true,
+              "efeito": {
+                "diretor": "ok",
+                "relatorio": "completo",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir à diretoria o reconhecimento pelo esforço de recuperação.",
+              "reacao": "Soa deslocado.",
+              "aderente": false,
+              "efeito": {
+                "diretor": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você transformou a crítica em plano e reconquistou confiança.",
+    "medio": "Você reagiu bem em parte; reveja foco na causa e prevenção.",
+    "baixo": "A crítica virou defesa; reveja postura e plano."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-cobranca-diretoria"
+}

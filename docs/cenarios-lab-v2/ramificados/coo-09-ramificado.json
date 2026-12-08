@@ -1,0 +1,493 @@
+{
+  "formato": 2,
+  "slug": "coo-09-ramificado",
+  "area": "gestao",
+  "title": "O erro de lançamento",
+  "tema": "Responsabilidade e cultura",
+  "dificuldade": 1,
+  "visual": "Linha do tempo de transações com um ponto brilhante que se destaca e se propaga como onda.",
+  "intro": "Um colaborador júnior lançou um pagamento duas vezes e só percebeu três dias depois. Ele vem até você, aflito.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O colaborador na sua porta.",
+      "pergunta": "Como recebê-lo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Repreender o colaborador imediatamente pelo erro cometido.",
+          "reacao": "Ele se fecha.",
+          "aderente": false,
+          "efeito": {
+            "colaborador": "aflito",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dizer que ele mesmo resolva sozinho o que causou.",
+          "reacao": "Ele fica perdido.",
+          "aderente": false,
+          "efeito": {
+            "colaborador": "aflito",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Agradecer por avisar, acalmar e entender os fatos.",
+          "reacao": "Ele fala com clareza.",
+          "aderente": true,
+          "efeito": {
+            "colaborador": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Reparação.",
+      "pergunta": "Qual é a ação corretiva?",
+      "ponte": {
+        "A": "Ele esconde detalhes.",
+        "B": "Ele precisa de orientação.",
+        "C": "Ele detalha o erro."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que ele cubra o valor do próprio bolso para reparar o erro.",
+          "reacao": "Inadequado e injusto.",
+          "aderente": false,
+          "efeito": {
+            "colaborador": "aflito",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Contatar o financeiro, pedir a devolução e documentar.",
+          "reacao": "Há solução em 48 horas.",
+          "aderente": true,
+          "efeito": {
+            "pagamento": "devolvido",
+            "financeiro": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar para depois, quando o financeiro tiver menos movimento.",
+          "reacao": "O prejuízo cresce.",
+          "aderente": false,
+          "efeito": {
+            "pagamento": "perdido",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sua sala, 10h. O colaborador está de cabeça baixa e o valor ainda está pago em dobro.",
+          "pergunta": "Qual é a ação corretiva?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que ele cubra o valor do próprio bolso para reparar o erro.",
+              "reacao": "Inadequado e injusto.",
+              "aderente": false,
+              "efeito": {
+                "colaborador": "aflito",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Contatar o financeiro, pedir a devolução e documentar.",
+              "reacao": "Há solução em 48 horas.",
+              "aderente": true,
+              "efeito": {
+                "pagamento": "devolvido",
+                "financeiro": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar para depois, quando o financeiro tiver menos movimento.",
+              "reacao": "O prejuízo cresce.",
+              "aderente": false,
+              "efeito": {
+                "pagamento": "perdido",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Conversa de aprendizado.",
+      "pergunta": "Como tratar o colaborador?",
+      "ponte": {
+        "A": "Falta resposta.",
+        "B": "A devolução está em andamento.",
+        "C": "Há risco de não recuperar."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aplicar advertência formal imediata, para mostrar seriedade.",
+          "reacao": "Desproporcional e desmotivador.",
+          "aderente": false,
+          "efeito": {
+            "colaborador": "aflito",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fingir que não houve erro, para não constranger o colaborador.",
+          "reacao": "Pode se repetir.",
+          "aderente": false,
+          "efeito": {
+            "validacao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Revisar com ele o fluxo, o ponto de falha e como conferir.",
+          "reacao": "Ele aprende e ganha confiança.",
+          "aderente": true,
+          "efeito": {
+            "colaborador": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sua sala, 15h. O dinheiro está a caminho, mas o colaborador evita olhar nos olhos.",
+          "pergunta": "Como tratar o colaborador?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aplicar advertência formal imediata, para mostrar seriedade.",
+              "reacao": "Desproporcional e desmotivador.",
+              "aderente": false,
+              "efeito": {
+                "colaborador": "aflito",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fingir que não houve erro, para não constranger o colaborador.",
+              "reacao": "Pode se repetir.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar com ele o fluxo, o ponto de falha e como conferir.",
+              "reacao": "Ele aprende e ganha confiança.",
+              "aderente": true,
+              "efeito": {
+                "colaborador": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sua sala, 15h. O dinheiro ainda não voltou e o colaborador pensa em pedir demissão.",
+          "pergunta": "Como tratar o colaborador?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aplicar advertência formal imediata, para mostrar seriedade.",
+              "reacao": "Desproporcional e desmotivador.",
+              "aderente": false,
+              "efeito": {
+                "colaborador": "aflito",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fingir que não houve erro, para não constranger o colaborador.",
+              "reacao": "Pode se repetir.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar com ele o fluxo, o ponto de falha e como conferir.",
+              "reacao": "Ele aprende e ganha confiança.",
+              "aderente": true,
+              "efeito": {
+                "colaborador": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Melhoria do processo.",
+      "pergunta": "O que mudar?",
+      "ponte": {
+        "A": "Ele se desculpa em excesso.",
+        "B": "Há espaço para melhoria.",
+        "C": "Ele entende o aprendizado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Proibir o colaborador mais novo de fazer novos lançamentos.",
+          "reacao": "Perde-se o desenvolvimento dele.",
+          "aderente": false,
+          "efeito": {
+            "validacao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir mais atenção a todos nos lançamentos seguintes.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "validacao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Incluir validação dupla para pagamentos acima de certo valor.",
+          "reacao": "O risco cai.",
+          "aderente": true,
+          "efeito": {
+            "validacao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quinta, 9h. A conversa ajudou, mas o processo continua igual.",
+          "pergunta": "O que mudar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Proibir o colaborador mais novo de fazer novos lançamentos.",
+              "reacao": "Perde-se o desenvolvimento dele.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais atenção a todos nos lançamentos seguintes.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Incluir validação dupla para pagamentos acima de certo valor.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "validacao": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quinta, 9h. Outro lançamento quase saiu duplicado e ninguém viu o motivo.",
+          "pergunta": "O que mudar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Proibir o colaborador mais novo de fazer novos lançamentos.",
+              "reacao": "Perde-se o desenvolvimento dele.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir mais atenção a todos nos lançamentos seguintes.",
+              "reacao": "Nada muda.",
+              "aderente": false,
+              "efeito": {
+                "validacao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Incluir validação dupla para pagamentos acima de certo valor.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "validacao": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Compartilhando.",
+      "pergunta": "Como compartilhar com a equipe?",
+      "ponte": {
+        "A": "Há apoio.",
+        "B": "Há resistência pequena.",
+        "C": "O novo fluxo funciona."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apresentar a melhoria sem expor o colaborador.",
+          "reacao": "A cultura de relatar cresce.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "validacao": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Não dizer nada à equipe, para o assunto não render fofoca.",
+          "reacao": "O aprendizado não se espalha.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "receosa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Citar o nome dele como exemplo do que não se deve fazer.",
+          "reacao": "Medo de errar.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "receosa",
+            "colaborador": "aflito",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de equipe, sexta. Todos sabem que algo aconteceu e esperam saber o quê.",
+          "pergunta": "Como compartilhar com a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar a melhoria sem expor o colaborador.",
+              "reacao": "A cultura de relatar cresce.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "validacao": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não dizer nada à equipe, para o assunto não render fofoca.",
+              "reacao": "O aprendizado não se espalha.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Citar o nome dele como exemplo do que não se deve fazer.",
+              "reacao": "Medo de errar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "colaborador": "aflito",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de equipe, sexta. O clima é de medo e ninguém quer mais lançar nada.",
+          "pergunta": "Como compartilhar com a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar a melhoria sem expor o colaborador.",
+              "reacao": "A cultura de relatar cresce.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "validacao": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não dizer nada à equipe, para o assunto não render fofoca.",
+              "reacao": "O aprendizado não se espalha.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Citar o nome dele como exemplo do que não se deve fazer.",
+              "reacao": "Medo de errar.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "receosa",
+                "colaborador": "aflito",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você tratou o erro com apoio, correção e melhoria do processo.",
+    "medio": "Você corrigiu o erro, mas o aprendizado ficou incompleto.",
+    "baixo": "O erro virou culpa; reveja como construir cultura de relato."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-erro-lancamento"
+}

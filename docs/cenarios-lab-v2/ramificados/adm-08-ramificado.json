@@ -1,0 +1,502 @@
+{
+  "formato": 2,
+  "slug": "adm-08-ramificado",
+  "area": "gestao",
+  "title": "A informação que não era sua",
+  "tema": "Confidencialidade",
+  "dificuldade": 3,
+  "visual": "Um documento translúcido com camadas de acesso que se fecham; cadeado dourado.",
+  "intro": "Um colega pede, de modo informal, o salário de outro colaborador, dizendo que é curiosidade. Você tem acesso à informação.",
+  "publico": "administrativo-geral",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "O pedido.",
+      "pergunta": "Como responder?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dar só uma faixa aproximada, sem o valor exato.",
+          "reacao": "Ainda é vazamento.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Recusar com educação e explicar que a informação é confidencial.",
+          "reacao": "Ele entende.",
+          "aderente": true,
+          "efeito": {
+            "acesso": "fechado",
+            "colega": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Contar em particular, pois ele pediu discretamente e é de confiança.",
+          "reacao": "Quebra de confiança.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "colega": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Insistência.",
+      "pergunta": "O que fazer?",
+      "ponte": {
+        "A": "Ele insiste, dizendo que todos sabem.",
+        "B": "Ele aceita.",
+        "C": "Ele ameaça contar que você se recusou."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Manter a recusa e indicar o RH para dúvidas salariais.",
+          "reacao": "O assunto se encerra.",
+          "aderente": true,
+          "efeito": {
+            "acesso": "fechado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ceder depois de ele insistir e prometer discrição.",
+          "reacao": "Dano irreversível.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer em tom firme que ele não deveria nem ter perguntado isso.",
+          "reacao": "Atrito.",
+          "aderente": false,
+          "efeito": {
+            "colega": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Café, 15h. Ele voltou, mais insistente, dizendo que todo mundo já sabe.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter a recusa e indicar o RH para dúvidas salariais.",
+              "reacao": "O assunto se encerra.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "fechado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ceder depois de ele insistir e prometer discrição.",
+              "reacao": "Dano irreversível.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer em tom firme que ele não deveria nem ter perguntado isso.",
+              "reacao": "Atrito.",
+              "aderente": false,
+              "efeito": {
+                "colega": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Boatos.",
+      "pergunta": "Como tratar?",
+      "ponte": {
+        "A": "O assunto morreu.",
+        "B": "Você descobre que alguém já vazou.",
+        "C": "Há boatos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Investigar por conta própria quem passou a informação.",
+          "reacao": "Fora do seu papel.",
+          "aderente": false,
+          "efeito": {
+            "colega": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Ignorar o episódio, já que nada foi realmente revelado.",
+          "reacao": "O problema cresce.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Avisar o gestor ou o RH sobre o possível vazamento.",
+          "reacao": "A apuração é feita.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "registro": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Corredor, 9h. Circula um boato sobre salários e alguns olham para você.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Investigar por conta própria quem passou a informação.",
+              "reacao": "Fora do seu papel.",
+              "aderente": false,
+              "efeito": {
+                "colega": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar o episódio, já que nada foi realmente revelado.",
+              "reacao": "O problema cresce.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Avisar o gestor ou o RH sobre o possível vazamento.",
+              "reacao": "A apuração é feita.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "registro": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Corredor, 9h. O boato já tem números e nomes, e a equipe está dividida.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Investigar por conta própria quem passou a informação.",
+              "reacao": "Fora do seu papel.",
+              "aderente": false,
+              "efeito": {
+                "colega": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ignorar o episódio, já que nada foi realmente revelado.",
+              "reacao": "O problema cresce.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Avisar o gestor ou o RH sobre o possível vazamento.",
+              "reacao": "A apuração é feita.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "registro": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Orientação.",
+      "pergunta": "Como falar com a equipe?",
+      "ponte": {
+        "A": "A equipe pergunta o que houve.",
+        "B": "O RH orienta a equipe.",
+        "C": "O RH apura."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Reforçar a confidencialidade com todos, sem expor ninguém.",
+          "reacao": "A cultura melhora.",
+          "aderente": true,
+          "efeito": {
+            "acesso": "fechado",
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Citar o caso na reunião e dizer quem vazou, como exemplo.",
+          "reacao": "Exposição indevida.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Tocar no assunto de forma leve, sem formalidade, para não pesar o clima.",
+          "reacao": "Banaliza.",
+          "aderente": false,
+          "efeito": {
+            "colega": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Reunião de equipe. O clima está tenso e há perguntas que ninguém quer fazer.",
+          "pergunta": "Como falar com a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reforçar a confidencialidade com todos, sem expor ninguém.",
+              "reacao": "A cultura melhora.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "fechado",
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Citar o caso na reunião e dizer quem vazou, como exemplo.",
+              "reacao": "Exposição indevida.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Tocar no assunto de forma leve, sem formalidade, para não pesar o clima.",
+              "reacao": "Banaliza.",
+              "aderente": false,
+              "efeito": {
+                "colega": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Reunião de equipe. Todos desconfiam de todos e o assunto domina a conversa.",
+          "pergunta": "Como falar com a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Reforçar a confidencialidade com todos, sem expor ninguém.",
+              "reacao": "A cultura melhora.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "fechado",
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Citar o caso na reunião e dizer quem vazou, como exemplo.",
+              "reacao": "Exposição indevida.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Tocar no assunto de forma leve, sem formalidade, para não pesar o clima.",
+              "reacao": "Banaliza.",
+              "aderente": false,
+              "efeito": {
+                "colega": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Prevenção.",
+      "pergunta": "O que melhorar?",
+      "ponte": {
+        "A": "O clima melhora.",
+        "B": "Há desconfiança.",
+        "C": "Há cuidado maior."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Manter o acesso como está, para não atrapalhar o trabalho.",
+          "reacao": "Risco continua.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Restringir o acesso aos dados a uma única pessoa do setor.",
+          "reacao": "Trava o trabalho.",
+          "aderente": false,
+          "efeito": {
+            "acesso": "vazado",
+            "registro": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Revisar quem acessa dados sensíveis e registrar os acessos.",
+          "reacao": "O risco cai.",
+          "aderente": true,
+          "efeito": {
+            "acesso": "fechado",
+            "registro": "ok",
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim de semana de revisão. O acesso continua aberto a mais gente do que deveria.",
+          "pergunta": "O que melhorar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter o acesso como está, para não atrapalhar o trabalho.",
+              "reacao": "Risco continua.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Restringir o acesso aos dados a uma única pessoa do setor.",
+              "reacao": "Trava o trabalho.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar quem acessa dados sensíveis e registrar os acessos.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "fechado",
+                "registro": "ok",
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim de semana de revisão. Mais um incidente parecido apareceu e ninguém sabe quem viu o quê.",
+          "pergunta": "O que melhorar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter o acesso como está, para não atrapalhar o trabalho.",
+              "reacao": "Risco continua.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Restringir o acesso aos dados a uma única pessoa do setor.",
+              "reacao": "Trava o trabalho.",
+              "aderente": false,
+              "efeito": {
+                "acesso": "vazado",
+                "registro": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar quem acessa dados sensíveis e registrar os acessos.",
+              "reacao": "O risco cai.",
+              "aderente": true,
+              "efeito": {
+                "acesso": "fechado",
+                "registro": "ok",
+                "gestor": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você protegeu a informação e orientou com firmeza e respeito.",
+    "medio": "Você protegeu em parte; reveja o acompanhamento.",
+    "baixo": "Houve exposição de dados; reveja confidencialidade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "adm-informacao-sigilo"
+}

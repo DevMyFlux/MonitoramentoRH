@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "rh-08-ramificado",
+  "area": "rh",
+  "title": "A decisão de desligar",
+  "tema": "Desligamento",
+  "dificuldade": 3,
+  "visual": "Estrada com uma bifurcação iluminada; letreiro de saída em luz suave; ambiente sóbrio.",
+  "intro": "Após meses de acompanhamento sem melhora, o gestor decide desligar um colaborador por desempenho. O RH precisa conduzir.",
+  "publico": "rh",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Pedido do gestor.",
+      "pergunta": "O que verificar antes?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Histórico documentado de feedbacks, metas e apoio oferecido.",
+          "reacao": "A decisão tem base.",
+          "aderente": true,
+          "efeito": {
+            "historico": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir ao gestor que dê mais um mês antes de decidir.",
+          "reacao": "Perde-se coerência.",
+          "aderente": false,
+          "efeito": {
+            "historico": "fraco",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apoiar a decisão do gestor, que acompanhou o caso.",
+          "reacao": "Risco jurídico e injustiça.",
+          "aderente": false,
+          "efeito": {
+            "historico": "fraco",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Preparação.",
+      "pergunta": "Como preparar a conversa?",
+      "ponte": {
+        "A": "A documentação é consistente.",
+        "B": "Não há documentação.",
+        "C": "A documentação é frágil."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Conduzir a conversa de forma natural, sem roteiro prévio.",
+          "reacao": "Há falas inadequadas.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "tensa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Alinhar roteiro, local, mensagem clara e respeitosa.",
+          "reacao": "A conversa é digna.",
+          "aderente": true,
+          "efeito": {
+            "conversa": "digna",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Fazer a conversa na sala da equipe, para ser mais transparente.",
+          "reacao": "Constrangimento.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "tensa",
+            "colab": "abalado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala do RH, 9h. O gestor quer fazer logo, e o histórico tem lacunas.",
+          "pergunta": "Como preparar a conversa?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Conduzir a conversa de forma natural, sem roteiro prévio.",
+              "reacao": "Há falas inadequadas.",
+              "aderente": false,
+              "efeito": {
+                "conversa": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Alinhar roteiro, local, mensagem clara e respeitosa.",
+              "reacao": "A conversa é digna.",
+              "aderente": true,
+              "efeito": {
+                "conversa": "digna",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fazer a conversa na sala da equipe, para ser mais transparente.",
+              "reacao": "Constrangimento.",
+              "aderente": false,
+              "efeito": {
+                "conversa": "tensa",
+                "colab": "abalado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "A conversa.",
+      "pergunta": "Como reagir?",
+      "ponte": {
+        "A": "A pessoa se emociona.",
+        "B": "A pessoa ouve em silêncio.",
+        "C": "A pessoa reage com raiva."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar com detalhes os motivos, ponto a ponto.",
+          "reacao": "A tensão cresce.",
+          "aderente": false,
+          "efeito": {
+            "colab": "abalado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Oferecer rever a decisão para suavizar a conversa.",
+          "reacao": "Perde-se credibilidade.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "tensa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Manter calma, empatia e clareza, sem rediscutir a decisão.",
+          "reacao": "A conversa termina com dignidade.",
+          "aderente": true,
+          "efeito": {
+            "colab": "ok",
+            "conversa": "digna",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala reservada, 10h. O colaborador chega e já sabe que algo vai acontecer.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar com detalhes os motivos, ponto a ponto.",
+              "reacao": "A tensão cresce.",
+              "aderente": false,
+              "efeito": {
+                "colab": "abalado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Oferecer rever a decisão para suavizar a conversa.",
+              "reacao": "Perde-se credibilidade.",
+              "aderente": false,
+              "efeito": {
+                "conversa": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter calma, empatia e clareza, sem rediscutir a decisão.",
+              "reacao": "A conversa termina com dignidade.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "conversa": "digna",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala reservada, 10h. O colaborador chega tenso, com a voz embargada.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar com detalhes os motivos, ponto a ponto.",
+              "reacao": "A tensão cresce.",
+              "aderente": false,
+              "efeito": {
+                "colab": "abalado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Oferecer rever a decisão para suavizar a conversa.",
+              "reacao": "Perde-se credibilidade.",
+              "aderente": false,
+              "efeito": {
+                "conversa": "tensa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter calma, empatia e clareza, sem rediscutir a decisão.",
+              "reacao": "A conversa termina com dignidade.",
+              "aderente": true,
+              "efeito": {
+                "colab": "ok",
+                "conversa": "digna",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Processo.",
+      "pergunta": "Como tratar o processo?",
+      "ponte": {
+        "A": "Há dúvidas legais.",
+        "B": "Há preocupação com a equipe.",
+        "C": "Há questões práticas."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Focar no desligamento e tratar das verbas só quando o RH enviar.",
+          "reacao": "Surgem conflitos futuros.",
+          "aderente": false,
+          "efeito": {
+            "verbas": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Explicar verbas, prazos, benefícios e apoio de transição.",
+          "reacao": "A pessoa sai informada.",
+          "aderente": true,
+          "efeito": {
+            "verbas": "ok",
+            "colab": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar os detalhes para outro dia, por e-mail.",
+          "reacao": "Gera ansiedade.",
+          "aderente": false,
+          "efeito": {
+            "verbas": "sem",
+            "colab": "abalado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim da conversa. O colaborador tem dúvidas práticas e pouca energia para ouvir.",
+          "pergunta": "Como tratar o processo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Focar no desligamento e tratar das verbas só quando o RH enviar.",
+              "reacao": "Surgem conflitos futuros.",
+              "aderente": false,
+              "efeito": {
+                "verbas": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Explicar verbas, prazos, benefícios e apoio de transição.",
+              "reacao": "A pessoa sai informada.",
+              "aderente": true,
+              "efeito": {
+                "verbas": "ok",
+                "colab": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar os detalhes para outro dia, por e-mail.",
+              "reacao": "Gera ansiedade.",
+              "aderente": false,
+              "efeito": {
+                "verbas": "sem",
+                "colab": "abalado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim da conversa. Ele sai sem entender o que vem a seguir e pede para falar de novo.",
+          "pergunta": "Como tratar o processo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Focar no desligamento e tratar das verbas só quando o RH enviar.",
+              "reacao": "Surgem conflitos futuros.",
+              "aderente": false,
+              "efeito": {
+                "verbas": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Explicar verbas, prazos, benefícios e apoio de transição.",
+              "reacao": "A pessoa sai informada.",
+              "aderente": true,
+              "efeito": {
+                "verbas": "ok",
+                "colab": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar os detalhes para outro dia, por e-mail.",
+              "reacao": "Gera ansiedade.",
+              "aderente": false,
+              "efeito": {
+                "verbas": "sem",
+                "colab": "abalado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Comunicação à equipe.",
+      "pergunta": "O que comunicar?",
+      "ponte": {
+        "A": "A equipe se preocupa.",
+        "B": "A equipe percebe a saída.",
+        "C": "A equipe questiona."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar à equipe o motivo do desligamento para evitar boatos.",
+          "reacao": "Exposição indevida.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "inquieta",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Informar o desligamento com respeito, sem expor os motivos.",
+          "reacao": "A equipe se mantém estável.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar a equipe perceber a saída aos poucos, sem comunicado.",
+          "reacao": "Rumores.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "inquieta",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Corredor, 14h. A equipe percebeu a ausência e pergunta o que aconteceu.",
+          "pergunta": "O que comunicar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar à equipe o motivo do desligamento para evitar boatos.",
+              "reacao": "Exposição indevida.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "inquieta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar o desligamento com respeito, sem expor os motivos.",
+              "reacao": "A equipe se mantém estável.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar a equipe perceber a saída aos poucos, sem comunicado.",
+              "reacao": "Rumores.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "inquieta",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Corredor, 14h. Os boatos já têm versão e a equipe cobra uma explicação.",
+          "pergunta": "O que comunicar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Explicar à equipe o motivo do desligamento para evitar boatos.",
+              "reacao": "Exposição indevida.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "inquieta",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Informar o desligamento com respeito, sem expor os motivos.",
+              "reacao": "A equipe se mantém estável.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar a equipe perceber a saída aos poucos, sem comunicado.",
+              "reacao": "Rumores.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "inquieta",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você conduziu com base, dignidade e respeito pela equipe.",
+    "medio": "Você conduziu o essencial, com lacunas de preparo ou comunicação.",
+    "baixo": "O desligamento foi conduzido com risco; reveja preparação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "rh-desligar"
+}

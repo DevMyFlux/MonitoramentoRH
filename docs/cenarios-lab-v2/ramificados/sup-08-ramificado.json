@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "sup-08-ramificado",
+  "area": "manutencao",
+  "title": "Feedback ao veterano",
+  "tema": "Feedback e liderança",
+  "dificuldade": 1,
+  "visual": "Duas cadeiras sob um holofote suave; balões de conversa translúcidos que se encaixam ou se afastam conforme as falas.",
+  "intro": "Helena, técnica com 15 anos de casa, vem entregando relatórios incompletos e se irritando com cobranças. Você precisa conversar.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Sala de reunião.",
+      "pergunta": "Como abrir a conversa?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Falar de forma vaga para não magoar, sem citar exemplos.",
+          "reacao": "Ela não entende o problema.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "vaga",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Citar fatos observáveis, com exemplos, e ouvir a visão dela.",
+          "reacao": "Ela se sente respeitada e fala.",
+          "aderente": true,
+          "efeito": {
+            "conversa": "clara",
+            "helena": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que ela anda desleixada e precisa se esforçar mais.",
+          "reacao": "Ela se defende e fecha o diálogo.",
+          "aderente": false,
+          "efeito": {
+            "conversa": "dura",
+            "helena": "irritado",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "A causa aparece.",
+      "pergunta": "Como seguir?",
+      "ponte": {
+        "A": "Ela concorda, mas não vê o que mudar.",
+        "B": "Ela revela estar sobrecarregada com tarefas administrativas.",
+        "C": "Ela rebate e cita o histórico dela."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Insistir que ela deveria dar conta do volume sozinha.",
+          "reacao": "A tensão aumenta.",
+          "aderente": false,
+          "efeito": {
+            "helena": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Investigar a causa, redistribuir o possível e combinar metas.",
+          "reacao": "O plano é construído em conjunto.",
+          "aderente": true,
+          "efeito": {
+            "helena": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que todos estão sobrecarregados e que não há o que fazer.",
+          "reacao": "Ela se sente desvalorizada.",
+          "aderente": false,
+          "efeito": {
+            "helena": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 10h. Helena ainda está na defensiva e responde com poucas palavras.",
+          "pergunta": "Como seguir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Insistir que ela deveria dar conta do volume sozinha.",
+              "reacao": "A tensão aumenta.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Investigar a causa, redistribuir o possível e combinar metas.",
+              "reacao": "O plano é construído em conjunto.",
+              "aderente": true,
+              "efeito": {
+                "helena": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que todos estão sobrecarregados e que não há o que fazer.",
+              "reacao": "Ela se sente desvalorizada.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Acordo informal.",
+      "pergunta": "Como firmar o combinado?",
+      "ponte": {
+        "A": "As metas ficaram abertas.",
+        "B": "Há um plano combinado.",
+        "C": "Há desconfiança no ar."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Confiar na memória dos dois para lembrar do combinado.",
+          "reacao": "Surgem divergências.",
+          "aderente": false,
+          "efeito": {
+            "acordo": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar uma advertência formal para registrar o combinado.",
+          "reacao": "A relação azeda.",
+          "aderente": false,
+          "efeito": {
+            "helena": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Registrar por escrito o combinado e a data de revisão.",
+          "reacao": "Ambos sabem o que esperar.",
+          "aderente": true,
+          "efeito": {
+            "acordo": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 10h30. Vocês chegaram a um combinado, mas ela ainda hesita.",
+          "pergunta": "Como firmar o combinado?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confiar na memória dos dois para lembrar do combinado.",
+              "reacao": "Surgem divergências.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar uma advertência formal para registrar o combinado.",
+              "reacao": "A relação azeda.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar por escrito o combinado e a data de revisão.",
+              "reacao": "Ambos sabem o que esperar.",
+              "aderente": true,
+              "efeito": {
+                "acordo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de reunião, 10h30. Ela só concorda para encerrar logo a conversa.",
+          "pergunta": "Como firmar o combinado?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confiar na memória dos dois para lembrar do combinado.",
+              "reacao": "Surgem divergências.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar uma advertência formal para registrar o combinado.",
+              "reacao": "A relação azeda.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar por escrito o combinado e a data de revisão.",
+              "reacao": "Ambos sabem o que esperar.",
+              "aderente": true,
+              "efeito": {
+                "acordo": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Revisão em duas semanas.",
+      "pergunta": "Como conduzir a revisão?",
+      "ponte": {
+        "A": "Passadas duas semanas há pouca mudança.",
+        "B": "Na revisão, ela traz novos obstáculos.",
+        "C": "Passadas duas semanas há melhora."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Destacar só as falhas dela para ela saber o que corrigir.",
+          "reacao": "A motivação cai.",
+          "aderente": false,
+          "efeito": {
+            "helena": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pular a revisão, se ela parecer melhor no dia a dia.",
+          "reacao": "O assunto se perde.",
+          "aderente": false,
+          "efeito": {
+            "revisao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reconhecer avanços, tratar pendências e ajustar apoio.",
+          "reacao": "A motivação se mantém.",
+          "aderente": true,
+          "efeito": {
+            "revisao": "ok",
+            "helena": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Duas semanas depois. Helena melhorou em alguns pontos e continua falhando em outros.",
+          "pergunta": "Como conduzir a revisão?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Destacar só as falhas dela para ela saber o que corrigir.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pular a revisão, se ela parecer melhor no dia a dia.",
+              "reacao": "O assunto se perde.",
+              "aderente": false,
+              "efeito": {
+                "revisao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reconhecer avanços, tratar pendências e ajustar apoio.",
+              "reacao": "A motivação se mantém.",
+              "aderente": true,
+              "efeito": {
+                "revisao": "ok",
+                "helena": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Duas semanas depois. Ela entregou mais um relatório incompleto e está desanimada.",
+          "pergunta": "Como conduzir a revisão?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Destacar só as falhas dela para ela saber o que corrigir.",
+              "reacao": "A motivação cai.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pular a revisão, se ela parecer melhor no dia a dia.",
+              "reacao": "O assunto se perde.",
+              "aderente": false,
+              "efeito": {
+                "revisao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reconhecer avanços, tratar pendências e ajustar apoio.",
+              "reacao": "A motivação se mantém.",
+              "aderente": true,
+              "efeito": {
+                "revisao": "ok",
+                "helena": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fechamento do ciclo.",
+      "pergunta": "Qual é o próximo passo?",
+      "ponte": {
+        "A": "O desempenho segue instável.",
+        "B": "A equipe nota a mudança.",
+        "C": "O desempenho se estabiliza."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Encerrar o assunto sem mais conversa, já que houve melhora no mês.",
+          "reacao": "O progresso se perde.",
+          "aderente": false,
+          "efeito": {
+            "revisao": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Definir acompanhamento contínuo e reconhecer o que melhorou.",
+          "reacao": "Ela se torna referência.",
+          "aderente": true,
+          "efeito": {
+            "helena": "ok",
+            "revisao": "ok",
+            "acordo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Expor os erros dela à equipe para motivar os demais.",
+          "reacao": "Quebra de confiança.",
+          "aderente": false,
+          "efeito": {
+            "helena": "irritado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do mês. O ciclo fecha com melhora, mas há quem veja o caso de longe.",
+          "pergunta": "Qual é o próximo passo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o assunto sem mais conversa, já que houve melhora no mês.",
+              "reacao": "O progresso se perde.",
+              "aderente": false,
+              "efeito": {
+                "revisao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Definir acompanhamento contínuo e reconhecer o que melhorou.",
+              "reacao": "Ela se torna referência.",
+              "aderente": true,
+              "efeito": {
+                "helena": "ok",
+                "revisao": "ok",
+                "acordo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Expor os erros dela à equipe para motivar os demais.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. A melhora é pequena e Helena evita falar do assunto.",
+          "pergunta": "Qual é o próximo passo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Encerrar o assunto sem mais conversa, já que houve melhora no mês.",
+              "reacao": "O progresso se perde.",
+              "aderente": false,
+              "efeito": {
+                "revisao": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Definir acompanhamento contínuo e reconhecer o que melhorou.",
+              "reacao": "Ela se torna referência.",
+              "aderente": true,
+              "efeito": {
+                "helena": "ok",
+                "revisao": "ok",
+                "acordo": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Expor os erros dela à equipe para motivar os demais.",
+              "reacao": "Quebra de confiança.",
+              "aderente": false,
+              "efeito": {
+                "helena": "irritado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você deu feedback com fatos, escuta e acompanhamento.",
+    "medio": "Você conduziu em parte; reveja especificidade e acompanhamento.",
+    "baixo": "O feedback gerou defesa; reveja como abordar e acompanhar."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-feedback-veterano"
+}

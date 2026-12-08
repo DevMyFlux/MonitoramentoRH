@@ -1,0 +1,496 @@
+{
+  "formato": 2,
+  "slug": "coo-02-ramificado",
+  "area": "gestao",
+  "title": "Contrato vencendo",
+  "tema": "Gestão de contratos",
+  "dificuldade": 2,
+  "visual": "Pilha de documentos em perspectiva com um carimbo de prazo contando regressivamente; fundo em tons de cinza e verde.",
+  "intro": "O contrato de limpeza hospitalar vence em 12 dias e o fornecedor atual pede reajuste de 18%. Há outros dois interessados.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Proposta de reajuste.",
+      "pergunta": "O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Levantar histórico, qualidade entregue e preços de mercado.",
+          "reacao": "Você negocia com dados.",
+          "aderente": true,
+          "efeito": {
+            "fornecedor": "ok",
+            "prazo": "folga",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Rejeitar a renovação sem analisar, para forçar um preço melhor.",
+          "reacao": "Risco de ficar sem serviço.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "fornecedor": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Aceitar a renovação como está, para não correr o risco de trocar.",
+          "reacao": "Custo desnecessário.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Negociação.",
+      "pergunta": "Como negociar?",
+      "ponte": {
+        "A": "Os dados mostram um reajuste justo de 9%.",
+        "B": "A pesquisa trouxe uma alternativa mais barata.",
+        "C": "Sem dados, a conversa vira disputa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pressionar com ameaça de troca sem alternativa pronta.",
+          "reacao": "O fornecedor percebe o blefe.",
+          "aderente": false,
+          "efeito": {
+            "fornecedor": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Apresentar dados e propor acordo com metas de qualidade.",
+          "reacao": "Há contraproposta aceitável.",
+          "aderente": true,
+          "efeito": {
+            "contrato": "negociado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Delegar a negociação a um analista, sem orientar o que priorizar.",
+          "reacao": "O resultado foge do controle.",
+          "aderente": false,
+          "efeito": {
+            "contrato": "vencido",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 9h. O fornecedor chega firme e já sabe que há outros dois interessados.",
+          "pergunta": "Como negociar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pressionar com ameaça de troca sem alternativa pronta.",
+              "reacao": "O fornecedor percebe o blefe.",
+              "aderente": false,
+              "efeito": {
+                "fornecedor": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apresentar dados e propor acordo com metas de qualidade.",
+              "reacao": "Há contraproposta aceitável.",
+              "aderente": true,
+              "efeito": {
+                "contrato": "negociado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Delegar a negociação a um analista, sem orientar o que priorizar.",
+              "reacao": "O resultado foge do controle.",
+              "aderente": false,
+              "efeito": {
+                "contrato": "vencido",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Cláusulas.",
+      "pergunta": "O que incluir no contrato?",
+      "ponte": {
+        "A": "O fornecedor endurece.",
+        "B": "O fornecedor aceita 9% com metas.",
+        "C": "O fornecedor pede prazo."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Renovar por prazo longo, sem revisão, por desconto.",
+          "reacao": "Perde-se poder de negociação.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Indicadores, penalidades equilibradas e revisão semestral.",
+          "reacao": "O contrato ganha previsibilidade.",
+          "aderente": true,
+          "efeito": {
+            "indicadores": "ok",
+            "contrato": "negociado",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Manter o modelo anterior, que já funcionou.",
+          "reacao": "Falhas passadas se repetem.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de reunião, 15h. As cláusulas estão em aberto e o prazo corre.",
+          "pergunta": "O que incluir no contrato?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Renovar por prazo longo, sem revisão, por desconto.",
+              "reacao": "Perde-se poder de negociação.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Indicadores, penalidades equilibradas e revisão semestral.",
+              "reacao": "O contrato ganha previsibilidade.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "contrato": "negociado",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter o modelo anterior, que já funcionou.",
+              "reacao": "Falhas passadas se repetem.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de reunião, 15h. Faltam oito dias, a negociação travou e o fornecedor ameaça sair.",
+          "pergunta": "O que incluir no contrato?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Renovar por prazo longo, sem revisão, por desconto.",
+              "reacao": "Perde-se poder de negociação.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Indicadores, penalidades equilibradas e revisão semestral.",
+              "reacao": "O contrato ganha previsibilidade.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "contrato": "negociado",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter o modelo anterior, que já funcionou.",
+              "reacao": "Falhas passadas se repetem.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Aprovação interna.",
+      "pergunta": "Como obter a aprovação?",
+      "ponte": {
+        "A": "Faltam três dias.",
+        "B": "O contrato foi alinhado.",
+        "C": "Há divergência sobre prazos."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Assinar por conta própria, sem passar pela alçada, para ganhar tempo.",
+          "reacao": "Problema de governança.",
+          "aderente": false,
+          "efeito": {
+            "aprovacao": "irritada",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar o pedido de aprovação na véspera do vencimento do contrato.",
+          "reacao": "Pressão e atraso.",
+          "aderente": false,
+          "efeito": {
+            "prazo": "estourado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levar comparativo e recomendação ao responsável com antecedência.",
+          "reacao": "A aprovação sai a tempo.",
+          "aderente": true,
+          "efeito": {
+            "aprovacao": "ok",
+            "prazo": "folga",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Mesa, 10h. O contrato novo está pronto, mas falta a assinatura de quem tem alçada.",
+          "pergunta": "Como obter a aprovação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assinar por conta própria, sem passar pela alçada, para ganhar tempo.",
+              "reacao": "Problema de governança.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar o pedido de aprovação na véspera do vencimento do contrato.",
+              "reacao": "Pressão e atraso.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Levar comparativo e recomendação ao responsável com antecedência.",
+              "reacao": "A aprovação sai a tempo.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "ok",
+                "prazo": "folga",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Mesa, 10h. A véspera do vencimento chegou e a alçada nunca viu a proposta.",
+          "pergunta": "Como obter a aprovação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assinar por conta própria, sem passar pela alçada, para ganhar tempo.",
+              "reacao": "Problema de governança.",
+              "aderente": false,
+              "efeito": {
+                "aprovacao": "irritada",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar o pedido de aprovação na véspera do vencimento do contrato.",
+              "reacao": "Pressão e atraso.",
+              "aderente": false,
+              "efeito": {
+                "prazo": "estourado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Levar comparativo e recomendação ao responsável com antecedência.",
+              "reacao": "A aprovação sai a tempo.",
+              "aderente": true,
+              "efeito": {
+                "aprovacao": "ok",
+                "prazo": "folga",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Acompanhamento.",
+      "pergunta": "Como garantir que o acordado seja cumprido?",
+      "ponte": {
+        "A": "Começa com ressalvas.",
+        "B": "Começa com atraso.",
+        "C": "O novo contrato começa."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Confiar no bom relacionamento com o fornecedor.",
+          "reacao": "Sem dados, não há cobrança.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Medir indicadores todo mês e dar retorno ao fornecedor.",
+          "reacao": "A qualidade se mantém.",
+          "aderente": true,
+          "efeito": {
+            "indicadores": "ok",
+            "fornecedor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Só olhar os resultados na renovação.",
+          "reacao": "Problemas se acumulam.",
+          "aderente": false,
+          "efeito": {
+            "indicadores": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Três meses depois. A qualidade começa a oscilar e ninguém tem número para cobrar.",
+          "pergunta": "Como garantir que o acordado seja cumprido?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confiar no bom relacionamento com o fornecedor.",
+              "reacao": "Sem dados, não há cobrança.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Medir indicadores todo mês e dar retorno ao fornecedor.",
+              "reacao": "A qualidade se mantém.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "fornecedor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Só olhar os resultados na renovação.",
+              "reacao": "Problemas se acumulam.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Três meses depois. Reclamações de limpeza se acumulam e não há como provar o que foi combinado.",
+          "pergunta": "Como garantir que o acordado seja cumprido?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confiar no bom relacionamento com o fornecedor.",
+              "reacao": "Sem dados, não há cobrança.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Medir indicadores todo mês e dar retorno ao fornecedor.",
+              "reacao": "A qualidade se mantém.",
+              "aderente": true,
+              "efeito": {
+                "indicadores": "ok",
+                "fornecedor": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Só olhar os resultados na renovação.",
+              "reacao": "Problemas se acumulam.",
+              "aderente": false,
+              "efeito": {
+                "indicadores": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você negociou com dados e deixou o contrato gerenciável.",
+    "medio": "Você fechou o contrato, mas deixou lacunas de acompanhamento.",
+    "baixo": "A decisão ficou entre pressa e impulso; reveja análise e governança."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-contrato-vencendo"
+}

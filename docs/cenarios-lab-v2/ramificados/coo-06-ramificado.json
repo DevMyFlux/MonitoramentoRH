@@ -1,0 +1,495 @@
+{
+  "formato": 2,
+  "slug": "coo-06-ramificado",
+  "area": "gestao",
+  "title": "Sistema novo, equipe velha",
+  "tema": "Gestão da mudança",
+  "dificuldade": 1,
+  "visual": "Interface antiga se dissolvendo em partículas que reaparecem como interface nova; transições de câmera.",
+  "intro": "A empresa vai trocar o sistema de gestão de pedidos. Sua equipe está insegura e um colaborador influente diz que isso vai dar errado.",
+  "publico": "coordenador-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Anúncio.",
+      "pergunta": "Como apresentar a mudança?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar o motivo, os benefícios, o cronograma e o apoio.",
+          "reacao": "A equipe entende o porquê.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Anunciar a mudança sem detalhes para não gerar resistência antes.",
+          "reacao": "Surge o boato.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que o impacto será mínimo, mesmo sem ter certeza disso.",
+          "reacao": "A equipe se sente enganada.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "critico"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "O influente.",
+      "pergunta": "Como lidar com ele?",
+      "ponte": {
+        "A": "Há perguntas, mas boa disposição.",
+        "B": "O colaborador influente lidera a resistência.",
+        "C": "Há dúvidas gerais."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ignorar a resistência dele, que deve passar com o tempo.",
+          "reacao": "A resistência se espalha.",
+          "aderente": false,
+          "efeito": {
+            "influente": "opositor",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Expor a resistência dele em reunião para pressionar o grupo.",
+          "reacao": "Cria-se inimizade.",
+          "aderente": false,
+          "efeito": {
+            "influente": "opositor",
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Conversar a sós, ouvir as preocupações e envolvê-lo no piloto.",
+          "reacao": "Ele vira aliado.",
+          "aderente": true,
+          "efeito": {
+            "influente": "aliado",
+            "sistema": "piloto",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Copa, 10h. O influente já falou com metade da equipe e repete que vai dar errado.",
+          "pergunta": "Como lidar com ele?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ignorar a resistência dele, que deve passar com o tempo.",
+              "reacao": "A resistência se espalha.",
+              "aderente": false,
+              "efeito": {
+                "influente": "opositor",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Expor a resistência dele em reunião para pressionar o grupo.",
+              "reacao": "Cria-se inimizade.",
+              "aderente": false,
+              "efeito": {
+                "influente": "opositor",
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Conversar a sós, ouvir as preocupações e envolvê-lo no piloto.",
+              "reacao": "Ele vira aliado.",
+              "aderente": true,
+              "efeito": {
+                "influente": "aliado",
+                "sistema": "piloto",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Treinamento.",
+      "pergunta": "Como treinar a equipe?",
+      "ponte": {
+        "A": "Sem apoio, o piloto fica fraco.",
+        "B": "O piloto começa.",
+        "C": "O piloto foi planejado."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Treinar em grupos com casos reais e canal de dúvidas.",
+          "reacao": "A confiança cresce.",
+          "aderente": true,
+          "efeito": {
+            "treinamento": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar um manual completo e deixar cada um estudar sozinho.",
+          "reacao": "Poucos leem.",
+          "aderente": false,
+          "efeito": {
+            "treinamento": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Deixar a equipe se virar sozinha com o sistema, sem nenhum treinamento.",
+          "reacao": "Erros de operação.",
+          "aderente": false,
+          "efeito": {
+            "treinamento": "sem",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de treino, 14h. Há quem esteja do lado do influente e fique de braços cruzados.",
+          "pergunta": "Como treinar a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Treinar em grupos com casos reais e canal de dúvidas.",
+              "reacao": "A confiança cresce.",
+              "aderente": true,
+              "efeito": {
+                "treinamento": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar um manual completo e deixar cada um estudar sozinho.",
+              "reacao": "Poucos leem.",
+              "aderente": false,
+              "efeito": {
+                "treinamento": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar a equipe se virar sozinha com o sistema, sem nenhum treinamento.",
+              "reacao": "Erros de operação.",
+              "aderente": false,
+              "efeito": {
+                "treinamento": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala de treino, 14h. A turma está dividida e o influente ocupa o fundo da sala em silêncio.",
+          "pergunta": "Como treinar a equipe?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Treinar em grupos com casos reais e canal de dúvidas.",
+              "reacao": "A confiança cresce.",
+              "aderente": true,
+              "efeito": {
+                "treinamento": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar um manual completo e deixar cada um estudar sozinho.",
+              "reacao": "Poucos leem.",
+              "aderente": false,
+              "efeito": {
+                "treinamento": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar a equipe se virar sozinha com o sistema, sem nenhum treinamento.",
+              "reacao": "Erros de operação.",
+              "aderente": false,
+              "efeito": {
+                "treinamento": "sem",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Primeiros erros.",
+      "pergunta": "Como reagir?",
+      "ponte": {
+        "A": "O piloto funciona.",
+        "B": "Surgem erros nas primeiras semanas.",
+        "C": "Há bom humor."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar os problemas, priorizar ajustes e responder rápido.",
+          "reacao": "A equipe vê que é ouvida.",
+          "aderente": true,
+          "efeito": {
+            "sistema": "no_ar",
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Minimizar os problemas relatados, que são normais no começo.",
+          "reacao": "A confiança cai.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Voltar ao sistema antigo e desistir da mudança na primeira dificuldade.",
+          "reacao": "Perde-se o investimento.",
+          "aderente": false,
+          "efeito": {
+            "sistema": "abandonado",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Primeira semana. Os primeiros erros aparecem e cada um é um argumento contra o sistema.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar os problemas, priorizar ajustes e responder rápido.",
+              "reacao": "A equipe vê que é ouvida.",
+              "aderente": true,
+              "efeito": {
+                "sistema": "no_ar",
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Minimizar os problemas relatados, que são normais no começo.",
+              "reacao": "A confiança cai.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Voltar ao sistema antigo e desistir da mudança na primeira dificuldade.",
+              "reacao": "Perde-se o investimento.",
+              "aderente": false,
+              "efeito": {
+                "sistema": "abandonado",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Primeira semana. Pedidos ficam parados, a equipe reclama e o influente diz que avisou.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar os problemas, priorizar ajustes e responder rápido.",
+              "reacao": "A equipe vê que é ouvida.",
+              "aderente": true,
+              "efeito": {
+                "sistema": "no_ar",
+                "equipe": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Minimizar os problemas relatados, que são normais no começo.",
+              "reacao": "A confiança cai.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Voltar ao sistema antigo e desistir da mudança na primeira dificuldade.",
+              "reacao": "Perde-se o investimento.",
+              "aderente": false,
+              "efeito": {
+                "sistema": "abandonado",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Consolidação.",
+      "pergunta": "Como consolidar?",
+      "ponte": {
+        "A": "A adoção cresce.",
+        "B": "Há pontos pendentes.",
+        "C": "A equipe se adapta."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Considerar a implantação concluída, já que o sistema está no ar.",
+          "reacao": "A adoção estagna.",
+          "aderente": false,
+          "efeito": {
+            "adocao": "baixa",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Atribuir as dificuldades restantes aos que resistiram à mudança.",
+          "reacao": "Cria divisão.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "resistente",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Medir a adoção, celebrar avanços e tratar o que sobrou.",
+          "reacao": "A mudança se firma.",
+          "aderente": true,
+          "efeito": {
+            "adocao": "alta",
+            "sistema": "no_ar",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Dois meses depois. O sistema funciona, mas ainda há quem use planilhas por fora.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Considerar a implantação concluída, já que o sistema está no ar.",
+              "reacao": "A adoção estagna.",
+              "aderente": false,
+              "efeito": {
+                "adocao": "baixa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Atribuir as dificuldades restantes aos que resistiram à mudança.",
+              "reacao": "Cria divisão.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Medir a adoção, celebrar avanços e tratar o que sobrou.",
+              "reacao": "A mudança se firma.",
+              "aderente": true,
+              "efeito": {
+                "adocao": "alta",
+                "sistema": "no_ar",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Dois meses depois. Metade da equipe nem entra no sistema e a diretoria quer saber o porquê.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Considerar a implantação concluída, já que o sistema está no ar.",
+              "reacao": "A adoção estagna.",
+              "aderente": false,
+              "efeito": {
+                "adocao": "baixa",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Atribuir as dificuldades restantes aos que resistiram à mudança.",
+              "reacao": "Cria divisão.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "resistente",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Medir a adoção, celebrar avanços e tratar o que sobrou.",
+              "reacao": "A mudança se firma.",
+              "aderente": true,
+              "efeito": {
+                "adocao": "alta",
+                "sistema": "no_ar",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você conduziu a mudança com escuta, treino e retorno rápido.",
+    "medio": "Você implantou, mas deixou lacunas de engajamento.",
+    "baixo": "A mudança foi imposta; reveja comunicação e envolvimento."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "coo-sistema-novo"
+}

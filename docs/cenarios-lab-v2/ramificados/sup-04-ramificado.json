@@ -1,0 +1,507 @@
+{
+  "formato": 2,
+  "slug": "sup-04-ramificado",
+  "area": "manutencao",
+  "title": "Passagem de plantão em conflito",
+  "tema": "Comunicação entre turnos",
+  "dificuldade": 1,
+  "visual": "Dois turnos em lados opostos de um relógio dividido, dia claro e noite escura; um bastão luminoso passa de mãos.",
+  "intro": "O turno da noite acusa o da manhã de deixar pendências sem aviso. O da manhã diz que ninguém avisou nada. Os dois procuram você.",
+  "publico": "supervisor-manutencao-adm",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "questions": [
+    {
+      "cena": "Dois líderes de turno discutindo.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que os dois turnos resolvam entre si, sem mediação.",
+          "reacao": "A discussão esquenta.",
+          "aderente": false,
+          "efeito": {
+            "noite": "irritado",
+            "manha": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dar razão a quem falar mais alto, para encerrar logo.",
+          "reacao": "O outro se sente injustiçado.",
+          "aderente": false,
+          "efeito": {
+            "noite": "irritado",
+            "clima": "critico"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ouvir cada lado separadamente e levantar os fatos.",
+          "reacao": "Cada um se sente ouvido e os fatos aparecem.",
+          "aderente": true,
+          "efeito": {
+            "noite": "ok",
+            "manha": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pendências sem dono.",
+      "pergunta": "Qual solução estrutural propor?",
+      "ponte": {
+        "A": "O problema parece só de comunicação.",
+        "B": "O conflito virou pessoal.",
+        "C": "Os fatos mostram falhas de ambos os lados."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Padronizar a passagem com modelo escrito e confirmação.",
+          "reacao": "Todos sabem o que foi passado e recebido.",
+          "aderente": true,
+          "efeito": {
+            "passagem": "modelo",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aplicar advertência a ambos pela falha de comunicação.",
+          "reacao": "O clima piora sem resolver o fluxo.",
+          "aderente": false,
+          "efeito": {
+            "noite": "irritado",
+            "manha": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir mais atenção aos dois turnos na passagem seguinte.",
+          "reacao": "O problema se repete.",
+          "aderente": false,
+          "efeito": {
+            "pendencia": "esquecida",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Sala de supervisão, 8h. Os dois turnos trocam acusações pelo corredor.",
+          "pergunta": "Qual solução estrutural propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Padronizar a passagem com modelo escrito e confirmação.",
+              "reacao": "Todos sabem o que foi passado e recebido.",
+              "aderente": true,
+              "efeito": {
+                "passagem": "modelo",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aplicar advertência a ambos pela falha de comunicação.",
+              "reacao": "O clima piora sem resolver o fluxo.",
+              "aderente": false,
+              "efeito": {
+                "noite": "irritado",
+                "manha": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir mais atenção aos dois turnos na passagem seguinte.",
+              "reacao": "O problema se repete.",
+              "aderente": false,
+              "efeito": {
+                "pendencia": "esquecida",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Lançamento do modelo.",
+      "pergunta": "Como implantar?",
+      "ponte": {
+        "A": "O modelo é bem aceito.",
+        "B": "A equipe vê o modelo como burocracia.",
+        "C": "Os líderes aguardam o início."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Deixar o uso opcional, para cada turno adotar quando quiser.",
+          "reacao": "Metade usa, metade ignora.",
+          "aderente": false,
+          "efeito": {
+            "modelo": "sem",
+            "passagem": "opcional",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Impor o modelo novo sem explicar por que ele existe.",
+          "reacao": "Cumprem por obrigação e com falhas.",
+          "aderente": false,
+          "efeito": {
+            "modelo": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Explicar o porquê, testar por duas semanas e colher feedback.",
+          "reacao": "A adesão é alta.",
+          "aderente": true,
+          "efeito": {
+            "modelo": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Troca de turno, 7h. O modelo é novo e os líderes não sabem por que ele existe.",
+          "pergunta": "Como implantar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o uso opcional, para cada turno adotar quando quiser.",
+              "reacao": "Metade usa, metade ignora.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "passagem": "opcional",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Impor o modelo novo sem explicar por que ele existe.",
+              "reacao": "Cumprem por obrigação e com falhas.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar o porquê, testar por duas semanas e colher feedback.",
+              "reacao": "A adesão é alta.",
+              "aderente": true,
+              "efeito": {
+                "modelo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Troca de turno, 7h. Cada turno usa o seu jeito e as pendências continuam sem dono.",
+          "pergunta": "Como implantar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar o uso opcional, para cada turno adotar quando quiser.",
+              "reacao": "Metade usa, metade ignora.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "passagem": "opcional",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Impor o modelo novo sem explicar por que ele existe.",
+              "reacao": "Cumprem por obrigação e com falhas.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar o porquê, testar por duas semanas e colher feedback.",
+              "reacao": "A adesão é alta.",
+              "aderente": true,
+              "efeito": {
+                "modelo": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Uma OS crítica esquecida.",
+      "pergunta": "Como reagir?",
+      "ponte": {
+        "A": "O novo fluxo está rodando.",
+        "B": "Há resistência e preenchimento vago.",
+        "C": "Na primeira semana o modelo funciona, mas uma pendência crítica passa batida."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Culpar quem preencheu o modelo pela pendência esquecida.",
+          "reacao": "As pessoas passam a esconder falhas.",
+          "aderente": false,
+          "efeito": {
+            "noite": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Tratar como falha de processo e ajustar o campo de pendências críticas.",
+          "reacao": "O modelo melhora.",
+          "aderente": true,
+          "efeito": {
+            "pendencia": "tratada",
+            "modelo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Abandonar o modelo, já que ele não evitou a falha.",
+          "reacao": "Volta o caos anterior.",
+          "aderente": false,
+          "efeito": {
+            "modelo": "sem",
+            "pendencia": "esquecida",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Quarta, 10h. Uma OS crítica ficou fora da passagem e os dois turnos se acusam de novo.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Culpar quem preencheu o modelo pela pendência esquecida.",
+              "reacao": "As pessoas passam a esconder falhas.",
+              "aderente": false,
+              "efeito": {
+                "noite": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar como falha de processo e ajustar o campo de pendências críticas.",
+              "reacao": "O modelo melhora.",
+              "aderente": true,
+              "efeito": {
+                "pendencia": "tratada",
+                "modelo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Abandonar o modelo, já que ele não evitou a falha.",
+              "reacao": "Volta o caos anterior.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "pendencia": "esquecida",
+                "clima": "critico"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quarta, 10h. A OS esquecida virou chamado da diretoria e todos olham para o modelo.",
+          "pergunta": "Como reagir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Culpar quem preencheu o modelo pela pendência esquecida.",
+              "reacao": "As pessoas passam a esconder falhas.",
+              "aderente": false,
+              "efeito": {
+                "noite": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Tratar como falha de processo e ajustar o campo de pendências críticas.",
+              "reacao": "O modelo melhora.",
+              "aderente": true,
+              "efeito": {
+                "pendencia": "tratada",
+                "modelo": "ok",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Abandonar o modelo, já que ele não evitou a falha.",
+              "reacao": "Volta o caos anterior.",
+              "aderente": false,
+              "efeito": {
+                "modelo": "sem",
+                "pendencia": "esquecida",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fechamento do mês.",
+      "pergunta": "Como consolidar?",
+      "ponte": {
+        "A": "A confiança entre turnos ainda é frágil.",
+        "B": "O modelo amadureceu.",
+        "C": "Os dois turnos agora colaboram."
+      },
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Premiar só o turno que mais usou o modelo, ignorando o outro.",
+          "reacao": "Reabre a rivalidade.",
+          "aderente": false,
+          "efeito": {
+            "manha": "irritado",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Seguir adiante sem comentar o resultado com os dois turnos envolvidos.",
+          "reacao": "O ganho passa despercebido.",
+          "aderente": false,
+          "efeito": {
+            "reconhecimento": "sem",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reunir os dois turnos, mostrar resultados e reconhecer o avanço.",
+          "reacao": "A integração se consolida.",
+          "aderente": true,
+          "efeito": {
+            "noite": "ok",
+            "manha": "ok",
+            "passagem": "modelo",
+            "reconhecimento": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "variantes": {
+        "tenso": {
+          "cena": "Fim do mês. Os números melhoraram, mas os turnos ainda falam pouco entre si.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Premiar só o turno que mais usou o modelo, ignorando o outro.",
+              "reacao": "Reabre a rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "manha": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Seguir adiante sem comentar o resultado com os dois turnos envolvidos.",
+              "reacao": "O ganho passa despercebido.",
+              "aderente": false,
+              "efeito": {
+                "reconhecimento": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reunir os dois turnos, mostrar resultados e reconhecer o avanço.",
+              "reacao": "A integração se consolida.",
+              "aderente": true,
+              "efeito": {
+                "noite": "ok",
+                "manha": "ok",
+                "passagem": "modelo",
+                "reconhecimento": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Fim do mês. Os turnos só se encontram na passagem e ninguém comenta os resultados.",
+          "pergunta": "Como consolidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Premiar só o turno que mais usou o modelo, ignorando o outro.",
+              "reacao": "Reabre a rivalidade.",
+              "aderente": false,
+              "efeito": {
+                "manha": "irritado",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Seguir adiante sem comentar o resultado com os dois turnos envolvidos.",
+              "reacao": "O ganho passa despercebido.",
+              "aderente": false,
+              "efeito": {
+                "reconhecimento": "sem",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reunir os dois turnos, mostrar resultados e reconhecer o avanço.",
+              "reacao": "A integração se consolida.",
+              "aderente": true,
+              "efeito": {
+                "noite": "ok",
+                "manha": "ok",
+                "passagem": "modelo",
+                "reconhecimento": "ok",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você resolveu o conflito na raiz, com processo e escuta.",
+    "medio": "Você acalmou o conflito, mas parte da causa ficou.",
+    "baixo": "O conflito foi tratado como briga pessoal; reveja o foco em processo."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  },
+  "scenePack": "sup-passagem-plantao"
+}
