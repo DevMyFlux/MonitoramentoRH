@@ -547,6 +547,65 @@ describe.skipIf(!integrationEnabled)("rotas dos Treinamentos Interativos", () =>
     });
   });
 
+  it("formato 2: valida, importa como rascunho, aprova e NÃO deixa atribuir a uma turma", async () => {
+    const pacote = JSON.parse(
+      readFileSync(
+        new URL("../../../../../docs/cenarios-lab-v2/cenarios_leadership.json", import.meta.url),
+        "utf8"
+      )
+    ) as { cenarios: Record<string, unknown>[] };
+    const [a, b] = pacote.cenarios as [Record<string, unknown>, Record<string, unknown>];
+
+    // validar: aceita o item do pacote e avisa do viés de tamanho (aviso, não erro)
+    const v = await chamar(admin, "POST", "/cenarios/validar", { conteudo: a });
+    expect(v.statusCode, v.body).toBe(200);
+    expect(v.json().data).toMatchObject({
+      valido: true,
+      resumo: { formato: 2, slug: "adm-01", publico: "administrativo-geral", decisoes: 5 }
+    });
+    expect(v.json().data.resumo.avisos[0]).toMatchObject({ codigo: "aderente-mais-longa" });
+
+    // importar: cria como rascunho, repetido é "já existe", inválido traz o caminho
+    const ruim = { ...b, publico: "XXX" };
+    const imp = await chamar(admin, "POST", "/cenarios/importar", { cenarios: [a, a, ruim] });
+    expect(imp.statusCode, imp.body).toBe(200);
+    expect(imp.json().data).toMatchObject({ criados: 1, jaExistem: 1, invalidos: 1 });
+    const criado = imp.json().data.itens[0] as { cenarioId: string };
+    const lista = (await chamar(admin, "GET", "/cenarios")).json().data as {
+      id: string;
+      slug: string;
+      status: string;
+      publico: string | null;
+      versoes: { id: string; scenePack: string }[];
+    }[];
+    const linha = lista.find((c) => c.id === criado.cenarioId)!;
+    expect(linha).toMatchObject({
+      slug: "adm-01",
+      status: "rascunho",
+      publico: "administrativo-geral"
+    });
+    expect(linha.versoes[0]!.scenePack).toBe("formato-2");
+
+    // aprovar: segue o fluxo de sempre (ADMIN); atribuir a turma é recusado: o formato 2 é do teste do Lab
+    const aprovado = await chamar(admin, "POST", `/cenarios/${criado.cenarioId}/aprovar`, {
+      versaoId: linha.versoes[0]!.id
+    });
+    expect(aprovado.statusCode, aprovado.body).toBe(200);
+    const atribuir = await chamar(admin, "POST", "/atribuicoes", {
+      versaoId: linha.versoes[0]!.id,
+      turmaId: turmaA
+    });
+    expect(atribuir.statusCode).toBe(409);
+    expect(atribuir.json().code).toBe("TREINO_FORMATO_SO_NO_LAB");
+
+    // nova versão do mesmo cenário em formato 2 também passa (mesmo slug)
+    const v2 = await chamar(admin, "POST", `/cenarios/${criado.cenarioId}/versoes`, {
+      conteudo: a
+    });
+    expect(v2.statusCode, v2.body).toBe(201);
+    expect(v2.json().data.numero).toBe(2);
+  });
+
   it("limite de tentativas por dia, quando configurado", async () => {
     const limitado = await buildApp({
       treinamentos: { config: { limiteTentativasDia: 1 }, abertoParaComum: true }
