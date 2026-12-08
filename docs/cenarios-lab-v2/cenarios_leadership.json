@@ -1,0 +1,6446 @@
+{
+ "versao": "1.0",
+ "total": 40,
+ "cenarios": [
+  {
+   "id": "ADM-01",
+   "titulo": "Documento vencido",
+   "tema": "Conformidade documental",
+   "visual": "Pasta digital com etiquetas que mudam de verde para vermelho conforme o prazo; selos de validade em contagem.",
+   "introducao": "Ao revisar os cadastros, você percebe que o ASO de seis colaboradores vence na próxima semana, e dois já venceram.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Painel de documentos.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Corrigir as datas no sistema para evitar alertas.",
+       "c": "É uma fraude documental.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Listar quem está vencido e quem vence, e avisar os gestores e o responsável pela saúde ocupacional.",
+       "c": "O risco fica visível.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Esperar o próximo ciclo.",
+       "c": "O risco cresce.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Sem aviso, a escala segue normal.",
+      "Os gestores foram avisados.",
+      "Um gestor reage com irritação."
+     ],
+     "cena": "Escala em andamento.",
+     "pergunta": "O que fazer com os vencidos?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir o agendamento urgente e orientar a restrição de atividades conforme a regra.",
+       "c": "A conformidade é restabelecida.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Afastar sem comunicar.",
+       "c": "Conflito e desinformação.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Liberar por exceção.",
+       "c": "Risco de autuação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Os exames estão agendados.",
+      "Há resistência dos colaboradores.",
+      "Há atrasos no agendamento."
+     ],
+     "cena": "Comunicação.",
+     "pergunta": "Como falar com os colaboradores?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Mandar uma mensagem seca.",
+       "c": "Surgem dúvidas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Culpar o colaborador.",
+       "c": "Gera atrito.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Explicar o motivo, a data e o impacto de forma simples.",
+       "c": "Eles colaboram.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Faltam dois exames.",
+      "Surge um novo vencimento.",
+      "Os exames estão sendo feitos."
+     ],
+     "cena": "Controle.",
+     "pergunta": "Como evitar que se repita?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que cada gestor controle.",
+       "c": "Falta padrão.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Criar alertas com 60, 30 e 15 dias e responsável definido.",
+       "c": "Os vencimentos passam a ser previstos.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Confiar na memória.",
+       "c": "O problema volta.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há uma auditoria à vista.",
+      "Tudo está regularizado.",
+      "Há pendências."
+     ],
+     "cena": "Registro.",
+     "pergunta": "Como finalizar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Registrar as ações e disponibilizar a evidência para auditoria.",
+       "c": "Tudo comprovável.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Fazer sem registro.",
+       "c": "Sem prova.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Apagar o histórico.",
+       "c": "Fraude.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você agiu cedo, comunicou e deixou controle e evidência.",
+    "medio": "Você regularizou, com falhas de prevenção.",
+    "baixo": "O risco foi acomodado; reveja integridade e alertas."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-02",
+   "titulo": "Dois chefes, duas urgências",
+   "tema": "Priorização e comunicação",
+   "visual": "Dois ponteiros disputando o mesmo relógio; tarefas em cartões luminosos que se reorganizam.",
+   "introducao": "Dois gestores pedem a você, ao mesmo tempo, relatórios diferentes para hoje às 16h. Você só consegue entregar um com qualidade.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Pedidos simultâneos.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Alinhar a urgência real de cada um e envolver os dois na decisão.",
+       "c": "Surge uma prioridade clara.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Fazer os dois pela metade.",
+       "c": "Qualidade ruim.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Escolher o que for mais simpático.",
+       "c": "Injustiça.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Um dos prazos pode ser amanhã.",
+      "Você não conseguiu falar com eles.",
+      "Ambos insistem que é hoje."
+     ],
+     "cena": "Negociação.",
+     "pergunta": "Como negociar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Propor entrega parcial do segundo com prazo definido.",
+       "c": "Ambos aceitam.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Pedir que a chefia imediata decida sem contexto.",
+       "c": "Confusão.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Prometer tudo.",
+       "c": "Descumprimento.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O acordo está feito.",
+      "Um deles se sente prejudicado.",
+      "Há tensão entre os gestores."
+     ],
+     "cena": "Execução.",
+     "pergunta": "Como trabalhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pular a revisão.",
+       "c": "Erros passam.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Focar no principal, revisar dados e sinalizar riscos.",
+       "c": "A entrega sai com qualidade.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Ficar sem comunicar.",
+       "c": "Surpresas.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A entrega atrasou um pouco.",
+      "A entrega saiu.",
+      "A entrega saiu com ressalvas."
+     ],
+     "cena": "Comunicação.",
+     "pergunta": "Como entregar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Entregar com resumo, limitações e próximos passos.",
+       "c": "O gestor entende o que recebe.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Culpar a pressão.",
+       "c": "Desgaste.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Apenas enviar o arquivo.",
+       "c": "Dúvidas posteriores.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Tudo foi entregue.",
+      "Há aprendizado.",
+      "Há pendências."
+     ],
+     "cena": "Prevenção.",
+     "pergunta": "O que propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Seguir como está.",
+       "c": "Repete.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Criar um canal único de pedidos com prazo e prioridade.",
+       "c": "Os conflitos diminuem.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Reclamar dos gestores.",
+       "c": "Sem solução.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você priorizou com diálogo e criou um fluxo melhor.",
+    "medio": "Você entregou, com lacunas de comunicação.",
+    "baixo": "Você ficou refém das urgências; reveja alinhamento de prioridades."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-03",
+   "titulo": "A planilha enviada errada",
+   "tema": "Responsabilidade e correção",
+   "visual": "Um e-mail que voa e se multiplica em cópias; um alerta aparecendo no canto da tela.",
+   "introducao": "Você percebe que enviou a diretores uma planilha com um valor errado. A reunião é amanhã.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "O erro descoberto.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Esperar que ninguém perceba.",
+       "c": "Alguém percebe na reunião.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Avisar imediatamente quem recebeu, corrigir e reenviar com a explicação.",
+       "c": "A correção é aceita.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Trocar o arquivo em silêncio no servidor.",
+       "c": "Quem leu o antigo fica confuso.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Um diretor já tinha usado o dado.",
+      "Os diretores agradecem a rapidez.",
+      "Você ainda não sabe quem leu."
+     ],
+     "cena": "Impacto.",
+     "pergunta": "Como avaliar o impacto?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Verificar quem usou o dado e orientar a atualização.",
+       "c": "O impacto é contido.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ignorar o impacto.",
+       "c": "Decisões erradas.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Culpar a fonte dos dados.",
+       "c": "Desculpa fraca.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O impacto foi pequeno.",
+      "O impacto foi moderado.",
+      "O impacto foi relevante."
+     ],
+     "cena": "Causa.",
+     "pergunta": "Como identificar a causa?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Assumir que foi distração.",
+       "c": "Sem aprendizado.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Revisar o processo para achar onde o erro entrou.",
+       "c": "A origem aparece.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Culpar um colega.",
+       "c": "Injustiça.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A causa foi uma fórmula quebrada.",
+      "A causa foi um dado desatualizado.",
+      "A causa foi a falta de revisão."
+     ],
+     "cena": "Melhoria.",
+     "pergunta": "O que implantar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Parar de enviar relatórios.",
+       "c": "Impraticável.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Uma checagem simples antes do envio e uma segunda revisão em relatórios críticos.",
+       "c": "O risco cai.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Prometer mais atenção.",
+       "c": "Nada muda.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O processo ficou lento.",
+      "O processo melhorou.",
+      "O processo melhorou em parte."
+     ],
+     "cena": "Aprendizado.",
+     "pergunta": "Como compartilhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Contar o caso à equipe como aprendizado, sem culpar.",
+       "c": "Todos reforçam o cuidado.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Guardar para si.",
+       "c": "Outros podem errar igual.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fingir que nada aconteceu.",
+       "c": "Perde-se o aprendizado.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você assumiu o erro, corrigiu rápido e melhorou o processo.",
+    "medio": "Você corrigiu, mas faltou aprofundar causas.",
+    "baixo": "O erro foi acomodado; reveja transparência."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-04",
+   "titulo": "O colaborador irritado",
+   "tema": "Atendimento e empatia",
+   "visual": "Balcão de atendimento em perspectiva; ondas de cor vermelha que esfriam para azul conforme as respostas.",
+   "introducao": "Um colaborador chega ao seu balcão, irritado, porque seu pagamento de benefício veio errado pelo segundo mês.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "A abordagem.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar que o processo é complexo.",
+       "c": "Ele se irrita mais.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir que ele volte outro dia.",
+       "c": "Ele se sente ignorado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ouvir sem interromper, reconhecer o incômodo e pedir os detalhes.",
+       "c": "Ele se acalma.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele levanta a voz.",
+      "Ele ameaça escalar.",
+      "Ele detalha o problema."
+     ],
+     "cena": "Investigação.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Prometer resolver hoje sem checar.",
+       "c": "Promessa vazia.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Passar o caso adiante sem contexto.",
+       "c": "Ele repete tudo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Conferir o histórico, identificar a causa e informar um prazo.",
+       "c": "Ele percebe ação concreta.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Você encontra um erro do sistema.",
+      "Você não encontra a causa.",
+      "Você encontra um erro de cadastro."
+     ],
+     "cena": "Causa.",
+     "pergunta": "Como tratar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dizer que não é com você.",
+       "c": "Perde a confiança.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Abrir a correção, acompanhar e retornar ao colaborador.",
+       "c": "O caso é encerrado com rastreio.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Corrigir sem registrar.",
+       "c": "Sem trilha.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A correção atrasou.",
+      "A correção foi feita.",
+      "A correção está em andamento."
+     ],
+     "cena": "Retorno.",
+     "pergunta": "Como dar retorno?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Avisar proativamente o resultado e pedir confirmação.",
+       "c": "Ele agradece.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Não responder.",
+       "c": "O problema escala.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Esperar ele cobrar.",
+       "c": "Nova irritação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O caso foi resolvido.",
+      "O caso gerou reclamação.",
+      "O caso foi parcialmente resolvido."
+     ],
+     "cena": "Prevenção.",
+     "pergunta": "O que propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Tratar como caso único.",
+       "c": "Outros colaboradores sofrem.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Levantar casos semelhantes e corrigir a causa na origem.",
+       "c": "O erro deixa de se repetir.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Culpar o sistema.",
+       "c": "Nada muda.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você ouviu, resolveu e tratou a causa.",
+    "medio": "Você resolveu o caso, mas faltou prevenir.",
+    "baixo": "O atendimento foi defensivo; reveja empatia e retorno."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-05",
+   "titulo": "Fechamento do ponto",
+   "tema": "Prazos e organização",
+   "visual": "Calendário com dias em contagem regressiva; horas em fita luminosa que se alinham.",
+   "introducao": "Faltam 24 horas para o fechamento do ponto e há 40 inconsistências não tratadas, algumas dependentes de gestores.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Lista de inconsistências.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Tratar por ordem alfabética.",
+       "c": "Os críticos ficam para o fim.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Classificar por tipo e por responsável e priorizar as que travam o pagamento.",
+       "c": "O trabalho se organiza.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Aprovar tudo de uma vez.",
+       "c": "Gera erros.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Nenhum gestor foi acionado.",
+      "12 casos dependem de gestores.",
+      "O tempo corre."
+     ],
+     "cena": "Cobrança.",
+     "pergunta": "Como cobrar os gestores?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Enviar a lista objetiva com prazo e consequência.",
+       "c": "A maioria responde.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Resolver no lugar deles sem validar.",
+       "c": "Risco de erro.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir de forma vaga.",
+       "c": "Ninguém prioriza.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Restam poucos casos.",
+      "Há um caso de alto impacto.",
+      "Restam muitos casos."
+     ],
+     "cena": "Casos restantes.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Tratar os de maior impacto, registrar os pendentes e comunicar o ajuste no próximo ciclo.",
+       "c": "Os impactos são mínimos.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ignorar os pendentes.",
+       "c": "Colaboradores prejudicados.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Prorrogar sem aviso.",
+       "c": "Surpresa.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O fechamento foi feito.",
+      "O fechamento foi feito com ressalvas.",
+      "O fechamento atrasou."
+     ],
+     "cena": "Comunicação.",
+     "pergunta": "Como informar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Informar o que foi tratado, o que ficou e quando será resolvido.",
+       "c": "Transparência e confiança.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Culpar gestores.",
+       "c": "Atritos.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Não informar.",
+       "c": "Dúvidas.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O ciclo fechou bem.",
+      "O ciclo foi difícil.",
+      "O ciclo deixou aprendizados."
+     ],
+     "cena": "Melhoria.",
+     "pergunta": "O que melhorar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Criar rotina de tratamento semanal para não acumular no fim do mês.",
+       "c": "O fechamento fica leve.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Pedir mais pessoal sem análise.",
+       "c": "Não trata a causa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Seguir igual.",
+       "c": "Repete o aperto.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você organizou, cobrou e preveniu com rotina.",
+    "medio": "Você fechou, mas deixou o aperto se repetir.",
+    "baixo": "O fechamento foi no improviso; reveja organização."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-06",
+   "titulo": "O pagamento fora do fluxo",
+   "tema": "Ética e integridade",
+   "visual": "Fluxograma em linhas luminosas com uma linha tentando desviar; cadeados acendendo.",
+   "introducao": "Um fornecedor pede que você antecipe um pagamento sem passar pela aprovação, alegando urgência e relacionamento antigo.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "O pedido.",
+     "pergunta": "Como responder?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar o pedido.",
+       "c": "Ele insiste.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fazer o pagamento para evitar desgaste.",
+       "c": "Quebra de controle.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Explicar que só pode seguir o fluxo e oferecer ajuda para acelerá-lo.",
+       "c": "Ele entende.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele ameaça suspender o fornecimento.",
+      "Ele insiste, citando o gestor.",
+      "Ele aceita seguir o fluxo."
+     ],
+     "cena": "Pressão.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ceder à pressão.",
+       "c": "Risco financeiro.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Resolver sozinho.",
+       "c": "Sem alçada.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Consultar o gestor e a área responsável formalmente.",
+       "c": "A decisão é tomada com alçada.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O gestor desconhece o pedido.",
+      "O gestor pede detalhes.",
+      "O gestor confirma a urgência."
+     ],
+     "cena": "Aprovação.",
+     "pergunta": "Como proceder?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pagar sem registro.",
+       "c": "Sem rastro.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Registrar o pedido de urgência e acionar o fluxo de exceção, se existir.",
+       "c": "O pagamento sai com aprovação.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Negar sem alternativa.",
+       "c": "Gera impasse.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O pagamento aguarda aprovação.",
+      "O pagamento foi feito corretamente.",
+      "O fornecedor reclama."
+     ],
+     "cena": "Relação.",
+     "pergunta": "Como manter o relacionamento?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Evitar o fornecedor.",
+       "c": "Piora a relação.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Prometer favores.",
+       "c": "Risco ético.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Comunicar prazos e manter canal claro com o fornecedor.",
+       "c": "A relação segue boa.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O caso deixou dúvidas.",
+      "O caso gerou atrito.",
+      "O caso foi resolvido."
+     ],
+     "cena": "Prevenção.",
+     "pergunta": "O que propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Definir um fluxo de exceção claro para urgências legítimas.",
+       "c": "Evita pressão futura.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Aceitar exceções informais.",
+       "c": "Fragiliza o controle.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Seguir igual.",
+       "c": "Nova pressão.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você manteve o controle e foi parceiro do fornecedor.",
+    "medio": "Você manteve a integridade, com lacunas de processo.",
+    "baixo": "O controle ficou frágil; reveja integridade."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-07",
+   "titulo": "O processo mudou",
+   "tema": "Adaptação à mudança",
+   "visual": "Esteira de processos antiga que se reconfigura em blocos novos; setas que mudam de direção.",
+   "introducao": "O processo de solicitação de materiais mudou e você precisa orientar colegas que reclamam que antes era mais fácil.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Reclamações.",
+     "pergunta": "Como reagir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Concordar que era melhor antes.",
+       "c": "Fortalece a resistência.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Dizer que é ordem.",
+       "c": "Cumprem sem convicção.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ouvir as dificuldades e explicar o motivo da mudança.",
+       "c": "Eles entendem a razão.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Eles estão confusos.",
+      "Eles continuam resistindo.",
+      "Eles pedem ajuda para usar."
+     ],
+     "cena": "Suporte.",
+     "pergunta": "Como apoiar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fazer por eles.",
+       "c": "Dependência.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Mandar o manual completo.",
+       "c": "Ninguém lê.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Criar um passo a passo curto e atender dúvidas.",
+       "c": "A adoção cresce.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há dúvidas pontuais.",
+      "Há erros frequentes.",
+      "A adoção cresce."
+     ],
+     "cena": "Erros.",
+     "pergunta": "Como tratar os erros?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Identificar padrões e ajustar a orientação.",
+       "c": "Os erros diminuem.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Apontar os culpados.",
+       "c": "Medo de usar.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ignorar.",
+       "c": "Os erros persistem.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Os erros diminuem.",
+      "Alguns ainda resistem.",
+      "Há sugestões."
+     ],
+     "cena": "Feedback.",
+     "pergunta": "O que fazer com as sugestões?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Prometer mudanças que não pode garantir.",
+       "c": "Frustração.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Descartar.",
+       "c": "Perde engajamento.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Registrar e levar à área responsável.",
+       "c": "O processo evolui.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há melhorias a fazer.",
+      "Parcialmente.",
+      "O novo processo se firma."
+     ],
+     "cena": "Consolidação.",
+     "pergunta": "Como finalizar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Seguir sem comentar.",
+       "c": "Ganho invisível.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Cobrar mais velocidade.",
+       "c": "Pressão.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Mostrar ganhos reais (tempo, erros) e agradecer a colaboração.",
+       "c": "A mudança é percebida como positiva.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você apoiou a mudança com escuta, clareza e resultados.",
+    "medio": "Você apoiou em parte; reveja consistência e retorno.",
+    "baixo": "A mudança foi só imposta; reveja comunicação."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-08",
+   "titulo": "A informação que não era sua",
+   "tema": "Confidencialidade",
+   "visual": "Um documento translúcido com camadas de acesso que se fecham; cadeado dourado.",
+   "introducao": "Um colega pede, de modo informal, o salário de outro colaborador, dizendo que é curiosidade. Você tem acesso à informação.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "O pedido.",
+     "pergunta": "Como responder?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dar só uma faixa aproximada.",
+       "c": "Ainda é vazamento.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Recusar com educação, explicando que a informação é confidencial.",
+       "c": "Ele entende.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Contar, pois é seu colega.",
+       "c": "Quebra de confiança.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele insiste, dizendo que todos sabem.",
+      "Ele aceita.",
+      "Ele ameaça contar que você se recusou."
+     ],
+     "cena": "Insistência.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Manter a recusa e orientar a procurar o RH para dúvidas salariais.",
+       "c": "O assunto se encerra.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ceder.",
+       "c": "Dano irreversível.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Criticar o colega.",
+       "c": "Atrito.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O assunto morreu.",
+      "Você descobre que alguém já vazou.",
+      "Há boatos."
+     ],
+     "cena": "Boatos.",
+     "pergunta": "Como tratar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Investigar por conta própria.",
+       "c": "Fora do seu papel.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Ignorar.",
+       "c": "O problema cresce.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Avisar o gestor ou o RH sobre o possível vazamento.",
+       "c": "A apuração é feita.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A equipe pergunta o que houve.",
+      "O RH orienta a equipe.",
+      "O RH apura."
+     ],
+     "cena": "Orientação.",
+     "pergunta": "Como falar com a equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Reforçar a importância da confidencialidade sem expor ninguém.",
+       "c": "A cultura melhora.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Expor o responsável.",
+       "c": "Exposição indevida.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fazer piada.",
+       "c": "Banaliza.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O clima melhora.",
+      "Há desconfiança.",
+      "Há cuidado maior."
+     ],
+     "cena": "Prevenção.",
+     "pergunta": "O que melhorar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Manter acesso para todos.",
+       "c": "Risco continua.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Proibir tudo.",
+       "c": "Trava o trabalho.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Revisar quem tem acesso a dados sensíveis e registrar os acessos.",
+       "c": "O risco cai.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você protegeu a informação e orientou com firmeza e respeito.",
+    "medio": "Você protegeu em parte; reveja o acompanhamento.",
+    "baixo": "Houve exposição de dados; reveja confidencialidade."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-09",
+   "titulo": "O colega sobrecarregado",
+   "tema": "Colaboração",
+   "visual": "Pilhas de papéis em 3D que crescem sobre uma mesa; mãos que ajudam e a pilha se divide.",
+   "introducao": "Seu colega Paulo está atrasado nas tarefas e visivelmente exausto. Você tem alguma folga, mas também tem demandas.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "A mesa de Paulo.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fingir que não viu.",
+       "c": "Ele continua sozinho.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Perguntar como ele está e como pode ajudar.",
+       "c": "Ele se abre.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Reclamar dele com o gestor.",
+       "c": "Quebra a confiança.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele agradece mas recusa.",
+      "Ele explica que há tarefas acumuladas.",
+      "Ele pede ajuda com tarefas específicas."
+     ],
+     "cena": "Ajuda.",
+     "pergunta": "Como ajudar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Assumir tudo.",
+       "c": "Você também se sobrecarrega.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Combinar quais tarefas assumir e avisar o gestor sobre a redistribuição.",
+       "c": "A ajuda é transparente.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Fazer em silêncio, sem avisar.",
+       "c": "Ninguém vê a sobrecarga real.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O gestor quer entender o volume.",
+      "O gestor entende a situação.",
+      "O gestor pergunta o motivo."
+     ],
+     "cena": "Gestor.",
+     "pergunta": "Como conversar com o gestor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Reclamar sem propor.",
+       "c": "Sem solução.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Dizer que Paulo é lento.",
+       "c": "Injustiça.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Mostrar dados do volume e propor ajuste de prioridades.",
+       "c": "O gestor revê a distribuição.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O gestor pede um plano.",
+      "O gestor pede mais tempo.",
+      "O gestor ajusta a carga."
+     ],
+     "cena": "Nova rotina.",
+     "pergunta": "O que combinar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Seguir como está.",
+       "c": "O ciclo volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Criar um quadro compartilhado de tarefas e revisão semanal.",
+       "c": "A carga fica visível.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Cobrar mais de Paulo.",
+       "c": "Piora o cansaço.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há melhora gradual.",
+      "A equipe respira.",
+      "Há agradecimento."
+     ],
+     "cena": "Aprendizado.",
+     "pergunta": "O que fazer a seguir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Esquecer o caso.",
+       "c": "O problema volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Manter a prática de checar a carga da equipe com frequência.",
+       "c": "A colaboração vira hábito.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Cobrar reciprocidade.",
+       "c": "Desgasta.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você ajudou com transparência e fortaleceu a equipe.",
+    "medio": "Você ajudou, mas faltou levar o tema à gestão.",
+    "baixo": "A sobrecarga ficou escondida; reveja colaboração e transparência."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "ADM-10",
+   "titulo": "Cadastro duplicado",
+   "tema": "Qualidade de dados",
+   "visual": "Dois cartões de cadastro idênticos que se sobrepõem; linhas de dados que se fundem com cuidado.",
+   "introducao": "Você descobre vários cadastros duplicados de colaboradores no sistema, com informações ligeiramente diferentes.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "A descoberta.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar.",
+       "c": "Os erros se propagam.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Levantar os casos, identificar qual registro é o correto e o impacto de cada um.",
+       "c": "Você entende a extensão.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Apagar um dos dois.",
+       "c": "Perde-se histórico.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Há casos com documentos diferentes.",
+      "Há 18 casos.",
+      "Há casos com histórico de ponto."
+     ],
+     "cena": "Tratamento.",
+     "pergunta": "Como tratar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Unificar em massa sem validar.",
+       "c": "Risco de perda de dados.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir que o próprio colaborador corrija.",
+       "c": "Fora do fluxo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Validar com o responsável e fazer a unificação de forma controlada, com backup.",
+       "c": "Os dados ficam consistentes.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há um caso divergente.",
+      "Há um erro inesperado.",
+      "A unificação começou."
+     ],
+     "cena": "Divergência.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar o caso.",
+       "c": "Fica pendente.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Parar, avaliar e consultar o responsável pelo sistema.",
+       "c": "O erro é evitado.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Forçar a unificação.",
+       "c": "Corrompe dados.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Houve aprendizado.",
+      "O caso foi resolvido.",
+      "Houve ajuste de sistema."
+     ],
+     "cena": "Causa.",
+     "pergunta": "Como evitar duplicidades?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Bloquear novos cadastros.",
+       "c": "Atrapalha a operação.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir mais cuidado.",
+       "c": "Nada muda.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Definir chave única, validação no cadastro e responsável pela qualidade.",
+       "c": "As duplicidades diminuem.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há trabalho contínuo.",
+      "Os dados estão melhores.",
+      "Os dados estão limpos."
+     ],
+     "cena": "Registro.",
+     "pergunta": "Como encerrar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Documentar o que foi feito e comunicar as áreas que usam os dados.",
+       "c": "A mudança é transparente.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Apagar o histórico.",
+       "c": "Sem rastro.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Não comunicar.",
+       "c": "Surpresas.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você tratou os dados com cuidado, validação e prevenção.",
+    "medio": "Você limpou, mas faltou prevenir ou comunicar.",
+    "baixo": "A limpeza foi arriscada; reveja cuidado com dados."
+   },
+   "publico": "ADM",
+   "publico_descricao": "Administrativo geral"
+  },
+  {
+   "id": "COO-01",
+   "titulo": "O corte de orçamento",
+   "tema": "Decisão e gestão de recursos",
+   "visual": "Gráfico de barras em 3D que encolhe em camadas; moedas virando blocos translúcidos; tons de azul-marinho e dourado.",
+   "introducao": "A diretoria comunica um corte de 15% no orçamento do trimestre. Sua coordenação tem contratos, compras e pedidos de três supervisores.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "E-mail da diretoria.",
+     "pergunta": "Qual é o primeiro passo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Cortar igualmente 15% de cada área.",
+       "c": "Áreas críticas são prejudicadas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Esperar para ver se a diretoria volta atrás.",
+       "c": "O prazo escorre.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Levantar todos os gastos, separar fixos, obrigatórios e adiáveis.",
+       "c": "Você enxerga onde há margem.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O corte linear gera reclamações imediatas.",
+      "A espera deixa só 10 dias para agir.",
+      "Com os dados, surgem 8% adiáveis."
+     ],
+     "cena": "Pedidos concorrentes.",
+     "pergunta": "Como decidir o que cortar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Decidir sozinho e comunicar depois.",
+       "c": "Perde-se a adesão.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Aplicar critérios de risco e impacto, discutidos com os supervisores.",
+       "c": "O corte tem lógica explicável.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Cortar da área com menos influência.",
+       "c": "Gera injustiça.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Os supervisores estão divididos.",
+      "Os critérios foram aceitos.",
+      "Ainda há 7% a cobrir."
+     ],
+     "cena": "Contratos renováveis.",
+     "pergunta": "Como cobrir o restante?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Renegociar contratos com fornecedores e rever escopos.",
+       "c": "Surgem economias sem perder serviço.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Cancelar contrato essencial.",
+       "c": "Um serviço crítico para.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Adiar pagamentos indefinidamente.",
+       "c": "Multas e desgaste.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A renegociação rendeu 5%.",
+      "O fornecedor reagiu mal.",
+      "Falta pouco para a meta."
+     ],
+     "cena": "Comunicação à equipe.",
+     "pergunta": "Como comunicar a mudança?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar o motivo, mostrar os critérios e abrir espaço para dúvidas.",
+       "c": "A equipe entende e colabora.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Evitar o assunto.",
+       "c": "A desconfiança aumenta.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Enviar um comunicado seco.",
+       "c": "Cresce o boato.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A meta foi atingida.",
+      "A meta foi superada.",
+      "A meta ficou próxima."
+     ],
+     "cena": "Prestação de contas.",
+     "pergunta": "Como relatar à diretoria?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Apresentar resultados, riscos assumidos e recomendações.",
+       "c": "A diretoria valoriza a transparência.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Omitir os cortes que doeram.",
+       "c": "Os problemas surgirão depois.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Mostrar só o número final.",
+       "c": "Os riscos passam despercebidos.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você cortou com critério, diálogo e transparência.",
+    "medio": "Você atingiu a meta com algumas lacunas de critério ou comunicação.",
+    "baixo": "O corte foi reativo; reveja critérios e comunicação."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-02",
+   "titulo": "Contrato vencendo",
+   "tema": "Gestão de contratos",
+   "visual": "Pilha de documentos em perspectiva com um carimbo de prazo contando regressivamente; fundo em tons de cinza e verde.",
+   "introducao": "O contrato de limpeza hospitalar vence em 12 dias e o fornecedor atual pede reajuste de 18%. Há outros dois interessados.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Proposta de reajuste.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Levantar histórico, indicadores de qualidade e preços de mercado.",
+       "c": "Você negocia com dados.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Rejeitar sem analisar.",
+       "c": "Risco de ficar sem serviço.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aceitar para não correr risco.",
+       "c": "Custo desnecessário.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Os dados mostram um reajuste justo de 9%.",
+      "A pesquisa trouxe uma alternativa mais barata.",
+      "Sem dados, a conversa vira disputa."
+     ],
+     "cena": "Negociação.",
+     "pergunta": "Como negociar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pressionar com ameaça de troca sem alternativa pronta.",
+       "c": "O fornecedor percebe o blefe.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Apresentar dados e propor um acordo com metas de qualidade.",
+       "c": "Há contraproposta aceitável.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Delegar a negociação sem orientação.",
+       "c": "O resultado foge do controle.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O fornecedor endurece.",
+      "O fornecedor aceita 9% com metas.",
+      "O fornecedor pede prazo."
+     ],
+     "cena": "Cláusulas.",
+     "pergunta": "O que incluir no contrato?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Renovar por prazo longo sem revisão.",
+       "c": "Perde-se poder de negociação.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Indicadores, penalidades equilibradas e revisão semestral.",
+       "c": "O contrato ganha previsibilidade.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Manter o modelo anterior.",
+       "c": "Falhas passadas se repetem.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Faltam três dias.",
+      "O contrato foi alinhado.",
+      "Há divergência sobre prazos."
+     ],
+     "cena": "Aprovação interna.",
+     "pergunta": "Como obter a aprovação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Assinar sem alçada.",
+       "c": "Problema de governança.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Enviar na véspera.",
+       "c": "Pressão e atraso.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Levar comparativo, riscos e recomendação ao responsável com antecedência.",
+       "c": "A aprovação sai a tempo.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Começa com ressalvas.",
+      "Começa com atraso.",
+      "O novo contrato começa."
+     ],
+     "cena": "Acompanhamento.",
+     "pergunta": "Como garantir que o acordado seja cumprido?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Confiar no relacionamento.",
+       "c": "Sem dados, não há cobrança.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Medir indicadores mensalmente e dar retorno ao fornecedor.",
+       "c": "A qualidade se mantém.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Só olhar na renovação.",
+       "c": "Problemas se acumulam.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você negociou com dados e deixou o contrato gerenciável.",
+    "medio": "Você fechou o contrato, mas deixou lacunas de acompanhamento.",
+    "baixo": "A decisão ficou entre pressa e impulso; reveja análise e governança."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-03",
+   "titulo": "Duas áreas, um recurso",
+   "tema": "Mediação e priorização",
+   "visual": "Duas mãos disputando uma esfera luminosa que se divide ao meio; paleta quente e fria se encontrando.",
+   "introducao": "Manutenção e Compras pedem o mesmo veículo no mesmo dia. Cada uma diz que o seu pedido é inadiável.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Os dois pedidos.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dar o veículo a quem pedir primeiro.",
+       "c": "A outra área se sente injustiçada.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Entender a necessidade real e o impacto de cada pedido.",
+       "c": "Os fatos mostram que um deles é mais flexível.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Mandar resolverem entre si.",
+       "c": "O conflito escala.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "As áreas se acusam mutuamente.",
+      "Compras tem flexibilidade de horário.",
+      "Cada área se fecha em sua posição."
+     ],
+     "cena": "Alternativas.",
+     "pergunta": "Que solução propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dividir o uso em janelas e buscar uma alternativa para o excedente.",
+       "c": "As duas áreas conseguem atender.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Cancelar os dois pedidos.",
+       "c": "Todos perdem.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Decidir a favor de quem tem mais poder.",
+       "c": "Gera ressentimento.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A solução foi aceita.",
+      "O clima ainda está tenso.",
+      "Uma área reclama de perda."
+     ],
+     "cena": "Regra para o futuro.",
+     "pergunta": "Como evitar que se repita?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Criar uma agenda compartilhada e critérios de prioridade.",
+       "c": "Os conflitos diminuem.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ignorar.",
+       "c": "Volta a acontecer.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Decidir caso a caso.",
+       "c": "Cada conflito vira disputa.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A agenda funciona.",
+      "A agenda tem resistência.",
+      "Surge um pedido urgente."
+     ],
+     "cena": "Exceção urgente.",
+     "pergunta": "Como tratar uma exceção?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Negar sem explicar.",
+       "c": "Ruído e insatisfação.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Aplicar o critério acordado e comunicar quem será afetado.",
+       "c": "A regra se legitima.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Abrir exceção por amizade.",
+       "c": "A regra perde valor.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há bom clima.",
+      "O sistema se firma.",
+      "Ainda há ajustes."
+     ],
+     "cena": "Revisão.",
+     "pergunta": "Como encerrar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Voltar ao método antigo.",
+       "c": "Retorna o conflito.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Deixar como está.",
+       "c": "Problemas ficam acumulados.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Revisar a regra com as áreas e ajustar com base na experiência.",
+       "c": "A regra evolui.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você mediou com fatos, critérios e foco na regra.",
+    "medio": "Você resolveu o caso, mas faltou consolidar regras.",
+    "baixo": "O conflito foi decidido por poder; reveja mediação e critérios."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-04",
+   "titulo": "Números que não fecham",
+   "tema": "Prestação de contas",
+   "visual": "Planilha em 3D com células que se alinham e desalinham; um número piscando em vermelho.",
+   "introducao": "Na prestação de contas mensal, o saldo de uma conta diverge em R$ 18 mil do relatório do financeiro. Faltam dois dias para a reunião.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Divergência.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Reconciliar lançamento a lançamento, buscando a origem.",
+       "c": "Você isola a divergência em três lançamentos.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ignorar até a reunião.",
+       "c": "O problema aparecerá em público.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ajustar o saldo para fechar.",
+       "c": "Isso mascara o problema.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Três lançamentos são suspeitos.",
+      "O tempo está curto.",
+      "O ajuste esconde, mas um colega percebe."
+     ],
+     "cena": "Lançamentos suspeitos.",
+     "pergunta": "Como apurar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Culpar o financeiro.",
+       "c": "Cria conflito sem provas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Apagar o lançamento duvidoso.",
+       "c": "Compromete a trilha de auditoria.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Cruzar com comprovantes e falar com os responsáveis pelos lançamentos.",
+       "c": "Descobre um lançamento duplicado.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há dúvida entre erro e fraude.",
+      "Você ainda não tem certeza.",
+      "A duplicidade está confirmada."
+     ],
+     "cena": "Erro ou irregularidade?",
+     "pergunta": "Como tratar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Corrigir por lançamento de estorno documentado e comunicar o gestor.",
+       "c": "A correção fica rastreável.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Corrigir em silêncio.",
+       "c": "Sem rastro, ressurgem dúvidas.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Acusar o responsável.",
+       "c": "Há injustiça possível.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O gestor agradece a transparência.",
+      "O gestor pergunta por que não soube antes.",
+      "Você precisa explicar o processo."
+     ],
+     "cena": "Causa raiz.",
+     "pergunta": "O que propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir mais atenção.",
+       "c": "Nada muda.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Trocar a pessoa do lançamento.",
+       "c": "Não resolve a causa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Criar uma conferência dupla antes do fechamento.",
+       "c": "O erro é evitado no futuro.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O processo ficou burocrático.",
+      "Há dúvida sobre o novo fluxo.",
+      "O processo está ajustado."
+     ],
+     "cena": "Reunião de prestação de contas.",
+     "pergunta": "Como apresentar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Culpar o sistema.",
+       "c": "Perde credibilidade.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Omitir o problema.",
+       "c": "A divergência retorna.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Mostrar a divergência, a causa, a correção e a prevenção.",
+       "c": "A reunião reconhece a maturidade.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você tratou o erro com rastreabilidade e prevenção.",
+    "medio": "Você corrigiu o erro, mas deixou lacunas de transparência.",
+    "baixo": "O número foi acomodado em vez de explicado; reveja integridade."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-05",
+   "titulo": "Fechamento do mês",
+   "tema": "Carga de trabalho da equipe",
+   "visual": "Ampulheta cheia de pequenos documentos; barras de carga por pessoa que sobem e mudam de cor.",
+   "introducao": "Faltam quatro dias para o fechamento e a equipe está com 40% mais trabalho por afastamentos. Dois colaboradores já estão no limite.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Quadro de tarefas.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Mapear tarefas por prioridade e capacidade da equipe.",
+       "c": "Fica claro o que é crítico.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Pedir que todos se esforcem mais.",
+       "c": "O cansaço aumenta.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Dividir tudo igualmente.",
+       "c": "Os já sobrecarregados afundam.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Há 30% das tarefas não críticas.",
+      "A pressão aumenta.",
+      "A divisão uniforme gera reclamações."
+     ],
+     "cena": "Prazos.",
+     "pergunta": "O que fazer com o que não é crítico?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Negociar prazo com os interessados e comunicar o que será adiado.",
+       "c": "A carga cai para algo viável.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Deixar sem comunicar.",
+       "c": "Surgem surpresas.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Tentar entregar tudo.",
+       "c": "Cresce o risco de erros.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A carga está viável.",
+      "A equipe fez questão de ajudar.",
+      "Alguns ainda estão no limite."
+     ],
+     "cena": "Quem está no limite.",
+     "pergunta": "Como apoiar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Redistribuir tarefas e ajudar pessoalmente nas mais difíceis.",
+       "c": "Eles sentem apoio.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Cobrar mais.",
+       "c": "Risco de afastamento.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Dizer que todos passam por isso.",
+       "c": "Desmotivação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O ritmo estabiliza.",
+      "A equipe cumpre os prazos.",
+      "Um erro aparece por cansaço."
+     ],
+     "cena": "Erro no meio do caminho.",
+     "pergunta": "Como reagir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Repreender em público.",
+       "c": "Medo de errar.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Corrigir sem culpar, rever o processo e reforçar a conferência.",
+       "c": "O erro vira aprendizado.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Esconder o erro.",
+       "c": "Aparece depois.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Concluído com atraso mínimo.",
+      "O fechamento é concluído.",
+      "Concluído com sacrifício."
+     ],
+     "cena": "Pós-fechamento.",
+     "pergunta": "Como encerrar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Reconhecer o esforço, compensar e planejar para evitar o gargalo do próximo mês.",
+       "c": "A equipe se sente valorizada.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Prometer sem cumprir.",
+       "c": "Quebra de confiança.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Seguir adiante sem comentar.",
+       "c": "Ressentimento.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você protegeu as pessoas e os prazos com planejamento e apoio.",
+    "medio": "Você entregou, com algum custo humano evitável.",
+    "baixo": "A entrega custou saúde da equipe; reveja priorização e apoio."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-06",
+   "titulo": "Sistema novo, equipe velha",
+   "tema": "Gestão da mudança",
+   "visual": "Interface antiga se dissolvendo em partículas que reaparecem como interface nova; transições de câmera.",
+   "introducao": "A empresa vai trocar o sistema de gestão de pedidos. Sua equipe está insegura e um colaborador influente diz que isso vai dar errado.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Anúncio.",
+     "pergunta": "Como apresentar a mudança?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar o motivo, os benefícios, o cronograma e o apoio disponível.",
+       "c": "A equipe entende o porquê.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Anunciar sem detalhes.",
+       "c": "Surge o boato.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Minimizar o impacto.",
+       "c": "A equipe se sente enganada.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Há perguntas, mas boa disposição.",
+      "O colaborador influente lidera a resistência.",
+      "Há dúvidas gerais."
+     ],
+     "cena": "O influente.",
+     "pergunta": "Como lidar com ele?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar.",
+       "c": "A resistência se espalha.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Expor em reunião.",
+       "c": "Cria-se inimizade.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Conversar a sós, ouvir as preocupações e envolvê-lo no piloto.",
+       "c": "Ele vira aliado.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Sem apoio, o piloto fica fraco.",
+      "O piloto começa.",
+      "O piloto foi planejado."
+     ],
+     "cena": "Treinamento.",
+     "pergunta": "Como treinar a equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Treinar em grupos com casos reais e canal de dúvidas.",
+       "c": "A confiança cresce.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Enviar um manual.",
+       "c": "Poucos leem.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Deixar aprender na prática.",
+       "c": "Erros de operação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O piloto funciona.",
+      "Surgem erros nas primeiras semanas.",
+      "Há bom humor."
+     ],
+     "cena": "Primeiros erros.",
+     "pergunta": "Como reagir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Registrar os problemas, priorizar ajustes e dar retorno rápido.",
+       "c": "A equipe vê que é ouvida.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Minimizar os problemas.",
+       "c": "A confiança cai.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Voltar ao sistema antigo.",
+       "c": "Perde-se o investimento.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A adoção cresce.",
+      "Há pontos pendentes.",
+      "A equipe se adapta."
+     ],
+     "cena": "Consolidação.",
+     "pergunta": "Como consolidar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Considerar concluído.",
+       "c": "A adoção estagna.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Culpar os resistentes.",
+       "c": "Cria divisão.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Medir a adoção, celebrar avanços e tratar o que sobrou.",
+       "c": "A mudança se firma.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você conduziu a mudança com escuta, treino e retorno rápido.",
+    "medio": "Você implantou, mas deixou lacunas de engajamento.",
+    "baixo": "A mudança foi imposta; reveja comunicação e envolvimento."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-07",
+   "titulo": "A cobrança da diretoria",
+   "tema": "Comunicação ascendente",
+   "visual": "Elevador de vidro subindo por andares de um prédio; luz mudando de tom a cada andar.",
+   "introducao": "O diretor aponta, em reunião aberta, que o relatório da sua coordenação veio com atraso e dados incompletos.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Reunião aberta.",
+     "pergunta": "Qual é sua reação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Defender-se citando culpados.",
+       "c": "Clima tenso.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Ficar em silêncio.",
+       "c": "Parece indiferença.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reconhecer o ponto, pedir os detalhes e combinar um retorno.",
+       "c": "O diretor percebe maturidade.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O clima azedou.",
+      "O silêncio foi mal interpretado.",
+      "Você combinou um retorno em 24h."
+     ],
+     "cena": "Investigação.",
+     "pergunta": "O que fazer a seguir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Levantar a causa do atraso e dos dados incompletos junto à equipe.",
+       "c": "A causa é um fluxo de informação quebrado.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Reescrever o relatório sozinho.",
+       "c": "Resolve hoje, mas não a causa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Repreender a equipe.",
+       "c": "A equipe se retrai.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Você tem a causa.",
+      "Falta informação.",
+      "Você tem parte da causa."
+     ],
+     "cena": "Retorno ao diretor.",
+     "pergunta": "Como reportar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Apenas pedir desculpas.",
+       "c": "Falta ação concreta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Justificar sem plano.",
+       "c": "Parece desculpa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Apresentar causa, correção imediata e prevenção.",
+       "c": "O diretor aprova o plano.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O diretor quer prazos.",
+      "O diretor pede acompanhamento.",
+      "O plano foi aprovado."
+     ],
+     "cena": "Execução.",
+     "pergunta": "Como garantir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Definir responsáveis, prazos e checkpoints semanais.",
+       "c": "A execução é consistente.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Fazer tudo sozinho.",
+       "c": "Sobrecarga.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Confiar que todos farão.",
+       "c": "Os prazos escorregam.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O relatório melhora.",
+      "Ainda há ajustes.",
+      "O diretor nota a evolução."
+     ],
+     "cena": "Próxima reunião.",
+     "pergunta": "Como se apresentar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fingir que nada aconteceu.",
+       "c": "Perde a oportunidade.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Mostrar a evolução com dados e propor melhorias.",
+       "c": "A confiança se restabelece.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Pedir elogios.",
+       "c": "Soa deslocado.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você transformou a crítica em plano e reconquistou confiança.",
+    "medio": "Você reagiu bem em parte; reveja foco na causa e prevenção.",
+    "baixo": "A crítica virou defesa; reveja postura e plano."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-08",
+   "titulo": "Compra emergencial",
+   "tema": "Decisão e conformidade",
+   "visual": "Carrinho de compras holográfico cercado por selos de aprovação que acendem em sequência.",
+   "introducao": "Uma falha inesperada exige a compra imediata de um item de R$ 42 mil. O processo normal leva 10 dias.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Item urgente.",
+     "pergunta": "Qual é o primeiro passo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Comprar direto com o fornecedor de confiança.",
+       "c": "Quebra de regra.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Acionar o fluxo de compra emergencial com justificativa e aprovação.",
+       "c": "O processo é acelerado dentro das regras.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Esperar o fluxo normal.",
+       "c": "A operação para.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "A compra direta gera questionamento.",
+      "Há aprovação em andamento.",
+      "A espera trava a operação."
+     ],
+     "cena": "Cotações.",
+     "pergunta": "Como escolher o fornecedor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Escolher o amigo.",
+       "c": "Conflito de interesses.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Escolher o primeiro que atender.",
+       "c": "Preço acima do mercado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir ao menos três cotações rápidas e comparar prazo e preço.",
+       "c": "Você escolhe com base em dados.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há divergência de preço.",
+      "Há uma cotação só.",
+      "Há três cotações."
+     ],
+     "cena": "Decisão.",
+     "pergunta": "Como decidir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Decidir sem registrar.",
+       "c": "Fica indefensável depois.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Adiar a decisão.",
+       "c": "O prazo vence.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Registrar a comparação e a justificativa da escolha.",
+       "c": "A decisão é rastreável.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há atraso na entrega.",
+      "O fornecedor confirma.",
+      "O pedido foi feito."
+     ],
+     "cena": "Entrega.",
+     "pergunta": "Como acompanhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Acompanhar a entrega, conferir o item e documentar o recebimento.",
+       "c": "Tudo conforme o pedido.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Receber sem conferir.",
+       "c": "Item errado passa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aceitar atrasos sem registro.",
+       "c": "Falta base para cobrança.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O item foi instalado.",
+      "O item chegou com defeito.",
+      "O item operou bem."
+     ],
+     "cena": "Pós-compra.",
+     "pergunta": "Como fechar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Registrar a lição, ajustar o estoque mínimo e relatar o caso.",
+       "c": "O risco futuro diminui.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Esquecer o caso.",
+       "c": "Repete-se.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Culpar o fornecedor.",
+       "c": "Sem aprendizado.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você foi rápido dentro das regras e deixou rastro das decisões.",
+    "medio": "Você resolveu o caso, mas com lacunas de registro.",
+    "baixo": "A urgência atropelou o processo; reveja conformidade."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-09",
+   "titulo": "O erro de lançamento",
+   "tema": "Responsabilidade e cultura",
+   "visual": "Linha do tempo de transações com um ponto brilhante que se destaca e se propaga como onda.",
+   "introducao": "Um colaborador júnior lançou um pagamento duas vezes e só percebeu três dias depois. Ele vem até você, aflito.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "O colaborador na sua porta.",
+     "pergunta": "Como recebê-lo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Repreender imediatamente.",
+       "c": "Ele se fecha.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Dizer que resolva sozinho.",
+       "c": "Ele fica perdido.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Agradecer por avisar, acalmar e entender os fatos.",
+       "c": "Ele fala com clareza.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele esconde detalhes.",
+      "Ele precisa de orientação.",
+      "Ele detalha o erro."
+     ],
+     "cena": "Reparação.",
+     "pergunta": "Qual é a ação corretiva?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que ele cubra do bolso.",
+       "c": "Inadequado e injusto.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Contatar o financeiro, solicitar a devolução e documentar.",
+       "c": "Há solução em 48 horas.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Deixar para depois.",
+       "c": "O prejuízo cresce.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Falta resposta.",
+      "A devolução está em andamento.",
+      "Há risco de não recuperar."
+     ],
+     "cena": "Conversa de aprendizado.",
+     "pergunta": "Como tratar o colaborador?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Aplicar advertência formal imediata.",
+       "c": "Desproporcional e desmotivador.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fingir que não houve erro.",
+       "c": "Pode se repetir.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Revisar com ele o fluxo, o ponto de falha e como conferir.",
+       "c": "Ele aprende e ganha confiança.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Ele se desculpa em excesso.",
+      "Há espaço para melhoria.",
+      "Ele entende o aprendizado."
+     ],
+     "cena": "Melhoria do processo.",
+     "pergunta": "O que mudar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Proibir o júnior de lançar.",
+       "c": "Perde-se o desenvolvimento dele.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir mais atenção.",
+       "c": "Nada muda.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Incluir uma validação dupla para pagamentos acima de um valor.",
+       "c": "O risco cai.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há apoio.",
+      "Há resistência pequena.",
+      "O novo fluxo funciona."
+     ],
+     "cena": "Compartilhando.",
+     "pergunta": "Como compartilhar com a equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Apresentar a melhoria sem expor o colaborador.",
+       "c": "A cultura de relatar cresce.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Silêncio.",
+       "c": "O aprendizado não se espalha.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Citar o nome dele.",
+       "c": "Medo de errar.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você tratou o erro com apoio, correção e melhoria do processo.",
+    "medio": "Você corrigiu o erro, mas o aprendizado ficou incompleto.",
+    "baixo": "O erro virou culpa; reveja como construir cultura de relato."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "COO-10",
+   "titulo": "Supervisores em choque",
+   "tema": "Conflito entre pares",
+   "visual": "Duas ondas de cor se chocando e formando um padrão novo no centro; câmera orbitando a mesa.",
+   "introducao": "Dois supervisores subordinados a você divergem sobre quem deve aprovar horas extras. Cada um acusa o outro de passar por cima.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Reunião tensa.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Decidir por um dos lados.",
+       "c": "Cria um perdedor.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Evitar o assunto.",
+       "c": "O conflito cresce.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ouvir cada um em separado e depois reuni-los com foco no problema.",
+       "c": "O diálogo se abre.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Os dois estão ressentidos.",
+      "Cada um defende seu território.",
+      "Há falta de clareza de alçada."
+     ],
+     "cena": "Raiz.",
+     "pergunta": "Qual é a causa mais provável?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Má-fé de um deles.",
+       "c": "Sem provas, escalona.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Personalidades incompatíveis.",
+       "c": "Não leva a solução.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Falta de regra clara de alçada para horas extras.",
+       "c": "Ambos concordam.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Falta formalizar.",
+      "Ainda há desconfiança.",
+      "Vocês definem uma regra."
+     ],
+     "cena": "Nova regra.",
+     "pergunta": "Como formalizar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Mandar uma ordem seca.",
+       "c": "Cumprem a contragosto.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Documentar a alçada e comunicar às equipes.",
+       "c": "A regra é clara para todos.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Combinar de boca.",
+       "c": "Dúvidas voltam.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há um caso fora do padrão.",
+      "A regra funciona.",
+      "Um deles quebra a regra."
+     ],
+     "cena": "Caso limite.",
+     "pergunta": "Como agir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar a quebra.",
+       "c": "A regra morre.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Abrir exceção para o preferido.",
+       "c": "Quebra de confiança.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aplicar a regra com justiça e ajustar se o caso mostrar uma lacuna.",
+       "c": "A regra ganha credibilidade.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há tensão residual.",
+      "O relacionamento é correto.",
+      "O relacionamento melhora."
+     ],
+     "cena": "Fechamento.",
+     "pergunta": "Como consolidar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dar por encerrado.",
+       "c": "A tensão volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Acompanhar, reconhecer a colaboração e manter canal aberto.",
+       "c": "A parceria se firma.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Comparar os dois publicamente.",
+       "c": "Rivalidade.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você mediou focando na causa e na regra, não nas pessoas.",
+    "medio": "Você acalmou o conflito, mas faltou formalizar.",
+    "baixo": "O conflito foi tratado como disputa pessoal; reveja mediação."
+   },
+   "publico": "COO",
+   "publico_descricao": "Coordenadores administrativos"
+  },
+  {
+   "id": "RH-01",
+   "titulo": "A conversa difícil",
+   "tema": "Feedback e comunicação",
+   "visual": "Sala minimalista com duas cadeiras; fala de cada pessoa vira ondas de cor que se misturam ou se repelem.",
+   "introducao": "Um gestor pede que o RH o ajude a dar um feedback negativo a uma analista com bom histórico, mas queda recente de desempenho.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "O gestor chega ansioso.",
+     "pergunta": "Como orientar o gestor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Oferecer-se para dar o feedback no lugar dele.",
+       "c": "O gestor perde a autoridade.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Sugerir que ele fale de forma geral para não magoar.",
+       "c": "O feedback fica vago.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir fatos concretos, exemplos e um objetivo claro para a conversa.",
+       "c": "Ele organiza o que dirá.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O RH assume a conversa.",
+      "O gestor leva um feedback genérico.",
+      "O gestor tem fatos claros."
+     ],
+     "cena": "A analista na sala.",
+     "pergunta": "Como a conversa deve abrir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Com elogios longos antes da crítica.",
+       "c": "Ela estranha e desconfia.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Com contexto, fato observável e pergunta aberta sobre a visão dela.",
+       "c": "Ela se abre e explica o que está acontecendo.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Com a crítica direta e dura.",
+       "c": "Ela se defende.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Ela se mostra confusa sem entender o motivo.",
+      "Ela revela um problema pessoal que afeta o trabalho.",
+      "Ela reage com raiva."
+     ],
+     "cena": "A causa aparece.",
+     "pergunta": "O que fazer com essa informação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Tratar com sigilo, oferecer apoio e ajustar temporariamente a carga.",
+       "c": "Ela sente acolhimento.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Compartilhar com a equipe para gerar compreensão.",
+       "c": "Quebra de confiança.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ignorar e manter a cobrança.",
+       "c": "Cresce o desgaste.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há um plano de apoio combinado.",
+      "A tensão persiste.",
+      "Falta clareza do que se espera."
+     ],
+     "cena": "Plano.",
+     "pergunta": "Como formalizar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Não registrar nada.",
+       "c": "Cada lado lembra de uma forma.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Aplicar uma advertência formal.",
+       "c": "Medida desproporcional.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Registrar metas, apoio e data de revisão.",
+       "c": "Ambos sabem o que esperar.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Na revisão, há avanços parciais.",
+      "Na revisão, quase nada mudou.",
+      "Na revisão, há avanços."
+     ],
+     "cena": "Revisão.",
+     "pergunta": "Como conduzir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Encerrar o acompanhamento.",
+       "c": "O problema volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Só destacar falhas.",
+       "c": "A motivação cai.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reconhecer o que melhorou, tratar o que falta e ajustar o apoio.",
+       "c": "A relação se fortalece.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você preparou, acolheu e acompanhou o feedback.",
+    "medio": "Você conduziu bem em parte; reveja especificidade e acompanhamento.",
+    "baixo": "O feedback gerou defesa; reveja preparação e escuta."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-02",
+   "titulo": "Dois colegas, uma crise",
+   "tema": "Mediação de conflitos",
+   "visual": "Duas cores que se chocam e formam um redemoinho; câmera suave circundando a mesa de mediação.",
+   "introducao": "Rafael e Camila, da mesma equipe, deixaram de se falar após uma discussão. A equipe sente o clima.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Pedido de ajuda do gestor.",
+     "pergunta": "Como começar a mediação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Reuni-los de imediato.",
+       "c": "A discussão volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir ao gestor que decida quem tem razão.",
+       "c": "Há um perdedor.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Conversar com cada um separadamente, ouvindo sem julgar.",
+       "c": "Cada um expõe sua versão.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Uma das versões mostra um episódio de desrespeito.",
+      "As versões são diferentes.",
+      "As duas versões revelam um mal-entendido."
+     ],
+     "cena": "Interesses.",
+     "pergunta": "Como conduzir a conversa conjunta?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Falar por eles.",
+       "c": "Perde a autoria da solução.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Definir regras de respeito e focar em interesses e comportamentos.",
+       "c": "A conversa evolui.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Deixar que falem à vontade.",
+       "c": "Voltam as acusações.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A conversa se esgota.",
+      "Há acordos possíveis.",
+      "Um ainda resiste."
+     ],
+     "cena": "Construindo acordos.",
+     "pergunta": "Como firmar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Registrar acordos objetivos e uma data de acompanhamento.",
+       "c": "Ambos se comprometem.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Impor um acordo.",
+       "c": "Cumprimento fraco.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir um aperto de mãos e encerrar.",
+       "c": "A paz é superficial.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há melhora inicial.",
+      "O gestor pergunta como está.",
+      "Há uma recaída."
+     ],
+     "cena": "Acompanhamento.",
+     "pergunta": "O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Acompanhar com conversas curtas e reforçar o que funciona.",
+       "c": "A relação se estabiliza.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Não acompanhar.",
+       "c": "O problema volta.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Expor o caso à equipe.",
+       "c": "Prejudica ambos.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O conflito foi resolvido.",
+      "O conflito foi contido.",
+      "O conflito reapareceu."
+     ],
+     "cena": "Aprendizado.",
+     "pergunta": "Como encerrar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Transferir um deles.",
+       "c": "Foge do problema.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Propor ao gestor práticas de comunicação para a equipe.",
+       "c": "Previne novos conflitos.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Encerrar sem aprendizado.",
+       "c": "Outro conflito surgirá.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você mediou com escuta, acordos e acompanhamento.",
+    "medio": "Você reduziu o conflito, mas faltou estrutura.",
+    "baixo": "O conflito foi empurrado; reveja mediação e acompanhamento."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-03",
+   "titulo": "Vaga crítica, tempo curto",
+   "tema": "Recrutamento",
+   "visual": "Currículos em 3D flutuando; filtros luminosos que separam perfis; funil dinâmico.",
+   "introducao": "Um técnico-chave pediu demissão e a vaga precisa ser preenchida em 20 dias. O gestor quer contratar o primeiro candidato que aparecer.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Gestor apressado.",
+     "pergunta": "Como alinhar a vaga?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Copiar a descrição antiga.",
+       "c": "O perfil está desatualizado.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Divulgar a vaga sem detalhar.",
+       "c": "Chegam perfis inadequados.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Definir perfil, requisitos essenciais e critérios de avaliação com o gestor.",
+       "c": "A busca ganha foco.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O prazo parece curto.",
+      "O perfil está vago.",
+      "Há um perfil claro."
+     ],
+     "cena": "Triagem.",
+     "pergunta": "Como triar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Escolher por simpatia.",
+       "c": "Viés na seleção.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Chamar todos.",
+       "c": "Perde-se tempo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aplicar critérios definidos e entrevistar os mais aderentes.",
+       "c": "Três finalistas se destacam.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há dois finalistas.",
+      "Há um finalista.",
+      "Há três finalistas."
+     ],
+     "cena": "Entrevistas.",
+     "pergunta": "Como entrevistar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Usar perguntas comportamentais e técnicas iguais para todos.",
+       "c": "A comparação é justa.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Perguntar sobre planos pessoais, como filhos.",
+       "c": "Pergunta inadequada.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Conversar de forma livre.",
+       "c": "Dificulta comparar.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O melhor candidato quer salário acima da faixa.",
+      "Há um favorito do gestor.",
+      "Há empate técnico."
+     ],
+     "cena": "Decisão.",
+     "pergunta": "Como decidir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Abrir exceção sem aprovação.",
+       "c": "Gera desequilíbrio interno.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Comparar com os critérios, checar referências e negociar dentro da política.",
+       "c": "Escolha defensável e equilibrada.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Seguir só a opinião do gestor.",
+       "c": "Ignora os critérios.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A contraproposta chega.",
+      "A oferta foi aceita.",
+      "O candidato recusou."
+     ],
+     "cena": "Onboarding.",
+     "pergunta": "Como receber a pessoa?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Entregar todos os acessos de uma vez.",
+       "c": "Sobrecarga.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Deixar que se vire.",
+       "c": "Ela se sente perdida.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Planejar os primeiros 30 dias, apresentar a equipe e definir um padrinho.",
+       "c": "A adaptação é rápida.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você contratou com critério e acolheu com planejamento.",
+    "medio": "Você preencheu a vaga, com lacunas de critério ou acolhimento.",
+    "baixo": "A pressa guiou o processo; reveja critérios."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-04",
+   "titulo": "O talento que quer sair",
+   "tema": "Retenção e desenvolvimento",
+   "visual": "Uma escada luminosa com degraus faltando; uma figura hesita no último degrau; luz dourada ao fundo.",
+   "introducao": "André, um dos melhores analistas, avisou que recebeu uma proposta externa e pensa em sair. O gestor está surpreso.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "A notícia.",
+     "pergunta": "Qual é a primeira postura?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Conversar com André para entender motivações antes de qualquer oferta.",
+       "c": "Ele revela que busca crescimento.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Aceitar a saída sem conversar.",
+       "c": "Perde-se um talento sem tentar.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fazer uma contraproposta imediata.",
+       "c": "Ele sente que só valeu depois da ameaça.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele busca crescimento e desafio.",
+      "Ele quer apenas dinheiro.",
+      "Ele se sente desvalorizado."
+     ],
+     "cena": "Opções.",
+     "pergunta": "O que propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dizer que o mercado está difícil.",
+       "c": "Soa como ameaça.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Prometer promoção sem prazo.",
+       "c": "Promessa vazia.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Um plano de desenvolvimento com responsabilidades novas e caminho de carreira.",
+       "c": "Ele se interessa.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Ele aceita conversar com o gestor.",
+      "Ele quer garantias.",
+      "Ele pede tempo."
+     ],
+     "cena": "Alinhamento com o gestor.",
+     "pergunta": "Como envolver o gestor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Deixar o gestor improvisar.",
+       "c": "A conversa fica rasa.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Preparar o gestor para ouvir e comprometer-se com ações concretas.",
+       "c": "A conversa tem credibilidade.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Excluir o gestor.",
+       "c": "Ele perde a influência.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Ainda há dúvidas.",
+      "O plano está acordado.",
+      "André quer ver ações."
+     ],
+     "cena": "Prazo.",
+     "pergunta": "Como tratar o prazo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pressionar por resposta imediata.",
+       "c": "Ele se afasta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Definir marcos claros em 30, 60 e 90 dias.",
+       "c": "As ações são mensuráveis.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Deixar aberto.",
+       "c": "A ansiedade cresce.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "André decide sair.",
+      "André decide ficar.",
+      "André decide sair em bons termos."
+     ],
+     "cena": "Desfecho.",
+     "pergunta": "Como encerrar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Esquecer o caso.",
+       "c": "Outros talentos podem sair.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Agradecer, registrar aprendizados e revisar como reter outros talentos.",
+       "c": "A organização aprende.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Falar mal da decisão dele.",
+       "c": "Reputação prejudicada.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você escutou, propôs caminhos concretos e aprendeu com o caso.",
+    "medio": "Você tratou o caso, mas faltou aprofundar motivações.",
+    "baixo": "A reação foi reativa; reveja retenção e desenvolvimento."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-05",
+   "titulo": "Um relato em voz baixa",
+   "tema": "Conduta e confidencialidade",
+   "visual": "Ambiente suave e contido; silhuetas em transparência; uma porta que se fecha devagar para marcar sigilo.",
+   "introducao": "Uma colaboradora conta ao RH, de modo informal, que se sentiu constrangida por comentários de um superior. Ela pede que ninguém saiba.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Conversa reservada.",
+     "pergunta": "Como receber o relato?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Prometer sigilo absoluto e nada fazer.",
+       "c": "Você não pode prometer isso.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Ouvir com atenção, acolher, sem julgar, e explicar o fluxo formal de apuração.",
+       "c": "Ela se sente segura.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Minimizar como mal-entendido.",
+       "c": "Ela se sente desacreditada.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ela hesita.",
+      "Ela entende o fluxo e quer prosseguir.",
+      "Ela se arrepende de ter falado."
+     ],
+     "cena": "Formalização.",
+     "pergunta": "Qual é o próximo passo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Confrontar o superior informalmente.",
+       "c": "Compromete a apuração.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Guardar o assunto.",
+       "c": "A situação pode se repetir.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Registrar o relato conforme o canal oficial e acionar o responsável pela apuração.",
+       "c": "A apuração é aberta com proteção.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A apuração enfrenta pressão.",
+      "A apuração depende de testemunhas.",
+      "A apuração começou."
+     ],
+     "cena": "Apuração.",
+     "pergunta": "Como conduzir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ouvir as partes e testemunhas com imparcialidade e registro.",
+       "c": "Os fatos se esclarecem.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Concluir pela versão mais convincente.",
+       "c": "A apuração perde validade.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Afastar a colaboradora.",
+       "c": "Possível retaliação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Os fatos indicam conduta inadequada.",
+      "Os fatos são inconclusivos.",
+      "Os fatos não confirmam."
+     ],
+     "cena": "Conclusão.",
+     "pergunta": "Como agir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Aplicar medidas proporcionais ao que foi apurado, com orientação e acompanhamento.",
+       "c": "A decisão é justa e documentada.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Arquivar sem retorno.",
+       "c": "Perde-se a confiança.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Expor o caso para exemplo.",
+       "c": "Viola a confidencialidade.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A colaboradora recebe retorno.",
+      "Ela segue acompanhada.",
+      "Ela questiona o resultado."
+     ],
+     "cena": "Pós-caso.",
+     "pergunta": "O que fazer depois?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Encerrar o assunto.",
+       "c": "Sem prevenção.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Retirar o assunto da pauta.",
+       "c": "A falta de prevenção persiste.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Acompanhar o ambiente, reforçar o canal e promover orientação à liderança.",
+       "c": "A cultura se fortalece.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você acolheu, apurou com imparcialidade e preservou a confidencialidade.",
+    "medio": "Você conduziu com lacunas de processo.",
+    "baixo": "O caso ficou desprotegido; reveja acolhimento e apuração."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-06",
+   "titulo": "Primeiro mês, última semana",
+   "tema": "Onboarding",
+   "visual": "Crachá novo que ganha brilho a cada passo; corredor de portas que se abrem uma a uma.",
+   "introducao": "Uma nova coordenadora está há quase um mês e já cogita sair. Relata que ninguém explicou o que esperam dela.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Conversa de check-in.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar que todos passam por isso.",
+       "c": "Ela se sente ignorada.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Ouvir sem defender, perguntar o que faltou e o que ajudaria.",
+       "c": "Ela lista lacunas claras.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Culpar o gestor dela.",
+       "c": "O foco sai do problema.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ela relata falta de acolhimento.",
+      "Faltam metas e contexto.",
+      "Ela menciona falta de acessos."
+     ],
+     "cena": "Lacunas.",
+     "pergunta": "Como agir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Oferecer troca de área.",
+       "c": "Foge do problema.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Alinhar com o gestor um plano dos próximos 60 dias com metas e apoio.",
+       "c": "Ela sente direção.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Pedir que ela se adapte.",
+       "c": "A insatisfação cresce.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O gestor pede ajuda.",
+      "O plano é aceito.",
+      "O gestor reage com resistência."
+     ],
+     "cena": "O gestor.",
+     "pergunta": "Como orientar o gestor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Evitar o assunto.",
+       "c": "O problema volta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Criticar publicamente.",
+       "c": "Gera defesa.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Mostrar o impacto da falta de onboarding e propor rotina de acompanhamento.",
+       "c": "Ele assume sua parte.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há resultados iniciais.",
+      "A rotina é irregular.",
+      "A rotina começa."
+     ],
+     "cena": "Acompanhamento.",
+     "pergunta": "Como acompanhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Só perguntar se há problema.",
+       "c": "Respostas superficiais.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Esperar o fim do período de experiência.",
+       "c": "Perde-se a chance de corrigir.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fazer check-ins quinzenais com ela e o gestor.",
+       "c": "Os ajustes são rápidos.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Ela decide ficar.",
+      "Ela está em dúvida.",
+      "Ela se engaja."
+     ],
+     "cena": "Melhoria do processo.",
+     "pergunta": "O que fazer com o aprendizado?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Cobrar mais dos gestores sem estrutura.",
+       "c": "Sem apoio, nada muda.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Tratar como caso isolado.",
+       "c": "O problema se repete.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Padronizar um roteiro de onboarding para todas as chegadas.",
+       "c": "O próximo novato terá uma experiência melhor.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você transformou um risco de saída em um processo de acolhimento.",
+    "medio": "Você tratou o caso, mas deixou o processo pela metade.",
+    "baixo": "O onboarding ficou ao acaso; reveja acolhimento e estrutura."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-07",
+   "titulo": "Banco de horas no limite",
+   "tema": "Gestão de pessoas e legislação",
+   "visual": "Relógio com ponteiros que se multiplicam em camadas; gráfico circular que avança até a zona vermelha.",
+   "introducao": "O banco de horas de vários colaboradores ultrapassou o limite e a escala está pressionada. Os gestores pedem flexibilidade.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Relatório do banco de horas.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar até o fim do mês.",
+       "c": "O risco aumenta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir que os gestores resolvam.",
+       "c": "Falta coordenação.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Levantar quem ultrapassou, em que áreas e o risco legal.",
+       "c": "Os casos críticos ficam claros.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O problema está concentrado em duas áreas.",
+      "Os gestores não têm dados.",
+      "Há 12 casos críticos."
+     ],
+     "cena": "Gestores pedindo flexibilidade.",
+     "pergunta": "Como responder?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Autorizar além do limite.",
+       "c": "Risco trabalhista.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Negar sem alternativa.",
+       "c": "Resistência e improviso.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Explicar os limites e construir um plano de compensação.",
+       "c": "Os gestores colaboram.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há conflitos de escala.",
+      "Há resistência da equipe.",
+      "Há um plano de compensação."
+     ],
+     "cena": "Colaboradores.",
+     "pergunta": "Como comunicar à equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar o motivo, as regras e as opções de compensação.",
+       "c": "A equipe aceita.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Comunicar por circular seca.",
+       "c": "Cresce o boato.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Impor sem explicar.",
+       "c": "Gera desconfiança.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A compensação começou.",
+      "Há dúvidas sobre equidade.",
+      "Há queixas pontuais."
+     ],
+     "cena": "Equidade.",
+     "pergunta": "Como garantir justiça?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Decidir caso a caso por afinidade.",
+       "c": "Há favorecimento.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Deixar cada gestor decidir.",
+       "c": "Há desigualdade.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aplicar critérios iguais e publicar as regras.",
+       "c": "A percepção de justiça cresce.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O banco melhora em parte.",
+      "O banco ainda é crítico.",
+      "O banco normaliza."
+     ],
+     "cena": "Prevenção.",
+     "pergunta": "O que fazer a longo prazo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Acompanhar indicadores mensais e rever dimensionamento com as áreas.",
+       "c": "O problema é prevenido.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Esperar o próximo estouro.",
+       "c": "O ciclo se repete.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Contratar sem análise.",
+       "c": "Custo sem causa tratada.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você equilibrou legislação, justiça e operação.",
+    "medio": "Você tratou o risco imediato, mas faltou prevenção.",
+    "baixo": "O risco ficou à solta; reveja dados e regras."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-08",
+   "titulo": "A decisão de desligar",
+   "tema": "Desligamento",
+   "visual": "Estrada com uma bifurcação iluminada; letreiro de saída em luz suave; ambiente sóbrio.",
+   "introducao": "Após meses de acompanhamento sem melhora, o gestor decide desligar um colaborador por desempenho. O RH precisa conduzir.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Pedido do gestor.",
+     "pergunta": "O que verificar antes?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Histórico documentado de feedbacks, metas e apoio oferecido.",
+       "c": "A decisão tem base.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Pedir que espere sem motivo.",
+       "c": "Perde-se coerência.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Aprovar sem verificar.",
+       "c": "Risco jurídico e injustiça.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "A documentação é consistente.",
+      "Não há documentação.",
+      "A documentação é frágil."
+     ],
+     "cena": "Preparação.",
+     "pergunta": "Como preparar a conversa?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Improvisar.",
+       "c": "Há falas inadequadas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Alinhar roteiro, local, mensagem clara e respeitosa.",
+       "c": "A conversa é digna.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Fazer em público.",
+       "c": "Constrangimento.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A pessoa se emociona.",
+      "A pessoa ouve em silêncio.",
+      "A pessoa reage com raiva."
+     ],
+     "cena": "A conversa.",
+     "pergunta": "Como reagir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Defender-se com argumentos longos.",
+       "c": "A tensão cresce.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Voltar atrás para evitar o desconforto.",
+       "c": "Perde-se credibilidade.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Manter calma, empatia e clareza, sem rediscutir a decisão.",
+       "c": "A conversa termina com dignidade.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há dúvidas legais.",
+      "Há preocupação com a equipe.",
+      "Há questões práticas."
+     ],
+     "cena": "Processo.",
+     "pergunta": "Como tratar o processo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Evitar detalhes.",
+       "c": "Surgem conflitos futuros.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Explicar verbas, prazos, benefícios e apoio de transição.",
+       "c": "A pessoa sai informada.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Deixar para depois.",
+       "c": "Gera ansiedade.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A equipe se preocupa.",
+      "A equipe percebe a saída.",
+      "A equipe questiona."
+     ],
+     "cena": "Comunicação à equipe.",
+     "pergunta": "O que comunicar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Contar o motivo em detalhes.",
+       "c": "Exposição indevida.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Informar o desligamento de forma respeitosa, sem expor motivos.",
+       "c": "A equipe se mantém estável.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Não comunicar.",
+       "c": "Rumores.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você conduziu com base, dignidade e respeito pela equipe.",
+    "medio": "Você conduziu o essencial, com lacunas de preparo ou comunicação.",
+    "baixo": "O desligamento foi conduzido com risco; reveja preparação."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-09",
+   "titulo": "A pesquisa de clima",
+   "tema": "Clima organizacional",
+   "visual": "Termômetro 3D com camadas por área; mapa de calor que muda a cada resultado.",
+   "introducao": "A pesquisa de clima mostra queda forte na confiança na liderança em uma das áreas. A diretoria pede ação.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Resultados.",
+     "pergunta": "Como interpretar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Atribuir à insatisfação geral.",
+       "c": "Perde-se a causa.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Culpar o gestor da área.",
+       "c": "Conclusão precipitada.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Analisar por área, comentários e histórico antes de concluir.",
+       "c": "Surge um padrão claro.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O padrão mostra sobrecarga.",
+      "O padrão mostra mudanças mal conduzidas.",
+      "O padrão mostra falta de comunicação."
+     ],
+     "cena": "Devolutiva.",
+     "pergunta": "Como devolver?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Divulgar ranking de gestores.",
+       "c": "Cria medo.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Apresentar resultados à área e ouvir a visão deles.",
+       "c": "A equipe se sente ouvida.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Ocultar os números.",
+       "c": "A desconfiança aumenta.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A equipe se divide.",
+      "A equipe sugere ações.",
+      "A equipe fica cética."
+     ],
+     "cena": "Plano.",
+     "pergunta": "Como montar o plano?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Definir poucas ações concretas, com responsáveis e prazos.",
+       "c": "O plano é crível.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Não fazer plano.",
+       "c": "A pesquisa perde sentido.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fazer um plano extenso.",
+       "c": "Ninguém acompanha.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O plano avança.",
+      "O plano tem resistência.",
+      "O plano atrasa."
+     ],
+     "cena": "Execução.",
+     "pergunta": "Como acompanhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Comunicar o progresso e ajustar com a equipe.",
+       "c": "A confiança volta.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Prometer sem acompanhar.",
+       "c": "Descrédito.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Só reportar ao fim do ano.",
+       "c": "A equipe esquece a pesquisa.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Há melhora.",
+      "Há estagnação.",
+      "Há melhora parcial."
+     ],
+     "cena": "Nova medição.",
+     "pergunta": "Como medir o efeito?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Não medir.",
+       "c": "Sem aprendizado.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fazer uma pulsação curta e comparar com a pesquisa anterior.",
+       "c": "O efeito é medido e comunicado.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Esperar a próxima pesquisa anual.",
+       "c": "Demora.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você transformou dados em ação com escuta e acompanhamento.",
+    "medio": "Você agiu, mas faltou constância.",
+    "baixo": "A pesquisa não virou ação; reveja devolutiva e plano."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "RH-10",
+   "titulo": "A promoção contestada",
+   "tema": "Justiça e critérios",
+   "visual": "Balança luminosa que oscila entre dois perfis; critérios flutuando como esferas que se encaixam.",
+   "introducao": "Uma promoção foi concedida a um colaborador e outro, mais antigo, contesta. O gestor diz que decidiu por mérito.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "A contestação.",
+     "pergunta": "Como receber?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ouvir o colaborador, agradecer pela abertura e explicar que irá analisar os critérios.",
+       "c": "Ele se sente respeitado.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Dizer que a decisão é definitiva.",
+       "c": "Ele se sente ignorado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Prometer reverter.",
+       "c": "Promessa que não pode cumprir.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Você levanta os critérios.",
+      "Você pede ao gestor justificativas.",
+      "Você analisa o histórico."
+     ],
+     "cena": "Critérios.",
+     "pergunta": "O que verificar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Somente o tempo de casa.",
+       "c": "Ignora o mérito.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Se o gestor tem boa relação com o promovido.",
+       "c": "Foco errado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Se havia critérios claros, avaliações e consistência com casos semelhantes.",
+       "c": "A análise é objetiva.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Há inconsistências.",
+      "Os critérios eram vagos.",
+      "Os critérios eram claros e foram seguidos."
+     ],
+     "cena": "Resultado da análise.",
+     "pergunta": "Como devolver ao colaborador?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Explicar os critérios, mostrar pontos de desenvolvimento e um plano de crescimento.",
+       "c": "Ele entende e se engaja.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Dar resposta genérica.",
+       "c": "Ele continua insatisfeito.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Comparar os dois colaboradores.",
+       "c": "Cria rivalidade.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Ele aceita o plano.",
+      "Ele fica ressentido.",
+      "Ele pede apoio."
+     ],
+     "cena": "Plano de crescimento.",
+     "pergunta": "Como estruturar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Definir metas, treinamentos e revisão com o gestor.",
+       "c": "O caminho fica claro.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Não oferecer nada.",
+       "c": "A motivação cai.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Prometer promoção futura.",
+       "c": "Cria expectativa irreal.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O clima se acalma.",
+      "Há dúvidas gerais.",
+      "Há dúvidas na equipe."
+     ],
+     "cena": "Processo.",
+     "pergunta": "O que melhorar na empresa?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Deixar cada gestor decidir.",
+       "c": "Inconsistência.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Publicar critérios de promoção e padronizar o processo de decisão.",
+       "c": "Futuros casos serão mais transparentes.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Manter o processo opaco.",
+       "c": "Os conflitos se repetem.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você tratou a contestação com escuta, critérios e transparência.",
+    "medio": "Você tratou o caso, mas faltou melhorar o processo.",
+    "baixo": "A contestação foi ignorada; reveja critérios e comunicação."
+   },
+   "publico": "RH",
+   "publico_descricao": "Recursos Humanos"
+  },
+  {
+   "id": "SUP-01",
+   "titulo": "Madrugada sem gelo",
+   "tema": "Decisão sob pressão",
+   "visual": "Corredor hospitalar noturno, luz azul-fria que vira âmbar com o alerta; câmera lenta aproximando-se do painel do chiller; HUD com temperatura subindo.",
+   "introducao": "São 3h12. O chiller que atende a UTI e o centro cirúrgico dispara alarme de alta temperatura. Você é o supervisor de plantão e a equipe tem apenas dois técnicos.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Painel piscando em vermelho.",
+     "pergunta": "Qual é sua primeira ação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Acionar o protocolo: avisar a enfermagem da UTI e a gerência, e só então enviar um técnico.",
+       "c": "A UTI se prepara e a gerência acompanha. O diagnóstico começa 6 minutos depois.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Reiniciar o equipamento remotamente para ver se normaliza.",
+       "c": "O chiller reinicia, mas a causa continua escondida e o alarme volta.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ir direto à casa de máquinas para diagnosticar sozinho.",
+       "c": "Você ganha informação, mas ninguém sabe onde você está nem o que acontece.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Com a UTI avisada, o técnico chega e encontra o compressor em falha.",
+      "O equipamento volta a alarmar e a temperatura sobe mais rápido.",
+      "Sozinho na casa de máquinas, você percebe que o rádio está sem sinal."
+     ],
+     "cena": "Compressor aquecendo.",
+     "pergunta": "O que fazer com a carga térmica?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Desligar o chiller principal sem avisar para proteger o equipamento.",
+       "c": "O equipamento se salva, mas áreas ficam sem climatização de surpresa.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Manter tudo ligado e torcer para estabilizar.",
+       "c": "A temperatura cruza o limite crítico.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir à coordenação clínica a redução de carga e acionar o chiller reserva.",
+       "c": "A carga cai, o reserva assume parcialmente e o risco diminui.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A equipe espera sua orientação para o próximo passo.",
+      "A gerência pergunta o prazo de normalização.",
+      "Sem aviso prévio, a enfermagem liga reclamando do calor."
+     ],
+     "cena": "Telefone tocando.",
+     "pergunta": "Como comunicar a situação?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dar estimativa fechada de 30 minutos para tranquilizar.",
+       "c": "Se atrasar, a confiança cai.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Informar apenas que está em andamento.",
+       "c": "A informação vaga gera ansiedade e novas ligações.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Informar fato, ação em curso, próxima atualização em 15 minutos.",
+       "c": "As áreas se organizam e as ligações diminuem.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A estimativa vaga trouxe pressão extra e a peça está em outro prédio.",
+      "Com o reserva ativo, falta uma peça para consertar o principal.",
+      "Com a comunicação organizada, a equipe se concentra na peça."
+     ],
+     "cena": "Almoxarifado fechado.",
+     "pergunta": "Como conseguir a peça?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Esperar o horário de abertura.",
+       "c": "O reserva opera no limite por horas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Acionar o contato de emergência do almoxarifado e registrar a retirada.",
+       "c": "A peça chega em 20 minutos com registro.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Arrombar o acesso e retirar a peça.",
+       "c": "A peça vem rápido, mas surge um incidente de segurança.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O dia amanhece e é hora da passagem de plantão.",
+      "O chiller volta, e todos aguardam seu parecer.",
+      "O sistema estabiliza, porém sem registro do que aconteceu."
+     ],
+     "cena": "Amanhecer e relatório pendente.",
+     "pergunta": "Como encerrar o evento?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Registrar a ocorrência com linha do tempo, causa e ações preventivas, e passar ao turno.",
+       "c": "O turno seguinte assume informado e a causa raiz é tratada.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Considerar resolvido e ir descansar.",
+       "c": "Sem registro, não há aprendizado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Contar de boca ao colega do turno.",
+       "c": "Detalhes se perdem e o problema volta na semana seguinte.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você conduziu a crise com protocolo, comunicação e registro.",
+    "medio": "Você acertou nos pontos críticos, mas deixou lacunas de comunicação ou registro.",
+    "baixo": "A crise foi contida pelo risco e pela sorte; vale revisar protocolo e comunicação."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-02",
+   "titulo": "O técnico que dispensa o EPI",
+   "tema": "Cultura de segurança",
+   "visual": "Oficina em tons de laranja industrial; luzes de alerta que acendem no capacete; close em mãos sem luva.",
+   "introducao": "Marcos, técnico veterano e respeitado, trabalha em quadro elétrico sem luva isolante e diz que sempre fez assim. Dois técnicos novos observam.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Marcos em frente ao quadro.",
+     "pergunta": "Qual é sua reação imediata?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Chamá-lo na frente de todos para dar exemplo.",
+       "c": "Ele se sente exposto e a equipe fica tensa.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Interromper o serviço agora, de forma respeitosa, e exigir o EPI.",
+       "c": "Marcos resmunga, mas coloca. Os novos veem o padrão.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Deixar passar, pois ele tem experiência.",
+       "c": "Os novos concluem que a regra é opcional.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Marcos se fecha e evita você pelo resto do turno.",
+      "Com o EPI colocado, Marcos pede para falar com você depois.",
+      "O serviço termina sem incidente, mas o assunto ficou no ar."
+     ],
+     "cena": "Intervalo, conversa a sós.",
+     "pergunta": "Como abordar o assunto?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Repetir a norma e avisar sobre advertência.",
+       "c": "Ele concorda por obrigação, sem mudar a atitude.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fazer piada para aliviar.",
+       "c": "O clima melhora, mas o problema segue.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Perguntar por que ele resiste ao EPI e ouvir antes de orientar.",
+       "c": "Ele revela que a luva disponível é grande demais e atrapalha.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Marcos cumpre, mas a contragosto.",
+      "Nada mudou e há outro serviço marcado.",
+      "A luva inadequada é a raiz."
+     ],
+     "cena": "Pedido de compra parado.",
+     "pergunta": "O que fazer a respeito do EPI?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Comprar por conta própria sem passar pelo processo.",
+       "c": "Resolve rápido, mas gera problema de conformidade.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Solicitar teste de tamanhos e registrar a necessidade no SESMT.",
+       "c": "Em dias há luvas adequadas para toda a equipe.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Pedir que improvisem até a compra normal.",
+       "c": "Improviso aumenta o risco.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A equipe vê que a segurança é levada a sério.",
+      "Com as luvas chegando, os novos pedem orientação.",
+      "Sem solução, a equipe duvida da liderança."
+     ],
+     "cena": "Reunião rápida de início de turno.",
+     "pergunta": "Como reforçar a cultura de segurança?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fazer um sermão geral sobre regras.",
+       "c": "Todos ouvem, poucos mudam.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Enviar um e-mail e dar por encerrado.",
+       "c": "Ninguém lê.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir que Marcos mostre aos novos o procedimento correto.",
+       "c": "O veterano vira referência positiva.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A mensagem não chegou.",
+      "Uma semana depois, você faz uma ronda.",
+      "Marcos assume o papel de mentor."
+     ],
+     "cena": "Ronda de verificação.",
+     "pergunta": "Como acompanhar a mudança?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Só verificar se houver acidente.",
+       "c": "A atenção cai e a prática volta ao antigo.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fazer rondas periódicas, reconhecer quem cumpre e corrigir na hora quem não cumpre.",
+       "c": "O hábito se consolida.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Delegar a fiscalização a um colega sem orientação.",
+       "c": "A cobrança fica inconsistente.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você corrigiu sem humilhar, ouviu a causa e transformou resistência em exemplo.",
+    "medio": "Você agiu em parte; reveja como equilibrar firmeza e escuta.",
+    "baixo": "A segurança dependeu da sorte; reveja como conduzir correções."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-03",
+   "titulo": "A terceirizada que atrasa",
+   "tema": "Gestão de fornecedores",
+   "visual": "Linha do tempo de um cronograma em cascata, barras que se deslocam e escorregam; fundo azul-petróleo.",
+   "introducao": "A empresa terceirizada de manutenção de ar-condicionado atrasou três preventivas e justifica falta de pessoal. A auditoria é na semana que vem.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Relatório de atrasos.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ameaçar rescisão de contrato imediatamente.",
+       "c": "A relação azeda e o atraso piora.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Fazer o serviço internamente sem avisar ninguém.",
+       "c": "Resolve parte, mas o contrato fica sem controle.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ligar para o responsável, apresentar os dados e pedir um plano com datas.",
+       "c": "Ele reconhece o problema e promete um plano.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "A terceirizada se defende e culpa a falta de acesso.",
+      "Você assume a tarefa e fica sobrecarregado.",
+      "O plano chega, mas com datas vagas."
+     ],
+     "cena": "Plano com datas imprecisas.",
+     "pergunta": "O que exigir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Aceitar o plano como está.",
+       "c": "Os prazos escorregam novamente.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Cronograma com dias, equipe e responsável, validado por e-mail.",
+       "c": "As datas ficam rastreáveis.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Rejeitar tudo e exigir multa.",
+       "c": "O processo trava.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Sem clareza, a equipe interna não sabe quando liberar áreas.",
+      "Com o cronograma, surgem dois conflitos de acesso à área crítica.",
+      "As áreas estão prontas para receber a terceirizada."
+     ],
+     "cena": "Conflito de agenda com a UTI.",
+     "pergunta": "Como resolver o acesso?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Adiar tudo para depois da auditoria.",
+       "c": "Você chega à auditoria sem as preventivas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Alinhar janelas com a área clínica antecipadamente.",
+       "c": "O acesso é liberado sem surpresas.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Liberar o acesso sem consultar ninguém.",
+       "c": "A área clínica reclama.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Nada foi executado hoje.",
+      "A primeira preventiva foi feita no prazo.",
+      "Uma preventiva foi feita, mas sem checklist preenchido."
+     ],
+     "cena": "Evidências da execução.",
+     "pergunta": "O que fazer com os registros?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Preencher o checklist você mesmo.",
+       "c": "Cria-se um risco de integridade dos registros.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Conferir checklist, fotos e assinatura antes de aceitar o serviço.",
+       "c": "O dossiê da auditoria fica completo.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Aceitar o serviço pela palavra da empresa.",
+       "c": "A auditoria encontra lacunas.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A situação é crítica a dois dias da auditoria.",
+      "O dossiê está completo.",
+      "Há lacunas pontuais para explicar."
+     ],
+     "cena": "Véspera da auditoria.",
+     "pergunta": "Como se apresentar à auditoria?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Mostrar o histórico com transparência e o plano de correção em andamento.",
+       "c": "O auditor reconhece a gestão ativa.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Esconder os atrasos.",
+       "c": "A omissão é descoberta e piora a nota.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Culpar a terceirizada.",
+       "c": "O auditor cobra a sua gestão do contrato.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você gerenciou o fornecedor com dados, prazos e transparência.",
+    "medio": "Você controlou parte do risco; reveja formalização e acompanhamento.",
+    "baixo": "O contrato ficou sem gestão; reveja como cobrar com evidências."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-04",
+   "titulo": "Passagem de plantão em conflito",
+   "tema": "Comunicação entre turnos",
+   "visual": "Dois turnos em lados opostos de um relógio dividido, dia claro e noite escura; um bastão luminoso passa de mãos.",
+   "introducao": "O turno da noite acusa o da manhã de deixar pendências sem aviso. O da manhã diz que ninguém avisou nada. Os dois procuram você.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Dois líderes de turno discutindo.",
+     "pergunta": "Como começar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que resolvam entre si.",
+       "c": "A discussão esquenta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Dar razão ao que falar mais alto.",
+       "c": "O outro se sente injustiçado.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Ouvir cada lado separadamente e levantar os fatos.",
+       "c": "Cada um se sente ouvido e os fatos aparecem.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O problema parece só de comunicação.",
+      "O conflito virou pessoal.",
+      "Os fatos mostram falhas de ambos os lados."
+     ],
+     "cena": "Pendências sem dono.",
+     "pergunta": "Qual solução estrutural propor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Padronizar a passagem de plantão com modelo escrito e confirmação.",
+       "c": "Todos sabem o que foi passado e recebido.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Aplicar advertência a ambos.",
+       "c": "O clima piora sem resolver o fluxo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Pedir mais atenção.",
+       "c": "O problema se repete.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O modelo é bem aceito.",
+      "A equipe vê o modelo como burocracia.",
+      "Os líderes aguardam o início."
+     ],
+     "cena": "Lançamento do modelo.",
+     "pergunta": "Como implantar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Deixar opcional.",
+       "c": "Metade usa, metade ignora.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Impor sem explicar.",
+       "c": "Cumprem por obrigação e com falhas.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Explicar o porquê, testar por duas semanas e coletar feedback.",
+       "c": "A adesão é alta.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O novo fluxo está rodando.",
+      "Há resistência e preenchimento vago.",
+      "Na primeira semana o modelo funciona, mas uma pendência crítica passa batida."
+     ],
+     "cena": "Uma OS crítica esquecida.",
+     "pergunta": "Como reagir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Culpar quem preencheu.",
+       "c": "As pessoas passam a esconder falhas.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Tratar como falha de processo, ajustar o modelo e reforçar o campo de pendências críticas.",
+       "c": "O modelo melhora.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Abandonar o modelo.",
+       "c": "Volta o caos anterior.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A confiança entre turnos ainda é frágil.",
+      "O modelo amadureceu.",
+      "Os dois turnos agora colaboram."
+     ],
+     "cena": "Fechamento do mês.",
+     "pergunta": "Como consolidar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Premiar só um turno.",
+       "c": "Reabre a rivalidade.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Seguir sem comentar.",
+       "c": "O ganho passa despercebido.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reunir os dois turnos, mostrar resultados e reconhecer as melhorias.",
+       "c": "A integração se consolida.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você resolveu o conflito na raiz, com processo e escuta.",
+    "medio": "Você acalmou o conflito, mas parte da causa ficou.",
+    "baixo": "O conflito foi tratado como briga pessoal; reveja o foco em processo."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-05",
+   "titulo": "Preventiva ou corretiva?",
+   "tema": "Priorização",
+   "visual": "Quadro Kanban em camadas 3D com cartões que sobem e descem; cores por urgência.",
+   "introducao": "Chegam 14 ordens de serviço em uma manhã, entre corretivas urgentes, preventivas vencendo e pedidos de diretoria. A equipe tem quatro técnicos.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Fila de OS.",
+     "pergunta": "Como priorizar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Classificar por risco ao paciente e à operação, depois por prazo.",
+       "c": "A fila ganha lógica clara.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Atender por ordem de chegada.",
+       "c": "Uma OS crítica espera atrás de uma trivial.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Atender quem mais pressiona.",
+       "c": "Os mais barulhentos passam na frente.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Há duas OS críticas e uma equipe só.",
+      "A ordem de chegada trouxe uma crítica em atraso.",
+      "O diretor liga pedindo prioridade ao seu pedido."
+     ],
+     "cena": "Pedido de diretoria.",
+     "pergunta": "Como tratar o pedido do diretor?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Passar na frente sem avaliar.",
+       "c": "Uma crítica fica pendente.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Explicar os critérios, mostrar a fila e propor um prazo realista.",
+       "c": "O diretor entende e aceita.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Negar sem justificativa.",
+       "c": "O relacionamento se desgasta.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A fila está desorganizada.",
+      "O diretor aceitou o prazo.",
+      "Você tem mais OS do que pessoas."
+     ],
+     "cena": "Equipe no limite.",
+     "pergunta": "Como alocar a equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Distribuir por competência e pedir apoio externo para o excedente.",
+       "c": "A capacidade se ajusta à demanda.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Pedir hora extra a todos.",
+       "c": "O cansaço aumenta o risco.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reduzir a qualidade para entregar tudo.",
+       "c": "Retrabalho nos dias seguintes.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Com apoio, a fila anda.",
+      "O cansaço gera um erro de execução.",
+      "A equipe mantém o ritmo."
+     ],
+     "cena": "Imprevisto no meio do dia.",
+     "pergunta": "Surge uma nova emergência. E agora?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ignorar a nova emergência.",
+       "c": "O risco cresce.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Parar tudo para atender só a emergência.",
+       "c": "As demais ficam sem comunicação.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reavaliar a fila e comunicar o impacto aos solicitantes afetados.",
+       "c": "Todos entendem a mudança.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O dia termina com atrasos e reclamações.",
+      "O dia termina com pendências claras.",
+      "O dia termina com a fila sob controle."
+     ],
+     "cena": "Fim do expediente.",
+     "pergunta": "O que fazer ao final do dia?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ficar até tarde resolvendo sozinho.",
+       "c": "Exaustão e pontos cegos.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Registrar o que foi feito e deixar a fila ajustada para o dia seguinte.",
+       "c": "O dia seguinte começa organizado.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Ir embora e ver amanhã.",
+       "c": "O dia seguinte começa no escuro.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você priorizou por risco e comunicou com clareza.",
+    "medio": "Você organizou parte da demanda; reveja critérios e comunicação.",
+    "baixo": "A fila foi guiada por pressão; reveja critérios objetivos."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-06",
+   "titulo": "Auditoria sem aviso",
+   "tema": "Conformidade e transparência",
+   "visual": "Prancheta luminosa varrendo a sala como um scanner; documentos flutuando em camadas; tons de verde e cinza.",
+   "introducao": "Um auditor chega sem aviso e pede os registros das últimas manutenções preventivas e laudos de segurança.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Auditor na porta.",
+     "pergunta": "Como recebê-lo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que volte outro dia.",
+       "c": "Isso gera desconfiança.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir tempo para organizar tudo antes.",
+       "c": "Parece que você esconde algo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Recebê-lo com cordialidade, acompanhar e apresentar o escopo.",
+       "c": "A auditoria começa em bom clima.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ele estranha a pressa e pede os mais antigos.",
+      "Ele acompanha você até o arquivo.",
+      "O auditor pede os laudos."
+     ],
+     "cena": "Arquivo com lacunas.",
+     "pergunta": "Dois laudos estão faltando. O que fazer?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dizer que o sistema perdeu.",
+       "c": "A justificativa não se sustenta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Informar a lacuna, explicar o contexto e propor prazo para regularizar.",
+       "c": "O auditor registra como oportunidade de melhoria.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Tentar reconstruir os laudos.",
+       "c": "Isso é fraude documental.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "O auditor pede uma visita à área técnica.",
+      "Houve boa recepção da transparência.",
+      "O auditor ficou mais rígido."
+     ],
+     "cena": "Visita à área técnica.",
+     "pergunta": "Ele encontra um extintor vencido. E agora?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Dizer que não é sua área.",
+       "c": "A responsabilidade volta para você.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Reconhecer, abrir ação corretiva imediata e anotar a troca.",
+       "c": "A ação é registrada e acompanhada.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Trocar às pressas o lacre sem trocar o equipamento.",
+       "c": "A adulteração agrava a situação.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A equipe observa de longe.",
+      "O auditor valorizou a ação.",
+      "Há tensão no ambiente."
+     ],
+     "cena": "Equipe nervosa.",
+     "pergunta": "Como lidar com sua equipe durante a auditoria?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que combinem uma versão.",
+       "c": "As respostas se contradizem.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Orientar a responder com a verdade e apenas o que sabem.",
+       "c": "As respostas ficam consistentes.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Afastar a equipe.",
+       "c": "O auditor estranha a ausência.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "Termina com não conformidades graves.",
+      "A auditoria termina com recomendações.",
+      "Termina com observações simples."
+     ],
+     "cena": "Reunião de encerramento.",
+     "pergunta": "Qual será sua postura final?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Contestar cada ponto.",
+       "c": "O relacionamento fica difícil.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Aceitar sem discutir prazos.",
+       "c": "Você se compromete com prazos irreais.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Assumir o plano de ação com prazos e responsáveis.",
+       "c": "A auditoria se transforma em melhoria.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você transformou a auditoria em oportunidade com transparência.",
+    "medio": "Você lidou bem em parte; reveja a postura diante das falhas.",
+    "baixo": "A defensiva atrapalhou; reveja transparência e integridade."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-07",
+   "titulo": "A peça que não chega",
+   "tema": "Gestão de recursos e compras",
+   "visual": "Mapa logístico com rota pontilhada que se interrompe; caminhão em animação travando em um ponto.",
+   "introducao": "Uma bomba de água essencial quebrou e a peça de reposição tem prazo de 20 dias. A área solicitante precisa do equipamento em 5.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Orçamento chegando.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Aguardar os 20 dias.",
+       "c": "A operação para.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Comprar o mais caro por urgência.",
+       "c": "O orçamento estoura.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Avaliar alternativas (peça equivalente, reparo, locação) e levantar risco de cada uma.",
+       "c": "Surgem três caminhos viáveis.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Sem alternativas, só resta a espera.",
+      "A compra emergencial vai exigir aprovação.",
+      "Você tem três opções."
+     ],
+     "cena": "Locação versus reparo.",
+     "pergunta": "Qual opção levar à decisão?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Pedir que a área opere com restrição sem estudo.",
+       "c": "Gera risco sem controle.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Locação temporária enquanto a peça original chega.",
+       "c": "A operação continua e o custo é conhecido.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Reparo improvisado sem garantia.",
+       "c": "O reparo cede em dias.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "A aprovação depende do gestor.",
+      "A locação foi aprovada em princípio.",
+      "Falta justificar o gasto."
+     ],
+     "cena": "Pedido de aprovação.",
+     "pergunta": "Como justificar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Contratar antes da aprovação.",
+       "c": "Gera problema de compliance.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Encaminhar um e-mail longo e confuso.",
+       "c": "A aprovação demora.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Apresentar custo, risco de não agir e prazo, em uma página objetiva.",
+       "c": "A aprovação sai no mesmo dia.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "O equipamento está em operação.",
+      "A aprovação atrasa.",
+      "A locação chega."
+     ],
+     "cena": "Instalação do equipamento locado.",
+     "pergunta": "Como garantir uma instalação segura?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Liberar logo para ganhar tempo.",
+       "c": "Uma falha de conexão para tudo.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Seguir o checklist, testar e registrar antes de liberar.",
+       "c": "A operação segue sem problema.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Delegar sem acompanhar.",
+       "c": "Erros passam despercebidos.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "A peça chega com atraso.",
+      "A peça original chega.",
+      "A peça está a caminho."
+     ],
+     "cena": "Troca definitiva.",
+     "pergunta": "Como finalizar o ciclo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Trocar durante o pico.",
+       "c": "Parada não programada.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Manter a locação para sempre.",
+       "c": "O custo cresce sem controle.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Planejar a troca fora do horário de pico, devolver a locação e registrar o aprendizado.",
+       "c": "Fecha-se o ciclo com lições para o estoque mínimo.",
+       "a": true
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você buscou alternativas, justificou com dados e fechou o ciclo.",
+    "medio": "Você resolveu a urgência, mas deixou lacunas de processo.",
+    "baixo": "A decisão foi reativa; reveja alternativas e justificativas."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-08",
+   "titulo": "Feedback ao veterano",
+   "tema": "Feedback e liderança",
+   "visual": "Duas cadeiras sob um holofote suave; balões de conversa translúcidos que se encaixam ou se afastam conforme as falas.",
+   "introducao": "Helena, técnica com 15 anos de casa, vem entregando relatórios incompletos e se irritando com cobranças. Você precisa conversar.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Sala de reunião.",
+     "pergunta": "Como abrir a conversa?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Falar de forma vaga para não magoar.",
+       "c": "Ela não entende o problema.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Citar fatos observáveis, com exemplos, e perguntar a visão dela.",
+       "c": "Ela se sente respeitada e fala.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Dizer que ela anda desleixada.",
+       "c": "Ela se defende e fecha o diálogo.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Ela concorda, mas não vê o que mudar.",
+      "Ela revela estar sobrecarregada com tarefas administrativas.",
+      "Ela rebate e cita o histórico dela."
+     ],
+     "cena": "A causa aparece.",
+     "pergunta": "Como seguir?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Insistir que ela deveria dar conta.",
+       "c": "A tensão aumenta.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Investigar a causa, redistribuir o que for possível e combinar metas claras.",
+       "c": "O plano é construído em conjunto.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Dizer que todos estão sobrecarregados.",
+       "c": "Ela se sente desvalorizada.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "As metas ficaram abertas.",
+      "Há um plano combinado.",
+      "Há desconfiança no ar."
+     ],
+     "cena": "Acordo informal.",
+     "pergunta": "Como firmar o combinado?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Confiar na memória.",
+       "c": "Surgem divergências.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Enviar uma advertência.",
+       "c": "A relação azeda.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Registrar por escrito o que foi combinado e a data de revisão.",
+       "c": "Ambos sabem o que esperar.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Passadas duas semanas há pouca mudança.",
+      "Na revisão, ela traz novos obstáculos.",
+      "Passadas duas semanas há melhora."
+     ],
+     "cena": "Revisão em duas semanas.",
+     "pergunta": "Como conduzir a revisão?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Destacar só as falhas.",
+       "c": "A motivação cai.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pular a revisão.",
+       "c": "O assunto se perde.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reconhecer avanços, tratar pendências e ajustar apoio.",
+       "c": "A motivação se mantém.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O desempenho segue instável.",
+      "A equipe nota a mudança.",
+      "O desempenho se estabiliza."
+     ],
+     "cena": "Fechamento do ciclo.",
+     "pergunta": "Qual é o próximo passo?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Encerrar o assunto sem mais conversa.",
+       "c": "O progresso se perde.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Definir acompanhamento contínuo e reconhecer publicamente o que melhorou.",
+       "c": "Ela se torna referência.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Expor os erros dela à equipe.",
+       "c": "Quebra de confiança.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você deu feedback com fatos, escuta e acompanhamento.",
+    "medio": "Você conduziu em parte; reveja especificidade e acompanhamento.",
+    "baixo": "O feedback gerou defesa; reveja como abordar e acompanhar."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-09",
+   "titulo": "Quase aconteceu",
+   "tema": "Near miss e aprendizado",
+   "visual": "Câmera lenta de uma chave que escorrega e para a centímetros de um painel; desenho de linha do tempo reconstruindo o evento.",
+   "introducao": "Um técnico quase foi atingido por uma peça solta durante manutenção em altura. Ninguém se feriu. Ele pede que você não registre para evitar problemas.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Técnico ainda trêmulo.",
+     "pergunta": "Qual sua primeira atitude?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Garantir que ele está bem e isolar a área antes de qualquer conversa.",
+       "c": "Todos ficam em segurança.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Mandar voltar ao trabalho imediatamente.",
+       "c": "Ele continua abalado e inseguro.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Fazer piada para aliviar.",
+       "c": "Ele se sente desvalorizado.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "Com a área isolada, ele repete o pedido de não registrar.",
+      "Ele se sente pressionado e insiste.",
+      "Ele fica calado."
+     ],
+     "cena": "Pedido de silêncio.",
+     "pergunta": "O que responder?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Ameaçar punição se ele insistir.",
+       "c": "Ele deixa de relatar no futuro.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Concordar em não registrar.",
+       "c": "O risco permanece escondido.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Explicar que o registro protege ele e os colegas, e que não é punição.",
+       "c": "Ele aceita registrar.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Boatos começam a circular.",
+      "Sem registro, um colega pergunta o que aconteceu.",
+      "O registro foi feito."
+     ],
+     "cena": "Investigação.",
+     "pergunta": "Como investigar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Arquivar sem investigar.",
+       "c": "O risco se repete.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Levantar fatos e causas com a equipe, sem buscar culpados.",
+       "c": "Surge a causa: falta de trava no equipamento.",
+       "a": true
+      },
+      {
+       "id": "C",
+       "t": "Buscar o culpado.",
+       "c": "Todos se calam.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "A causa envolve procedimento.",
+      "A causa está clara.",
+      "A causa é nebulosa."
+     ],
+     "cena": "Plano de ação.",
+     "pergunta": "Qual ação tomar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Corrigir a causa (trava, procedimento) e treinar a equipe.",
+       "c": "A prevenção é efetiva.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Apenas orientar verbalmente.",
+       "c": "Nada muda de fato.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Proibir o serviço em altura.",
+       "c": "Para a manutenção necessária.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "As correções foram aplicadas.",
+      "Há resistência da equipe.",
+      "A equipe pede mais clareza."
+     ],
+     "cena": "Compartilhando o aprendizado.",
+     "pergunta": "Como compartilhar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Apresentar o caso sem expor ninguém e reforçar a importância de relatar.",
+       "c": "A cultura de relato cresce.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Expor o técnico para dar exemplo.",
+       "c": "Ninguém mais relata.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Não comentar.",
+       "c": "O aprendizado se perde.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você protegeu as pessoas e construiu cultura de relato.",
+    "medio": "Você cuidou do risco, mas deixou lacunas na cultura de relato.",
+    "baixo": "O evento ficou invisível; reveja como tratar near miss."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  },
+  {
+   "id": "SUP-10",
+   "titulo": "Feriado com baixa",
+   "tema": "Escala e ausências",
+   "visual": "Calendário com dias acendendo e apagando; avatares em um painel de escala que trocam de lugar com animação suave.",
+   "introducao": "No feriado prolongado, três técnicos faltam por atestado e a cobertura mínima corre risco. A operação precisa seguir.",
+   "perguntas": [
+    {
+     "n": 1,
+     "cena": "Escala furada.",
+     "pergunta": "O que fazer primeiro?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Levantar a cobertura mínima necessária e quem está disponível dentro das regras.",
+       "c": "O tamanho do buraco fica claro.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Assumir tudo você mesmo.",
+       "c": "Você vira gargalo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Convocar quem aparecer primeiro.",
+       "c": "A distribuição fica injusta.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ponte": [
+      "O buraco é de dois turnos.",
+      "Você tem poucos disponíveis.",
+      "Alguns ficam sobrecarregados."
+     ],
+     "cena": "Convocação.",
+     "pergunta": "Como convocar?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Impor escala sem consulta.",
+       "c": "Reclamações e risco trabalhista.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Pedir favor pessoal sem registro.",
+       "c": "Cria-se um passivo.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Convidar voluntários com compensação clara e respeitar limites legais.",
+       "c": "Dois aceitam e o clima se mantém.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "ponte": [
+      "Sem acordo, continua faltando.",
+      "A cobertura quase fecha.",
+      "Com voluntários, falta um turno."
+     ],
+     "cena": "Turno descoberto.",
+     "pergunta": "Como cobrir o resto?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fazer o mesmo plano ignorando o resto.",
+       "c": "Serviços importantes ficam esquecidos.",
+       "a": false
+      },
+      {
+       "id": "B",
+       "t": "Deixar o turno vazio.",
+       "c": "Um alarme fica sem resposta.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Priorizar serviços críticos, reprogramar os não essenciais e comunicar as áreas.",
+       "c": "A operação segue com risco controlado.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "ponte": [
+      "Há cansaço acumulado.",
+      "Há reclamações pontuais.",
+      "O feriado corre bem."
+     ],
+     "cena": "Meio do feriado.",
+     "pergunta": "Como cuidar da equipe?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Acompanhar o cansaço, ajustar pausas e agradecer pelo esforço.",
+       "c": "A equipe se sente reconhecida.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Ignorar para não perder o ritmo.",
+       "c": "Cresce o risco de erro.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Cobrar mais produtividade.",
+       "c": "A tensão aumenta.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ponte": [
+      "O feriado termina.",
+      "Houve pontos de atenção.",
+      "Foi superado com ajuda."
+     ],
+     "cena": "Pós-feriado.",
+     "pergunta": "O que fazer ao final?",
+     "alternativas": [
+      {
+       "id": "A",
+       "t": "Fechar o registro, compensar as horas e propor um plano de contingência para os próximos feriados.",
+       "c": "A próxima vez será mais fácil.",
+       "a": true
+      },
+      {
+       "id": "B",
+       "t": "Esquecer o assunto.",
+       "c": "O problema se repete.",
+       "a": false
+      },
+      {
+       "id": "C",
+       "t": "Reclamar das ausências em público.",
+       "c": "A confiança se desfaz.",
+       "a": false
+      }
+     ]
+    }
+   ],
+   "encerramento": {
+    "alto": "Você garantiu cobertura com justiça e cuidado com a equipe.",
+    "medio": "Você segurou a operação, mas deixou pontos de justiça e prevenção.",
+    "baixo": "A operação ficou à mercê do improviso; reveja planejamento de contingência."
+   },
+   "publico": "SUP",
+   "publico_descricao": "Supervisores de manutenção/administrativo"
+  }
+ ]
+}
