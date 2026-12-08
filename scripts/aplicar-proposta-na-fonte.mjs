@@ -17,7 +17,7 @@ const sobra = Object.keys(DIFICULDADE).filter((id) => !cenarios.some((c) => c.id
 if (sobra.length) throw new Error(`Dificuldade para cenário inexistente: ${sobra.join(", ")}`);
 writeFileSync(
   resolve(RAIZ, "docs/cenarios-lab-v2/cenarios_leadership.json"),
-  JSON.stringify({ versao: "1.1", total: cenarios.length, cenarios }, null, 2) + "\n",
+  JSON.stringify({ versao: "1.2", total: cenarios.length, cenarios }, null, 2) + "\n",
   "utf8"
 );
 console.log(`Fonte atualizada: ${cenarios.length} cenários.`);

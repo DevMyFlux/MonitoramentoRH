@@ -1,5 +1,5 @@
 {
-  "versao": "1.1",
+  "versao": "1.2",
   "total": 40,
   "cenarios": [
     {
@@ -17,7 +17,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Corrigir as datas no sistema para os alertas pararem de aparecer.",
+              "t": "Atualizar as datas do cadastro conforme o que os gestores disseram.",
               "c": "É uma fraude documental.",
               "a": false
             },
@@ -29,7 +29,7 @@
             },
             {
               "id": "C",
-              "t": "Esperar o próximo ciclo de revisão para tratar tudo de uma vez.",
+              "t": "Tratar todos os vencimentos juntos na próxima revisão, já agendada.",
               "c": "O risco cresce.",
               "a": false
             }
@@ -53,13 +53,13 @@
             },
             {
               "id": "B",
-              "t": "Afastar os vencidos da escala hoje, sem avisar gestores nem equipe.",
+              "t": "Afastar da escala quem está vencido, avisando só a saúde ocupacional.",
               "c": "Conflito e desinformação.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Liberar os vencidos por exceção até o exame ser reagendado.",
+              "t": "Manter os vencidos na escala até o exame, já marcado para a semana.",
               "c": "Risco de autuação.",
               "a": false
             }
@@ -83,7 +83,7 @@
             },
             {
               "id": "B",
-              "t": "Cobrar o colaborador pelo vencimento como se fosse falha dele.",
+              "t": "Lembrar que o prazo do exame é responsabilidade de cada colaborador.",
               "c": "Gera atrito.",
               "a": false
             },
@@ -119,7 +119,7 @@
             },
             {
               "id": "C",
-              "t": "Confiar na memória da equipe e conferir quando der tempo.",
+              "t": "Reforçar com a equipe a importância de lembrar dos prazos dos exames.",
               "c": "O problema volta.",
               "a": false
             }
@@ -143,13 +143,13 @@
             },
             {
               "id": "B",
-              "t": "Resolver tudo sem registro formal para ganhar tempo.",
+              "t": "Tratar por mensagens entre os gestores, sem abrir registro formal.",
               "c": "Sem prova.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Limpar o histórico antigo para o sistema ficar organizado.",
+              "t": "Reorganizar o histórico antigo apagando registros duplicados e vencidos.",
               "c": "Fraude.",
               "a": false
             }
@@ -827,13 +827,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Ignorar o pedido e esperar o fornecedor desistir de insistir.",
+              "t": "Responder que vai ver e deixar o pedido sem resposta por alguns dias.",
               "c": "Ele insiste.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Fazer o pagamento fora do fluxo para evitar desgaste com o fornecedor.",
+              "t": "Antecipar o pagamento só desta vez, pela urgência e pelo histórico dele.",
               "c": "Quebra de controle.",
               "a": false
             },
@@ -857,13 +857,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Ceder à pressão do fornecedor e liberar o pagamento hoje.",
+              "t": "Liberar o pagamento hoje, já que ele tem bom histórico.",
               "c": "Risco financeiro.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Resolver sozinho, sem envolver gestor nem a área responsável.",
+              "t": "Resolver com o financeiro, sem levar ao gestor.",
               "c": "Sem alçada.",
               "a": false
             },
@@ -887,7 +887,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Pagar agora e registrar depois, se alguém cobrar.",
+              "t": "Pagar agora e formalizar o pedido de urgência depois, com calma.",
               "c": "Sem rastro.",
               "a": false
             },
@@ -899,7 +899,7 @@
             },
             {
               "id": "C",
-              "t": "Negar o pedido sem oferecer alternativa.",
+              "t": "Negar o pedido, pois o fluxo não prevê nenhuma exceção.",
               "c": "Gera impasse.",
               "a": false
             }
@@ -917,13 +917,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Evitar o contato com o fornecedor até a situação esfriar.",
+              "t": "Deixar o fornecedor falar só com o financeiro até a situação esfriar.",
               "c": "Piora a relação.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Prometer favores futuros para compensar a demora no pagamento.",
+              "t": "Oferecer prioridade nas próximas compras para compensar a demora.",
               "c": "Risco ético.",
               "a": false
             },
@@ -953,7 +953,7 @@
             },
             {
               "id": "B",
-              "t": "Aceitar exceções informais combinadas caso a caso.",
+              "t": "Permitir que gestores autorizem urgências, caso a caso.",
               "c": "Fragiliza o controle.",
               "a": false
             },
@@ -1019,7 +1019,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Fazer as tarefas por eles até pegarem o jeito.",
+              "t": "Fazer todas as tarefas por eles, sem ensinar, para evitar reclamação.",
               "c": "Dependência.",
               "a": false
             },
@@ -1163,7 +1163,7 @@
             },
             {
               "id": "C",
-              "t": "Contar, porque é seu colega e vai guardar segredo.",
+              "t": "Contar em particular, pois ele pediu discretamente e é de confiança.",
               "c": "Quebra de confiança.",
               "a": false
             }
@@ -1193,7 +1193,7 @@
             },
             {
               "id": "C",
-              "t": "Criticar o colega por pedir um dado que não é dele.",
+              "t": "Dizer em tom firme que ele não deveria nem ter perguntado isso.",
               "c": "Atrito.",
               "a": false
             }
@@ -1247,13 +1247,13 @@
             },
             {
               "id": "B",
-              "t": "Expor o responsável diante da equipe para servir de exemplo.",
+              "t": "Citar o caso na reunião e dizer quem vazou, como exemplo.",
               "c": "Exposição indevida.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Tratar como piada para não criar clima pesado na equipe.",
+              "t": "Tocar no assunto de forma leve, sem formalidade, para não pesar o clima.",
               "c": "Banaliza.",
               "a": false
             }
@@ -1277,7 +1277,7 @@
             },
             {
               "id": "B",
-              "t": "Proibir o acesso de todos aos dados, inclusive de quem precisa.",
+              "t": "Restringir o acesso aos dados a uma única pessoa do setor.",
               "c": "Trava o trabalho.",
               "a": false
             },
@@ -1343,7 +1343,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Assumir todas as tarefas dele até ele se recuperar.",
+              "t": "Assumir todas as tarefas dele e trabalhar além do horário para compensar.",
               "c": "Você também se sobrecarrega.",
               "a": false
             },
@@ -1637,13 +1637,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Cortar 15% igual em cada área, sem separar o que é crítico.",
+              "t": "Aplicar o corte de 15% igual em cada área, por justiça.",
               "c": "Áreas críticas são prejudicadas.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Esperar uma semana para ver se a diretoria volta atrás.",
+              "t": "Aguardar uma semana por detalhes da diretoria.",
               "c": "O prazo escorre.",
               "a": false
             },
@@ -1667,7 +1667,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Decidir sozinho o que cortar e comunicar depois aos supervisores.",
+              "t": "Decidir rápido o que cortar e avisar os supervisores.",
               "c": "Perde-se a adesão.",
               "a": false
             },
@@ -1679,7 +1679,7 @@
             },
             {
               "id": "C",
-              "t": "Cortar da área com menos influência, que reclama menos.",
+              "t": "Cortar primeiro da área com menos peso na empresa.",
               "c": "Gera injustiça.",
               "a": false
             }
@@ -1703,13 +1703,13 @@
             },
             {
               "id": "B",
-              "t": "Cancelar um contrato essencial que pareça caro no papel.",
+              "t": "Cancelar o contrato mais caro do trimestre para fechar a conta logo.",
               "c": "Um serviço crítico para.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Adiar pagamentos indefinidamente até o orçamento voltar.",
+              "t": "Adiar parte dos pagamentos até o orçamento do próximo trimestre.",
               "c": "Multas e desgaste.",
               "a": false
             }
@@ -1733,13 +1733,13 @@
             },
             {
               "id": "B",
-              "t": "Evitar o assunto e esperar que a equipe perceba sozinha.",
+              "t": "Deixar o assunto para quando alguém perguntar sobre as mudanças.",
               "c": "A desconfiança aumenta.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Enviar um comunicado seco, só com os números do corte.",
+              "t": "Enviar um comunicado objetivo, apenas com os números do corte.",
               "c": "Cresce o boato.",
               "a": false
             }
@@ -1763,13 +1763,13 @@
             },
             {
               "id": "B",
-              "t": "Omitir os cortes que mais doeram para evitar questionamentos.",
+              "t": "Destacar os cortes sem prejuízo e deixar de lado os que mais doeram.",
               "c": "Os problemas surgirão depois.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Mostrar só o número final economizado, sem detalhar.",
+              "t": "Mostrar a economia total e deixar os detalhes para quem pedir.",
               "c": "Os riscos passam despercebidos.",
               "a": false
             }
@@ -2129,13 +2129,13 @@
             },
             {
               "id": "B",
-              "t": "Deixar a divergência para a reunião de fechamento.",
+              "t": "Levar a divergência à reunião e discutir lá.",
               "c": "O problema aparecerá em público.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Ajustar o saldo para fechar e ver depois.",
+              "t": "Lançar um ajuste temporário e investigar depois.",
               "c": "Isso mascara o problema.",
               "a": false
             }
@@ -2153,13 +2153,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Dizer que o erro vem do financeiro e pedir que resolvam.",
+              "t": "Pedir ao financeiro que explique a diferença do relatório deles.",
               "c": "Cria conflito sem provas.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Apagar o lançamento duvidoso para a conta voltar a bater.",
+              "t": "Cancelar o lançamento duvidoso para a conta voltar a bater.",
               "c": "Compromete a trilha de auditoria.",
               "a": false
             },
@@ -2189,13 +2189,13 @@
             },
             {
               "id": "B",
-              "t": "Corrigir direto no lançamento original, sem registrar a mudança.",
+              "t": "Corrigir no lançamento original, que é mais simples que um estorno.",
               "c": "Sem rastro, ressurgem dúvidas.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Acusar o responsável pelo lançamento na reunião de fechamento.",
+              "t": "Apontar na reunião quem fez o lançamento duplicado, por transparência.",
               "c": "Há injustiça possível.",
               "a": false
             }
@@ -2213,7 +2213,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Pedir mais atenção à equipe.",
+              "t": "Pedir cuidado à equipe nos lançamentos.",
               "c": "Nada muda.",
               "a": false
             },
@@ -2243,13 +2243,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Dizer à diretoria que o sistema falhou e não houve culpa nossa.",
+              "t": "Explicar à diretoria que a divergência veio de uma falha do sistema.",
               "c": "Perde credibilidade.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Omitir o problema, mostrando só o saldo já corrigido.",
+              "t": "Mostrar o saldo já corrigido, sem entrar no histórico da divergência.",
               "c": "A divergência retorna.",
               "a": false
             },
@@ -2519,7 +2519,7 @@
             },
             {
               "id": "C",
-              "t": "Deixar a equipe aprender na prática, errando e perguntando.",
+              "t": "Deixar a equipe se virar sozinha com o sistema, sem nenhum treinamento.",
               "c": "Erros de operação.",
               "a": false
             }
@@ -2549,7 +2549,7 @@
             },
             {
               "id": "C",
-              "t": "Voltar ao sistema antigo até a equipe se sentir segura.",
+              "t": "Voltar ao sistema antigo e desistir da mudança na primeira dificuldade.",
               "c": "Perde-se o investimento.",
               "a": false
             }
@@ -3101,7 +3101,7 @@
             },
             {
               "id": "B",
-              "t": "Evitar o assunto na esperança de que os dois se acertem.",
+              "t": "Dar um tempo para os ânimos esfriarem antes de agir.",
               "c": "O conflito cresce.",
               "a": false
             },
@@ -3125,7 +3125,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Má-fé de um dos dois, que quer prejudicar o outro.",
+              "t": "Um dos dois está tentando ganhar espaço e passando por cima do outro.",
               "c": "Sem provas, escalona.",
               "a": false
             },
@@ -3155,7 +3155,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Mandar uma ordem seca por mensagem, sem discutir o motivo.",
+              "t": "Definir você mesmo a regra e comunicar por mensagem aos dois.",
               "c": "Cumprem a contragosto.",
               "a": false
             },
@@ -3167,7 +3167,7 @@
             },
             {
               "id": "C",
-              "t": "Combinar de boca com os dois, sem deixar nada por escrito.",
+              "t": "Combinar a regra numa conversa com os dois e seguir em frente.",
               "c": "Dúvidas voltam.",
               "a": false
             }
@@ -3185,13 +3185,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Ignorar a quebra da regra, já que foi só desta vez.",
+              "t": "Relevar a quebra, já que o supervisor teve um bom motivo.",
               "c": "A regra morre.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Abrir exceção para o supervisor de quem você mais gosta.",
+              "t": "Abrir exceção para o supervisor com mais tempo de casa.",
               "c": "Quebra de confiança.",
               "a": false
             },
@@ -3215,7 +3215,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Dar por encerrado, já que os dois se cumprimentaram na reunião.",
+              "t": "Dar por encerrado, já que os dois voltaram a conversar normalmente.",
               "c": "A tensão volta.",
               "a": false
             },
@@ -3227,7 +3227,7 @@
             },
             {
               "id": "C",
-              "t": "Comparar os dois publicamente para estimular a melhoria.",
+              "t": "Mostrar à equipe os resultados dos dois supervisores lado a lado.",
               "c": "Rivalidade.",
               "a": false
             }
@@ -3653,7 +3653,7 @@
             },
             {
               "id": "C",
-              "t": "Conversar de forma livre, conforme o rumo de cada entrevista.",
+              "t": "Conversar de forma livre com cada candidato, sem roteiro nenhum.",
               "c": "Dificulta comparar.",
               "a": false
             }
@@ -3683,7 +3683,7 @@
             },
             {
               "id": "C",
-              "t": "Seguir só a opinião do gestor, que conhece melhor a vaga.",
+              "t": "Seguir só a opinião do gestor e ignorar os critérios definidos.",
               "c": "Ignora os critérios.",
               "a": false
             }
@@ -3905,7 +3905,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Prometer sigilo absoluto e não encaminhar o caso a ninguém.",
+              "t": "Garantir sigilo total e conduzir o assunto só entre vocês duas.",
               "c": "Você não pode prometer isso.",
               "a": false
             },
@@ -3917,7 +3917,7 @@
             },
             {
               "id": "C",
-              "t": "Minimizar o relato como um mal-entendido entre as duas partes.",
+              "t": "Sugerir que ela esclareça o mal-entendido direto com o superior.",
               "c": "Ela se sente desacreditada.",
               "a": false
             }
@@ -3935,13 +3935,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Confrontar o superior informalmente, antes de qualquer registro.",
+              "t": "Pedir ao superior, informalmente, que ajuste a conduta.",
               "c": "Compromete a apuração.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Guardar o assunto até haver novas queixas sobre o superior.",
+              "t": "Observar e agir só se surgirem novas queixas.",
               "c": "A situação pode se repetir.",
               "a": false
             },
@@ -3971,13 +3971,13 @@
             },
             {
               "id": "B",
-              "t": "Concluir pela versão que parecer mais convincente ao RH.",
+              "t": "Decidir pela versão mais consistente e coerente entre as duas.",
               "c": "A apuração perde validade.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Afastar a colaboradora do setor para evitar conflito no time.",
+              "t": "Transferir a colaboradora de setor para ela ficar mais confortável.",
               "c": "Possível retaliação.",
               "a": false
             }
@@ -4001,13 +4001,13 @@
             },
             {
               "id": "B",
-              "t": "Arquivar o caso sem dar retorno à colaboradora nem ao superior.",
+              "t": "Arquivar o caso e informar o encerramento apenas à chefia imediata.",
               "c": "Perde-se a confiança.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Expor o caso à empresa como exemplo para inibir novos casos.",
+              "t": "Divulgar o caso, sem nomes, a toda a empresa como lição para todos.",
               "c": "Viola a confidencialidade.",
               "a": false
             }
@@ -4025,13 +4025,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Encerrar o assunto depois da medida, sem novo acompanhamento.",
+              "t": "Considerar o assunto encerrado após a medida ao superior.",
               "c": "Sem prevenção.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Retirar o assunto da pauta para o time voltar ao normal.",
+              "t": "Evitar novas conversas sobre o tema para voltar à rotina.",
               "c": "A falta de prevenção persiste.",
               "a": false
             },
@@ -4397,13 +4397,13 @@
             },
             {
               "id": "B",
-              "t": "Pedir ao gestor que espere mais um mês, sem motivo claro.",
+              "t": "Pedir ao gestor que dê mais um mês antes de decidir.",
               "c": "Perde-se coerência.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Aprovar o desligamento sem verificar o histórico.",
+              "t": "Apoiar a decisão do gestor, que acompanhou o caso.",
               "c": "Risco jurídico e injustiça.",
               "a": false
             }
@@ -4421,7 +4421,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Improvisar a conversa na hora, para soar mais natural.",
+              "t": "Conduzir a conversa de forma natural, sem roteiro prévio.",
               "c": "Há falas inadequadas.",
               "a": false
             },
@@ -4433,7 +4433,7 @@
             },
             {
               "id": "C",
-              "t": "Fazer a conversa em público para a equipe já ficar ciente.",
+              "t": "Fazer a conversa na sala da equipe, para ser mais transparente.",
               "c": "Constrangimento.",
               "a": false
             }
@@ -4451,13 +4451,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Defender-se com argumentos longos, para justificar a decisão.",
+              "t": "Explicar com detalhes os motivos, ponto a ponto.",
               "c": "A tensão cresce.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Voltar atrás para evitar o desconforto da conversa.",
+              "t": "Oferecer rever a decisão para suavizar a conversa.",
               "c": "Perde-se credibilidade.",
               "a": false
             },
@@ -4481,7 +4481,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Evitar detalhes sobre verbas para não gerar discussão.",
+              "t": "Focar no desligamento e tratar das verbas só quando o RH enviar.",
               "c": "Surgem conflitos futuros.",
               "a": false
             },
@@ -4511,7 +4511,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Contar o motivo em detalhes à equipe, para evitar boatos.",
+              "t": "Explicar à equipe o motivo do desligamento para evitar boatos.",
               "c": "Exposição indevida.",
               "a": false
             },
@@ -4523,7 +4523,7 @@
             },
             {
               "id": "C",
-              "t": "Não comunicar o desligamento, para evitar comentários na equipe.",
+              "t": "Deixar a equipe perceber a saída aos poucos, sem comunicado.",
               "c": "Rumores.",
               "a": false
             }
@@ -4721,13 +4721,13 @@
             },
             {
               "id": "B",
-              "t": "Dizer que a decisão é definitiva e que não cabe contestar.",
+              "t": "Explicar que a promoção foi decisão do gestor e que não cabe rever.",
               "c": "Ele se sente ignorado.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Prometer reverter a promoção para acalmar o colaborador.",
+              "t": "Dizer que vai pedir ao gestor para rever a promoção.",
               "c": "Promessa que não pode cumprir.",
               "a": false
             }
@@ -4745,13 +4745,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Somente o tempo de casa de cada um dos dois colaboradores.",
+              "t": "O tempo de casa de cada um, que costuma ser o critério mais objetivo.",
               "c": "Ignora o mérito.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Se o gestor tem boa relação pessoal com o promovido.",
+              "t": "Se o promovido tem boa relação com o gestor e com a equipe.",
               "c": "Foco errado.",
               "a": false
             },
@@ -4781,7 +4781,7 @@
             },
             {
               "id": "B",
-              "t": "Dar uma resposta genérica, sem entrar nos critérios usados.",
+              "t": "Responder que a promoção seguiu o processo da empresa e foi legítima.",
               "c": "Ele continua insatisfeito.",
               "a": false
             },
@@ -4811,13 +4811,13 @@
             },
             {
               "id": "B",
-              "t": "Não oferecer nada, já que a decisão não será revista.",
+              "t": "Orientar que ele aguarde a próxima oportunidade, sem plano definido.",
               "c": "A motivação cai.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Prometer uma promoção futura sem critério nem prazo definidos.",
+              "t": "Dizer que ele será considerado na próxima promoção da área.",
               "c": "Cria expectativa irreal.",
               "a": false
             }
@@ -4835,7 +4835,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Deixar cada gestor decidir as promoções do seu jeito.",
+              "t": "Manter a autonomia dos gestores para decidir as promoções das áreas.",
               "c": "Inconsistência.",
               "a": false
             },
@@ -4847,7 +4847,7 @@
             },
             {
               "id": "C",
-              "t": "Manter o processo como está, sem divulgar os critérios.",
+              "t": "Manter o processo e reforçar com os gestores o valor da discrição.",
               "c": "Os conflitos se repetem.",
               "a": false
             }
@@ -4889,7 +4889,7 @@
             },
             {
               "id": "C",
-              "t": "Ir direto à casa de máquinas diagnosticar sozinho, sem avisar ninguém.",
+              "t": "Ir direto à casa de máquinas para diagnosticar logo e ganhar tempo.",
               "c": "Você ganha informação, mas ninguém sabe onde você está nem o que acontece.",
               "a": false
             }
@@ -4907,13 +4907,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Desligar o chiller principal sem avisar ninguém, para proteger o equipamento.",
+              "t": "Desligar o chiller principal para proteger o equipamento da falha.",
               "c": "O equipamento se salva, mas áreas ficam sem climatização de surpresa.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Manter tudo ligado e esperar a temperatura estabilizar sozinha.",
+              "t": "Manter tudo ligado e seguir acompanhando a temperatura por mais alguns minutos.",
               "c": "A temperatura cruza o limite crítico.",
               "a": false
             },
@@ -4937,13 +4937,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Prometer uma estimativa fechada de 30 minutos para tranquilizar todos.",
+              "t": "Informar uma previsão de 30 minutos para tranquilizar as áreas.",
               "c": "Se atrasar, a confiança cai.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Informar apenas que o problema está em andamento, sem mais detalhes.",
+              "t": "Informar que o problema está em andamento e que logo haverá novidades.",
               "c": "A informação vaga gera ansiedade e novas ligações.",
               "a": false
             },
@@ -4967,7 +4967,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Esperar o almoxarifado abrir no horário normal da manhã.",
+              "t": "Aguardar a abertura do almoxarifado e usar o reserva no limite enquanto isso.",
               "c": "O reserva opera no limite por horas.",
               "a": false
             },
@@ -4979,7 +4979,7 @@
             },
             {
               "id": "C",
-              "t": "Forçar o acesso ao almoxarifado para retirar a peça sozinho.",
+              "t": "Entrar no almoxarifado pela porta de serviço para pegar a peça logo.",
               "c": "A peça vem rápido, mas surge um incidente de segurança.",
               "a": false
             }
@@ -5003,13 +5003,13 @@
             },
             {
               "id": "B",
-              "t": "Considerar o assunto resolvido e ir descansar sem registrar.",
+              "t": "Dar o evento por resolvido e ir descansar, já que o chiller voltou.",
               "c": "Sem registro, não há aprendizado.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Contar de boca ao colega do turno seguinte, sem deixar nada registrado por escrito.",
+              "t": "Passar um resumo detalhado de boca ao colega do turno seguinte.",
               "c": "Detalhes se perdem e o problema volta na semana seguinte.",
               "a": false
             }
@@ -5039,7 +5039,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Chamá-lo à atenção na frente de todos para dar exemplo.",
+              "t": "Corrigi-lo ali mesmo, em voz firme, para os novos verem a regra valer.",
               "c": "Ele se sente exposto e a equipe fica tensa.",
               "a": false
             },
@@ -5051,7 +5051,7 @@
             },
             {
               "id": "C",
-              "t": "Deixar passar desta vez, pois ele tem muita experiência.",
+              "t": "Deixar passar neste serviço e conversar com ele depois, sem pressa.",
               "c": "Os novos concluem que a regra é opcional.",
               "a": false
             }
@@ -5075,7 +5075,7 @@
             },
             {
               "id": "B",
-              "t": "Fazer piada para aliviar o clima e mudar de assunto.",
+              "t": "Conversar de forma leve, sem tocar na regra, para manter o bom clima.",
               "c": "O clima melhora, mas o problema segue.",
               "a": false
             },
@@ -5099,7 +5099,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Comprar o EPI por conta própria, sem passar pelo processo da empresa.",
+              "t": "Comprar o EPI no mercado local, com verba da área, para resolver logo.",
               "c": "Resolve rápido, mas gera problema de conformidade.",
               "a": false
             },
@@ -5111,7 +5111,7 @@
             },
             {
               "id": "C",
-              "t": "Pedir que improvisem até a compra normal ser concluída.",
+              "t": "Pedir que usem a luva disponível, com mais cuidado, até chegar a nova.",
               "c": "Improviso aumenta o risco.",
               "a": false
             }
@@ -5129,13 +5129,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Fazer um sermão geral sobre as regras de segurança.",
+              "t": "Lembrar a todos, em tom firme, as regras de segurança do setor.",
               "c": "Todos ouvem, poucos mudam.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Enviar um e-mail geral sobre o uso do EPI e dar o assunto por encerrado.",
+              "t": "Enviar um comunicado geral por e-mail reforçando o uso do EPI.",
               "c": "Ninguém lê.",
               "a": false
             },
@@ -5159,7 +5159,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Só verificar se houver acidente ou denúncia da equipe.",
+              "t": "Verificar quando houver denúncia da equipe ou um novo incidente.",
               "c": "A atenção cai e a prática volta ao antigo.",
               "a": false
             },
@@ -5171,7 +5171,7 @@
             },
             {
               "id": "C",
-              "t": "Delegar a fiscalização a um colega, sem dar orientação.",
+              "t": "Pedir a um colega experiente que fique de olho no cumprimento.",
               "c": "A cobrança fica inconsistente.",
               "a": false
             }
@@ -6179,13 +6179,13 @@
             },
             {
               "id": "B",
-              "t": "Mandar voltar ao trabalho imediatamente, para não perder o dia.",
+              "t": "Liberar o técnico a voltar ao serviço assim que disser que está bem.",
               "c": "Ele continua abalado e inseguro.",
               "a": false
             },
             {
               "id": "C",
-              "t": "Fazer piada para aliviar a tensão e seguir o trabalho.",
+              "t": "Dizer que foi só um susto e que o importante é ninguém ter se ferido.",
               "c": "Ele se sente desvalorizado.",
               "a": false
             }
@@ -6203,13 +6203,13 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Ameaçar punição se ele insistir em fazer o registro.",
+              "t": "Dizer que o relato é obrigatório e que o silêncio pode dar punição.",
               "c": "Ele deixa de relatar no futuro.",
               "a": false
             },
             {
               "id": "B",
-              "t": "Concordar em não registrar, para não prejudicar o colega.",
+              "t": "Concordar em tratar o assunto só na equipe, sem registro formal.",
               "c": "O risco permanece escondido.",
               "a": false
             },
@@ -6233,7 +6233,7 @@
           "alternativas": [
             {
               "id": "A",
-              "t": "Arquivar o caso sem investigar, já que ninguém se machucou.",
+              "t": "Encerrar o caso com uma conversa rápida, já que ninguém se machucou.",
               "c": "O risco se repete.",
               "a": false
             },
@@ -6245,7 +6245,7 @@
             },
             {
               "id": "C",
-              "t": "Buscar o culpado para que ele responda pelo quase acidente.",
+              "t": "Identificar quem soltou a peça para orientá-lo e evitar que repita.",
               "c": "Todos se calam.",
               "a": false
             }
@@ -6275,7 +6275,7 @@
             },
             {
               "id": "C",
-              "t": "Proibir o serviço em altura até segunda ordem, sem rever a causa.",
+              "t": "Suspender o serviço em altura por precaução até ordem em contrário.",
               "c": "Para a manutenção necessária.",
               "a": false
             }
@@ -6299,7 +6299,7 @@
             },
             {
               "id": "B",
-              "t": "Expor o técnico para a equipe como exemplo do que evitar.",
+              "t": "Citar o técnico na reunião para a equipe aprender.",
               "c": "Ninguém mais relata.",
               "a": false
             },

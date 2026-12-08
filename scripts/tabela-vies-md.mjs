@@ -1,11 +1,13 @@
 // Gera as tabelas "antes/depois" (markdown) da proposta de reequilíbrio de tamanho, para revisão do RH.
 // Só leitura: compara o original com o arquivo de proposta e imprime em stdout.
-// Uso: node scripts/tabela-vies-md.mjs <proposta.json> > tabelas.md
+// Uso: node scripts/tabela-vies-md.mjs <proposta.json> [base.json] > tabelas.md   (base: o original v1.0 se omitida)
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const RAIZ = resolve(import.meta.dirname, "..");
-const orig = JSON.parse(readFileSync(resolve(RAIZ, "docs/cenarios-lab-v2/original/cenarios_leadership.v1.0.json"), "utf8"));
+const orig = JSON.parse(
+  readFileSync(process.argv[3] ?? resolve(RAIZ, "docs/cenarios-lab-v2/original/cenarios_leadership.v1.0.json"), "utf8")
+);
 const prop = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const SENSIVEIS = new Set(["RH-05", "RH-08", "SUP-02"]);
 const SST = new Set(["SUP-01", "SUP-02", "SUP-09"]);
