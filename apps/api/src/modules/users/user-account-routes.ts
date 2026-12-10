@@ -159,13 +159,14 @@ export async function registrarRotasDeCadastroDaConta(
             id: true,
             name: true,
             createdBy: true,
+            archivedAt: true,
             cargo: true,
             nivelGovernanca: true,
             areaId: true,
             role: { select: { name: true } }
           }
         });
-        if (!alvo) throw NAO_ENCONTRADO();
+        if (!alvo || alvo.archivedAt) throw NAO_ENCONTRADO();
         const decisao = decidirAcesso(ator, "usuario:editar", {
           id: alvo.id,
           perfil: alvo.role.name

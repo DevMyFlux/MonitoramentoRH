@@ -15,6 +15,8 @@ export type AuthenticatedUser = {
   name: string;
   role: Role;
   scopes: UserScope[];
+  /** Presente (true) enquanto a pessoa não trocar a senha provisória por uma própria. */
+  senhaProvisoria?: boolean;
   /** Cadastro da conta (podem faltar em contas antigas: veja cadastroIncompleto em shared). */
   cargo?: string | null;
   nivelGovernanca?: NivelGovernanca | null;

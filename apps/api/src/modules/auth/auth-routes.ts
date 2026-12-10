@@ -14,7 +14,8 @@ import type { UserScope } from "@my-flux/types";
 import { HttpError } from "../../lib/http-error.js";
 import { assertCanCreateRole } from "../identity/role-policy.js";
 import type { UserRepository } from "../users/user-repository.js";
-import { hashPassword, verifyPassword } from "./password-service.js";
+import { entregarSenhaProvisoria } from "../email/senha-provisoria.js";
+import { gerarSenhaProvisoria, hashPassword, verifyPassword } from "./password-service.js";
 import {
   createAccessToken,
   createOpaqueToken,
@@ -117,10 +118,11 @@ export async function registerAuthRoutes(
     }
     assertDelegatedScopes(actor, scopes);
 
+    const senha = payload.password ?? gerarSenhaProvisoria();
     const created = await users.createUser({
       email: payload.email,
       name: payload.name,
-      passwordHash: hashPassword(payload.password),
+      passwordHash: hashPassword(senha),
       role: payload.role,
       scopes,
       cargo: payload.cargo,
@@ -130,7 +132,11 @@ export async function registerAuthRoutes(
       actorRole: actor.role
     });
 
-    return { data: { user: created } };
+    const entrega = await entregarSenhaProvisoria(
+      { nome: created.name, email: created.email, senha, motivo: "conta-nova" },
+      request.log
+    );
+    return { data: { user: created, ...entrega } };
   });
 
   app.post("/users/invitations", async (request) => {

@@ -49,7 +49,11 @@ export const nomeDoPublico: Record<string, string> = {
   "supervisor-manutencao-adm": "Supervisores de manutenção e administrativo",
   "coordenador-administrativo": "Coordenadores administrativos",
   rh: "RH",
-  "administrativo-geral": "Administrativo geral"
+  "administrativo-geral": "Administrativo geral",
+  "consultoria-trabalhista-sst": "Consultoria trabalhista e SST",
+  "analise-dados-operacional": "Análise de dados operacionais",
+  "comercial-negocios": "Comercial e negócios",
+  "apoio-administrativo": "Apoio administrativo"
 };
 
 /** Por que o teste por cenários não pode começar (GET /teste/proxima). */

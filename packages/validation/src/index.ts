@@ -18,6 +18,24 @@ export const emailSchema = z.string().email().max(255).toLowerCase();
 
 export const passwordSchema = z.string().min(12).max(256);
 
+/** O que a senha criada pela própria pessoa precisa ter (a tela mostra a mesma lista). */
+export const requisitosDaSenha: readonly { texto: string; atende: (senha: string) => boolean }[] = [
+  { texto: "Pelo menos 12 caracteres", atende: (s) => s.length >= 12 },
+  { texto: "Uma letra maiúscula", atende: (s) => /\p{Lu}/u.test(s) },
+  { texto: "Uma letra minúscula", atende: (s) => /\p{Ll}/u.test(s) },
+  { texto: "Um número", atende: (s) => /\d/.test(s) }
+];
+
+export const novaSenhaSchema = passwordSchema.refine(
+  (senha) => requisitosDaSenha.every((r) => r.atende(senha)),
+  "A senha precisa de 12 caracteres ou mais, com letra maiúscula, letra minúscula e número."
+);
+
+export const trocarSenhaRequestSchema = z.object({
+  senhaAtual: z.string().min(1).max(256),
+  novaSenha: novaSenhaSchema
+});
+
 export const loginRequestSchema = z.object({
   email: emailSchema,
   password: z.string().min(1)
@@ -73,7 +91,8 @@ export const createUserRequestSchema = z.object({
   email: emailSchema,
   name: z.string().min(2).max(160),
   role: roleSchema,
-  password: passwordSchema,
+  /** Sem senha (o normal), o servidor gera a provisória. De todo jeito ela tem de ser trocada. */
+  password: passwordSchema.optional(),
   scopes: z.array(scopeInputSchema).default([]),
   ...cadastroDaContaSchema.shape
 });

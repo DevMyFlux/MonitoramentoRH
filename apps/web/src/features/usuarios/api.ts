@@ -13,6 +13,8 @@ export type Conta = {
   area: { id: string; nome: string } | null;
   role: { name: string };
   scopes: { isGlobal: boolean; operationId?: string | null }[];
+  /** Ainda não trocou a senha provisória. */
+  senhaProvisoria?: boolean;
   /** O que falta no cadastro (vazio = completo). */
   cadastroIncompleto: CampoDoCadastro[];
 };
@@ -26,10 +28,12 @@ export type AreaDaLista = {
 };
 export type OperacaoDaLista = { id: string; name: string };
 
+/** O que aconteceu com a senha provisória: foi por e-mail, ou volta para ser entregue à mão. */
+export type EntregaDaSenha = { emailEnviado: boolean; senhaProvisoria?: string };
+
 export type NovaConta = {
   name: string;
   email: string;
-  password: string;
   role: string;
   cargo: string;
   nivelGovernanca: string;
@@ -44,7 +48,10 @@ export const apiDeUsuarios = {
     request<Conta[]>(apenasPendentes ? "/users?pendentes=1" : "/users"),
   areas: () => request<AreaDaLista[]>("/areas"),
   operacoes: () => request<OperacaoDaLista[]>("/operations"),
-  criar: (conta: NovaConta) => request<{ user: { id: string } }>("/users", "POST", conta),
+  criar: (conta: NovaConta) =>
+    request<EntregaDaSenha & { user: { id: string } }>("/users", "POST", conta),
+  redefinirSenha: (id: string) => request<EntregaDaSenha>(`/users/${id}/redefinir-senha`, "POST"),
+  excluir: (id: string) => request<{ id: string }>(`/users/${id}`, "DELETE"),
   editarCadastro: (id: string, cadastro: CadastroEditado) =>
     request<{ id: string }>(`/users/${id}`, "PATCH", cadastro),
   alterarSituacao: (id: string, isActive: boolean) =>

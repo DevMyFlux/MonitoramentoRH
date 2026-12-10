@@ -42,7 +42,11 @@ export const AREA_DO_PUBLICO_V2: Readonly<Record<TreinoPublico, string>> = {
   "administrativo-geral": "gestao",
   "coordenador-administrativo": "gestao",
   rh: "rh",
-  "supervisor-manutencao-adm": "manutencao"
+  "supervisor-manutencao-adm": "manutencao",
+  "consultoria-trabalhista-sst": "rh",
+  "analise-dados-operacional": "operacao",
+  "comercial-negocios": "comercial",
+  "apoio-administrativo": "gestao"
 };
 
 const CHAVES_DA_PONTE = ["A", "B", "C"] as const;

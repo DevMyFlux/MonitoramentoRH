@@ -11,7 +11,8 @@ Perfis: `DEV`, `ADMIN`, `RH`, `COMUM`. Toda conta nova tem **cargo, nível de go
 
 | Ação | DEV | ADMIN | RH | COMUM |
 | --- | --- | --- | --- | --- |
-| Criar / editar / desativar / remover conta de... | qualquer perfil | RH, COMUM | COMUM | ninguém |
+| Criar / editar / desativar conta de... | qualquer perfil | RH, COMUM | COMUM | ninguém |
+| Excluir conta e redefinir a senha de outra pessoa | qualquer perfil | não | não | não |
 | Alterar o próprio perfil, desativar-se ou remover-se | não | não | não | não |
 | Rebaixar, desativar ou remover o **último DEV** ativo | recusado (409) | recusado | recusado | recusado |
 | Áreas: ler / editar | ler e editar | ler e editar | ler | não |

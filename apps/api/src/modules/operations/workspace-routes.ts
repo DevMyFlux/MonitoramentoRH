@@ -109,12 +109,14 @@ export async function registerWorkspaceRoutes(
     const apenasPendentes =
       z.object({ pendentes: z.enum(["0", "1"]).optional() }).parse(req.query).pendentes === "1";
     const lista = await db.user.findMany({
-      where: user.role === "DEV" ? {} : { createdBy: user.id },
+      // Contas excluídas não voltam para a lista.
+      where: { archivedAt: null, ...(user.role === "DEV" ? {} : { createdBy: user.id }) },
       select: {
         id: true,
         name: true,
         email: true,
         isActive: true,
+        senhaProvisoria: true,
         cargo: true,
         nivelGovernanca: true,
         area: { select: { id: true, nome: true } },
@@ -147,7 +149,8 @@ export async function registerWorkspaceRoutes(
       data: await db.$transaction(
         async (tx) => {
           const target = await tx.user.findUnique({ where: { id }, include: { role: true } });
-          if (!target) throw new HttpError(404, "USER_NOT_FOUND", "Usuário não encontrado.");
+          if (!target || target.archivedAt)
+            throw new HttpError(404, "USER_NOT_FOUND", "Usuário não encontrado.");
           const levels = { DEV: 4, ADMIN: 3, RH: 2, COMUM: 1 };
           if (
             user.role !== "DEV" &&

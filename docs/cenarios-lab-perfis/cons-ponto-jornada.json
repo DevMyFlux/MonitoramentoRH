@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "cons-ponto-jornada",
+  "area": "rh",
+  "title": "O ponto perfeito demais",
+  "tema": "Conformidade trabalhista: jornada",
+  "dificuldade": 2,
+  "visual": "Uma grade de horários idênticos que, ao ser investigada, revela intervalos vermelhos entre um turno e outro.",
+  "intro": "No cliente, os espelhos de ponto de um setor mostram entrada às 08:00 e saída às 17:00 todos os dias, sem um minuto de diferença. A folha, porém, paga horas extras 'por fora' a algumas pessoas.",
+  "publico": "consultoria-trabalhista-sst",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "cons-ponto-jornada",
+  "questions": [
+    {
+      "cena": "Espelhos de ponto na tela.",
+      "pergunta": "O que esses registros indicam?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "A equipe segue o horário contratual com disciplina; o ponto que merece análise é o cálculo das horas extras pagas fora da folha.",
+          "reacao": "O principal indício é ignorado.",
+          "aderente": false,
+          "efeito": {
+            "padrao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Basta o cliente imprimir e colher assinaturas para validar os espelhos.",
+          "reacao": "A assinatura não corrige registro irreal.",
+          "aderente": false,
+          "efeito": {
+            "padrao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Horários uniformes demais sugerem que o ponto não reflete a jornada real e precisa ser verificado.",
+          "reacao": "Você passa a procurar a jornada verdadeira.",
+          "aderente": true,
+          "efeito": {
+            "padrao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Pastas e sistemas do cliente.",
+      "pergunta": "Que informação ajuda mais a descobrir a jornada real?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Cruzar acessos à portaria, registros de sistema e pagamentos extras por pessoa e por dia.",
+          "reacao": "Aparecem saídas às 21h em vários dias.",
+          "aderente": true,
+          "efeito": {
+            "evidencia": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir ao gestor uma declaração de que a jornada é cumprida.",
+          "reacao": "Vem uma versão, não uma evidência.",
+          "aderente": false,
+          "efeito": {
+            "evidencia": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Calcular a média mensal de horas extras pagas no último ano e comparar com a média de outras empresas do mesmo setor.",
+          "reacao": "A média esconde os dias críticos.",
+          "aderente": false,
+          "efeito": {
+            "evidencia": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Os pagamentos por fora continuam sem explicação.",
+        "B": "Os espelhos agora estão assinados e seguem irreais.",
+        "C": "Você decide testar o ponto contra outras fontes."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O cliente só entrega parte dos dados.",
+          "pergunta": "Com acesso limitado, o que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir formalmente os registros de acesso de um período amostral e explicar para que servem.",
+              "reacao": "A amostra já mostra o desvio.",
+              "aderente": true,
+              "efeito": {
+                "evidencia": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Concluir com o que há e declarar o ponto regular.",
+              "reacao": "A conclusão não se sustenta.",
+              "aderente": false,
+              "efeito": {
+                "evidencia": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Interrogar os trabalhadores na frente do gestor.",
+              "reacao": "Ninguém fala com liberdade.",
+              "aderente": false,
+              "efeito": {
+                "evidencia": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Cruzamento dos horários.",
+      "pergunta": "Há pessoas saindo às 22h e voltando às 07h. Qual é o problema mais urgente?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apenas a diferença no cálculo das horas extras.",
+          "reacao": "A pessoa segue sem descansar enquanto se faz conta.",
+          "aderente": false,
+          "efeito": {
+            "descanso": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "O descanso entre jornadas fica abaixo de 11 horas, com risco à saúde além do passivo.",
+          "reacao": "A correção da escala vira prioridade imediata.",
+          "aderente": true,
+          "efeito": {
+            "descanso": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "O modelo de espelho de ponto adotado pela empresa, que não permite registrar variações e precisa ser substituído.",
+          "reacao": "O sintoma é tratado e o risco fica.",
+          "aderente": false,
+          "efeito": {
+            "descanso": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Os acessos mostram saídas às 21h e retorno às 06h.",
+        "B": "Você tem só a palavra do gestor.",
+        "C": "Os dias críticos ficaram escondidos."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Os dados são parciais, mas preocupantes.",
+          "pergunta": "A amostra mostra descanso de 9 horas em alguns dias. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Esperar fechar a análise do ano inteiro antes de apontar o problema, para não alarmar o cliente com um dado parcial.",
+              "reacao": "Semanas de descanso curto se acumulam.",
+              "aderente": false,
+              "efeito": {
+                "descanso": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Alertar já o cliente para ajustar a escala dessas pessoas e ampliar a verificação.",
+              "reacao": "O risco é contido enquanto se apura.",
+              "aderente": true,
+              "efeito": {
+                "descanso": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Tratar como caso isolado, por ser só uma amostra.",
+              "reacao": "O padrão continua.",
+              "aderente": false,
+              "efeito": {
+                "descanso": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Um trabalhador cochilou na máquina.",
+          "pergunta": "Os indícios de jornada excessiva agora têm um quase acidente. Qual a prioridade?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Orientar o trabalhador a tomar mais cuidado.",
+              "reacao": "A causa continua na escala.",
+              "aderente": false,
+              "efeito": {
+                "descanso": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Recomendar interromper imediatamente as jornadas sem descanso mínimo e registrar o ocorrido.",
+              "reacao": "O perigo é cortado e há registro.",
+              "aderente": true,
+              "efeito": {
+                "descanso": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Finalizar primeiro o relatório financeiro do passivo.",
+              "reacao": "O próximo episódio pode ser um acidente.",
+              "aderente": false,
+              "efeito": {
+                "descanso": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Conversa com o gestor do setor.",
+      "pergunta": "Ele diz: 'todos concordam em fazer assim e ganham mais'. Como responder?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Explicar que o acordo individual não afasta os limites legais e propor redistribuir a demanda.",
+          "reacao": "Surge uma alternativa que o gestor consegue aplicar.",
+          "aderente": true,
+          "efeito": {
+            "cliente": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aceitar a prática, desde que cada trabalhador assine um termo individual declarando que concorda e prefere receber assim.",
+          "reacao": "O termo não protege ninguém.",
+          "aderente": false,
+          "efeito": {
+            "cliente": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer apenas que é ilegal e encerrar a conversa.",
+          "reacao": "O gestor segue igual, sem saber como mudar.",
+          "aderente": false,
+          "efeito": {
+            "cliente": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O gestor acha que é só ajuste de cálculo.",
+        "B": "O descanso mínimo entrou na pauta.",
+        "C": "O gestor discute o formato do relatório."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Gestor na defensiva.",
+          "pergunta": "Ele teme não entregar o pedido do mês. Como ajudar sem ceder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Montar com ele uma escala que respeite o descanso, com revezamento nas semanas de pico.",
+              "reacao": "O prazo e a lei passam a caber juntos.",
+              "aderente": true,
+              "efeito": {
+                "cliente": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Liberar a prática só até o fim do mês.",
+              "reacao": "A exceção tem a sua assinatura.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Sugerir que registrem a saída no horário contratual e façam o restante como acordo à parte, até passar o pico.",
+              "reacao": "É orientar a fraudar o ponto.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A diretoria foi chamada.",
+          "pergunta": "O gestor nega tudo. Como sustentar a orientação?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar os dados cruzados, sem expor nomes além do necessário, e o risco de manter a prática.",
+              "reacao": "A diretoria decide com fatos.",
+              "aderente": true,
+              "efeito": {
+                "cliente": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Recuar e dizer que os dados podem estar errados.",
+              "reacao": "A prática ganha aval.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Citar de memória casos de outras empresas.",
+              "reacao": "A discussão vira opinião.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fechamento da consultoria.",
+      "pergunta": "O que entregar ao cliente?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Um parecer teórico sobre jornada de trabalho.",
+          "reacao": "Ninguém sabe o que fazer na segunda-feira.",
+          "aderente": false,
+          "efeito": {
+            "plano": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Uma planilha com o nome de quem fez hora extra e o valor recebido, para o gestor avaliar caso a caso o que prefere fazer.",
+          "reacao": "Vira caça a culpados.",
+          "aderente": false,
+          "efeito": {
+            "plano": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Plano com correção do registro de ponto, da escala e dos pagamentos, com responsáveis e revisão em 30 dias.",
+          "reacao": "A mudança pode ser acompanhada.",
+          "aderente": true,
+          "efeito": {
+            "plano": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Há disposição para mudar a escala.",
+        "B": "Os termos assinados não resolveram nada.",
+        "C": "A conversa parou sem encaminhamento."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Cliente quer algo rápido.",
+          "pergunta": "Como priorizar o plano?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Começar pelo acerto dos pagamentos atrasados e deixar o redesenho da escala para o próximo trimestre.",
+              "reacao": "O passivo continua crescendo.",
+              "aderente": false,
+              "efeito": {
+                "plano": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Trocar o relógio de ponto e dar o caso por resolvido.",
+              "reacao": "O equipamento novo registra o mesmo problema.",
+              "aderente": false,
+              "efeito": {
+                "plano": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Primeiro descanso e registro fiel; depois pagamentos retroativos com o jurídico.",
+              "reacao": "O risco atual cessa e o passado é tratado com método.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A situação está exposta.",
+          "pergunta": "O cliente pede que a consultoria 'ajuste' os espelhos antigos. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ajustar só os dias mais graves.",
+              "reacao": "A adulteração fica rastreável.",
+              "aderente": false,
+              "efeito": {
+                "plano": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Encerrar o contrato sem registrar o motivo.",
+              "reacao": "Os trabalhadores seguem em risco e nada fica documentado.",
+              "aderente": false,
+              "efeito": {
+                "plano": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Recusar, propor regularização documentada e levar o caso à liderança da consultoria.",
+              "reacao": "A integridade é preservada e há caminho de correção.",
+              "aderente": true,
+              "efeito": {
+                "plano": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você leu além do papel, priorizou o risco à saúde e deixou um plano viável.",
+    "medio": "Você identificou o problema, mas deixou parte da causa sem tratar.",
+    "baixo": "A aparência de conformidade venceu; reveja evidências, descanso e integridade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

@@ -587,7 +587,7 @@ describe.skipIf(!integrationEnabled)("o teste do Lab por cenários (a trilha)", 
       const quem = await pessoa(role, null); // sem cadastro: precisa escolher
       const antes = (await lab(quem, "GET", "/teste/proxima")).json().data;
       expect(antes, role).toMatchObject({ tipo: "sem-teste", podeIniciar: true });
-      expect(antes.publicosEscolhiveis).toHaveLength(4);
+      expect(antes.publicosEscolhiveis).toHaveLength(8);
       const sem = await lab(quem, "POST", "/teste", {});
       expect(sem.json().code, role).toBe("LAB_CADASTRO_INCOMPLETO");
       const estado = await iniciar(quem, { publico: "rh" });

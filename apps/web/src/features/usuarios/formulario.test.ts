@@ -5,7 +5,6 @@ const valido = {
   name: "Ana Souza",
   email: "ana@empresa.com",
   role: "COMUM",
-  password: "Senha-de-teste-1!",
   cargo: "Supervisor de manutenção",
   nivelGovernanca: "supervisor",
   areaId: "00000000-0000-4000-8000-000000000001"
@@ -18,7 +17,7 @@ describe("formulário de conta", () => {
 
   it("em branco: um erro em português por campo, no campo certo", () => {
     const erros = validarConta(
-      { name: "", email: "", role: "", password: "", cargo: "", nivelGovernanca: "", areaId: "" },
+      { name: "", email: "", role: "", cargo: "", nivelGovernanca: "", areaId: "" },
       true,
       ""
     );
@@ -26,7 +25,6 @@ describe("formulário de conta", () => {
       name: "Informe o nome (pelo menos 2 letras).",
       email: "Informe um e-mail válido.",
       role: "Escolha o perfil.",
-      password: "A senha inicial precisa de pelo menos 12 caracteres.",
       operationId: "Escolha a operação.",
       cargo: "Informe o cargo (pelo menos 2 letras).",
       nivelGovernanca: "Escolha o nível de governança.",

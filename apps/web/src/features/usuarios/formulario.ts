@@ -8,7 +8,6 @@ export type CampoDoFormulario =
   | "name"
   | "email"
   | "role"
-  | "password"
   | "cargo"
   | "nivelGovernanca"
   | "areaId"
@@ -21,14 +20,12 @@ export type ValoresDaConta = ValoresDoCadastro & {
   name: string;
   email: string;
   role: string;
-  password: string;
 };
 
 const campos: readonly CampoDoFormulario[] = [
   "name",
   "email",
   "role",
-  "password",
   "cargo",
   "nivelGovernanca",
   "areaId",
@@ -62,8 +59,6 @@ export function validarConta(
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email.trim()))
     erros.email = "Informe um e-mail válido.";
   if (!valores.role) erros.role = "Escolha o perfil.";
-  if (valores.password.length < 12)
-    erros.password = "A senha inicial precisa de pelo menos 12 caracteres.";
   if (exigeOperacao && !operationId) erros.operationId = "Escolha a operação.";
   return { ...erros, ...validarCadastro(valores) };
 }

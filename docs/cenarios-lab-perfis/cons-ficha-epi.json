@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "cons-ficha-epi",
+  "area": "rh",
+  "title": "A ficha de EPI incompleta",
+  "tema": "SST: entrega e registro de EPI",
+  "dificuldade": 1,
+  "visual": "A mesa de documentos de um cliente: fichas de EPI com campos em branco que se acendem conforme são regularizados.",
+  "intro": "Você revisa os documentos de um cliente atendido pela consultoria. Nas fichas de entrega de EPI de uma equipe, faltam assinaturas e o número do CA em vários registros.",
+  "publico": "consultoria-trabalhista-sst",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "cons-ficha-epi",
+  "questions": [
+    {
+      "cena": "Pasta de fichas aberta.",
+      "pergunta": "Por onde começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Pedir que todos assinem hoje as fichas em branco, com a data da entrega original, para regularizar a pasta.",
+          "reacao": "Assinatura retroativa não prova entrega e compromete o cliente.",
+          "aderente": false,
+          "efeito": {
+            "ficha": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Listar o que falta em cada ficha e conferir quais EPIs a função exige.",
+          "reacao": "Fica claro quem está sem registro e de quê.",
+          "aderente": true,
+          "efeito": {
+            "ficha": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Anotar que há falhas gerais e seguir para os outros documentos.",
+          "reacao": "O risco continua sem tamanho nem dono.",
+          "aderente": false,
+          "efeito": {
+            "ficha": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Levantamento da equipe.",
+      "pergunta": "Dois trabalhadores aparecem sem registro de protetor auditivo. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Esperar a próxima compra programada para entregar e registrar tudo junto.",
+          "reacao": "Os dois seguem expostos ao ruído por semanas.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Registrar a entrega como feita, já que o almoxarifado tem estoque e eles provavelmente retiraram o protetor sem assinar.",
+          "reacao": "O papel diz que há proteção, o ouvido não tem.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir ao cliente que confirme no posto se usam o EPI e entregue de imediato, com registro.",
+          "reacao": "A exposição é resolvida no mesmo dia.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Surgem fichas com datas que não fazem sentido.",
+        "B": "O levantamento mostra seis fichas com lacunas.",
+        "C": "Ninguém sabe quantos estão sem registro."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Há desconfiança sobre os registros.",
+          "pergunta": "Dois trabalhadores não têm registro de protetor auditivo. Como confirmar a situação real?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Perguntar ao encarregado por mensagem e aceitar o 'acho que sim'.",
+              "reacao": "A dúvida vira informação oficial.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir as datas das fichas antigas para ficarem coerentes.",
+              "reacao": "A inconsistência vira adulteração.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Verificar no posto, com o encarregado, e registrar a entrega só quando ela ocorrer.",
+              "reacao": "O registro volta a refletir a realidade.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Reunião com o responsável do cliente.",
+      "pergunta": "Ele diz que 'é só papel'. Como explicar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Mostrar que, sem registro com CA, a empresa não comprova a proteção em fiscalização ou ação.",
+          "reacao": "O cliente percebe o risco concreto.",
+          "aderente": true,
+          "efeito": {
+            "cliente": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Citar uma sequência de normas e artigos para que ele leve a sério.",
+          "reacao": "Ele se perde e adia a decisão.",
+          "aderente": false,
+          "efeito": {
+            "cliente": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Concordar que é um ponto mais administrativo e pedir que ele resolva quando a rotina do setor permitir, sem travar a operação.",
+          "reacao": "A pendência perde qualquer urgência.",
+          "aderente": false,
+          "efeito": {
+            "cliente": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Os dois continuam sem proteção.",
+        "B": "A ficha diz uma coisa e o posto, outra.",
+        "C": "Os dois já receberam o protetor."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Responsável do cliente, impaciente.",
+          "pergunta": "Ele quer saber se 'dá problema mesmo'. O que responder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dizer o que pode ocorrer sem o comprovante e propor uma correção simples com prazo.",
+              "reacao": "A conversa sai da defensiva e vira plano.",
+              "aderente": true,
+              "efeito": {
+                "cliente": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Explicar que, na prática, a fiscalização costuma olhar primeiro outros documentos, e que dá para resolver isso com calma.",
+              "reacao": "A consultoria avaliza o risco.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ameaçar que a empresa será multada com certeza.",
+              "reacao": "O exagero tira a sua credibilidade.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O cliente soube que haverá fiscalização.",
+          "pergunta": "Ele pede para 'deixar as fichas bonitas' até sexta. Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Recusar adulteração, regularizar as entregas atuais e documentar a correção com datas reais.",
+              "reacao": "A empresa mostra ação verdadeira e datada.",
+              "aderente": true,
+              "efeito": {
+                "cliente": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Preencher o passado com base na memória do almoxarife.",
+              "reacao": "Qualquer divergência vira indício de fraude.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Sugerir que as fichas incompletas fiquem fora da pasta da fiscalização.",
+              "reacao": "Ocultar documento agrava a situação.",
+              "aderente": false,
+              "efeito": {
+                "cliente": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Rotina do almoxarifado.",
+      "pergunta": "Como evitar que as lacunas voltem?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Enviar um comunicado a todas as equipes reforçando a importância de preencher a ficha por completo a cada entrega de EPI.",
+          "reacao": "Em um mês as lacunas reaparecem.",
+          "aderente": false,
+          "efeito": {
+            "controle": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Revisar todas as fichas uma vez por ano, antes da auditoria.",
+          "reacao": "Os problemas ficam escondidos por meses.",
+          "aderente": false,
+          "efeito": {
+            "controle": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Ficha com campos obrigatórios, CA e assinatura no ato, com um responsável pela conferência.",
+          "reacao": "A falha é barrada na hora da entrega.",
+          "aderente": true,
+          "efeito": {
+            "controle": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O responsável pede um jeito de não repetir.",
+        "B": "O responsável se confunde com as exigências.",
+        "C": "O assunto esfriou no cliente."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Almoxarifado sob pressão.",
+          "pergunta": "O almoxarife diz que não tem tempo. O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dispensar a assinatura para itens baratos.",
+              "reacao": "A exceção vira regra.",
+              "aderente": false,
+              "efeito": {
+                "controle": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Passar o preenchimento para cada trabalhador, que é o maior interessado, e liberar o almoxarife dessa tarefa.",
+              "reacao": "Ninguém responde pelo registro.",
+              "aderente": false,
+              "efeito": {
+                "controle": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Um modelo curto, preenchido na entrega, com conferência semanal por amostragem.",
+              "reacao": "O controle cabe na rotina.",
+              "aderente": true,
+              "efeito": {
+                "controle": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Almoxarifado desorganizado.",
+          "pergunta": "Não há padrão nem responsável. O que fazer primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Montar uma planilha complexa com todo o histórico antes de mudar a rotina.",
+              "reacao": "A rotina continua falhando enquanto isso.",
+              "aderente": false,
+              "efeito": {
+                "controle": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aguardar o cliente contratar um sistema.",
+              "reacao": "Nada muda no curto prazo.",
+              "aderente": false,
+              "efeito": {
+                "controle": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Combinar com o cliente um responsável e a regra de só entregar com registro completo.",
+              "reacao": "A sangria para, e o resto pode ser arrumado.",
+              "aderente": true,
+              "efeito": {
+                "controle": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Seu relatório da visita.",
+      "pergunta": "Como registrar o atendimento?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Escrever que a documentação está regular, pois a correção foi iniciada.",
+          "reacao": "O relatório afirma o que não é verdade.",
+          "aderente": false,
+          "efeito": {
+            "parecer": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Descrever o que foi encontrado, o que já foi corrigido e o que falta, com prazo e responsável.",
+          "reacao": "O cliente e a consultoria sabem o próximo passo.",
+          "aderente": true,
+          "efeito": {
+            "parecer": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mandar ao cliente as fotos das fichas corrigidas, com uma mensagem explicando que o setor já está cuidando do restante.",
+          "reacao": "Falta conclusão e compromisso.",
+          "aderente": false,
+          "efeito": {
+            "parecer": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "As lacunas continuam aparecendo.",
+        "B": "Só se descobre o erro tarde demais.",
+        "C": "O controle começou a rodar."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Relatório com pendências.",
+          "pergunta": "O cliente pede um tom 'mais leve'. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Retirar as pendências do texto e tratá-las em uma ligação, para o relatório não gerar desconforto.",
+              "reacao": "Não fica prova da orientação.",
+              "aderente": false,
+              "efeito": {
+                "parecer": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter os fatos e as pendências, destacando também o que já avançou.",
+              "reacao": "O relatório é justo e útil.",
+              "aderente": true,
+              "efeito": {
+                "parecer": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Escrever um alerta alarmante para forçar a ação.",
+              "reacao": "O cliente passa a contestar o texto.",
+              "aderente": false,
+              "efeito": {
+                "parecer": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Relatório às vésperas da fiscalização.",
+          "pergunta": "Há pendências graves em aberto. Como fechar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar um resumo genérico para não gerar prova contra o cliente.",
+              "reacao": "A consultoria fica sem respaldo.",
+              "aderente": false,
+              "efeito": {
+                "parecer": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar claramente o que está pendente, o risco e o plano, e levar ao responsável da consultoria.",
+              "reacao": "A orientação fica documentada e há apoio para o caso.",
+              "aderente": true,
+              "efeito": {
+                "parecer": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Adiar o relatório até tudo estar resolvido.",
+              "reacao": "A fiscalização chega antes do documento.",
+              "aderente": false,
+              "efeito": {
+                "parecer": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você tratou o registro como proteção real: corrigiu a exposição e deixou controle.",
+    "medio": "Você avançou, mas parte do risco ou da comprovação ficou frouxa.",
+    "baixo": "O papel foi tratado como formalidade; reveja prova de entrega e integridade."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

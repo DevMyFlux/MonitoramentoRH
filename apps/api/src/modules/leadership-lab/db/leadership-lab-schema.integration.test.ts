@@ -133,7 +133,8 @@ suite("migração 0015_leadership_lab: subir, descer e subir de novo", () => {
       CONTAS_MIGRATION,
       TESTE_CENARIOS_MIGRATION,
       CONFIGURACAO_MIGRATION,
-      CONTESTACAO_ANALISE_MIGRATION
+      CONTESTACAO_ANALISE_MIGRATION,
+      "0028_lab_publicos_por_perfil"
     ]);
   });
 

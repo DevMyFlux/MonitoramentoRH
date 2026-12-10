@@ -22,7 +22,11 @@ export const nomeDoPublico: Record<TreinoPublico, string> = {
   "supervisor-manutencao-adm": "Supervisores de manutenção e administrativo",
   "coordenador-administrativo": "Coordenadores administrativos",
   rh: "RH",
-  "administrativo-geral": "Administrativo geral"
+  "administrativo-geral": "Administrativo geral",
+  "consultoria-trabalhista-sst": "Consultoria trabalhista e SST",
+  "analise-dados-operacional": "Análise de dados operacionais",
+  "comercial-negocios": "Comercial e negócios",
+  "apoio-administrativo": "Apoio administrativo"
 };
 
 const campo =

@@ -65,6 +65,44 @@ export function publicoDoCadastro(cadastro: {
   };
 }
 
+/** Os perfis com conteúdo próprio: a área do cadastro e o que o cargo precisa dizer. */
+const PERFIS_PROFISSIONAIS: readonly {
+  publico: TreinoPublico;
+  areas: readonly string[];
+  cargo: RegExp;
+}[] = [
+  {
+    publico: "consultoria-trabalhista-sst",
+    areas: ["rh"],
+    cargo: /conformidade|\bsst\b|seguranca (e saude )?(do|no) trabalho/
+  },
+  { publico: "analise-dados-operacional", areas: ["operacional", "operacao"], cargo: /\bdados\b/ },
+  {
+    publico: "comercial-negocios",
+    areas: ["comercial"],
+    cargo: /negocios|comercial|vendas|vendedor/
+  },
+  { publico: "apoio-administrativo", areas: ["administrativo"], cargo: /auxiliar administrativ/ }
+];
+
+/**
+ * O público específico de um cadastro, pela área E pelo cargo (sem ligar para acentos e maiúsculas),
+ * ou nulo se nenhum perfil serve. Vale ANTES das regras por nível e área: é o recorte mais fino.
+ */
+export function publicoDoPerfilProfissional(cadastro: {
+  areaSlug: string;
+  cargo: string | null | undefined;
+}): TreinoPublico | null {
+  const cargo = (cadastro.cargo ?? "")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+  return (
+    PERFIS_PROFISSIONAIS.find((p) => p.areas.includes(cadastro.areaSlug) && p.cargo.test(cargo))
+      ?.publico ?? null
+  );
+}
+
 /** O molde do Lab (encarregado, supervisor, coordenador) que corresponde ao nível de governança. */
 export function moldeDoNivel(
   nivel: NivelDeGovernanca
@@ -128,9 +166,13 @@ export function moldeDoPublico(
     case "coordenador-administrativo":
       return "coordenador";
     case "administrativo-geral":
+    case "analise-dados-operacional":
+    case "comercial-negocios":
+    case "apoio-administrativo":
       return "encarregado";
     case "supervisor-manutencao-adm":
     case "rh":
+    case "consultoria-trabalhista-sst":
       return "supervisor";
   }
 }

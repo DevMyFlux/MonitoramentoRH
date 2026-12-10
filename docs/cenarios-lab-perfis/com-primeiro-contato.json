@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "com-primeiro-contato",
+  "area": "comercial",
+  "title": "O contato que chegou pelo site",
+  "tema": "Prospecção e primeiro atendimento",
+  "dificuldade": 1,
+  "visual": "Um funil luminoso em que o novo contato avança de um anel a outro conforme a conversa descobre o que ele precisa.",
+  "intro": "Uma empresa preencheu o formulário do site pedindo informações sobre os seus serviços. O recado é curto: 'queremos reduzir custos'. Você é a primeira pessoa que vai falar com ela.",
+  "publico": "comercial-negocios",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "com-primeiro-contato",
+  "questions": [
+    {
+      "cena": "Formulário na tela.",
+      "pergunta": "Como fazer o primeiro contato?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Responder no mesmo dia, agradecer e propor uma conversa curta para entender a situação.",
+          "reacao": "A empresa aceita conversar amanhã.",
+          "aderente": true,
+          "efeito": {
+            "retorno": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar no mesmo dia o catálogo completo com a tabela de preços, para que a empresa já escolha o que faz sentido.",
+          "reacao": "O material fica sem leitura.",
+          "aderente": false,
+          "efeito": {
+            "retorno": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esperar juntar outros contatos e responder todos na sexta.",
+          "reacao": "A empresa já procurou um concorrente.",
+          "aderente": false,
+          "efeito": {
+            "retorno": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Primeira conversa.",
+      "pergunta": "Como conduzir o começo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apresentar a empresa e todos os serviços antes de ouvir.",
+          "reacao": "O cliente perde o interesse aos dez minutos.",
+          "aderente": false,
+          "efeito": {
+            "necessidade": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Perguntar quais custos pesam hoje, o que já tentaram e o que esperam mudar.",
+          "reacao": "Aparece o problema real: paradas por falha de equipamento.",
+          "aderente": true,
+          "efeito": {
+            "necessidade": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Perguntar logo qual é o orçamento disponível, para montar uma proposta que caiba nele sem perder tempo.",
+          "reacao": "A conversa fica defensiva.",
+          "aderente": false,
+          "efeito": {
+            "necessidade": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A conversa foi marcada.",
+        "B": "O catálogo não teve resposta.",
+        "C": "O contato esfriou com a demora."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Cliente com pouco tempo.",
+          "pergunta": "Ele avisa que tem só 10 minutos. Como usar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apresentar em ritmo acelerado todo o portfólio, para que ele escolha o que mais interessa dentro do tempo.",
+              "reacao": "Nada fica retido.",
+              "aderente": false,
+              "efeito": {
+                "necessidade": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Fazer duas perguntas sobre o problema que mais custa e combinar aprofundar depois.",
+              "reacao": "Ele conta das paradas e aceita nova conversa.",
+              "aderente": true,
+              "efeito": {
+                "necessidade": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir que ele mesmo diga qual serviço quer comprar.",
+              "reacao": "Ele não sabe, e desiste.",
+              "aderente": false,
+              "efeito": {
+                "necessidade": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Interesse confirmado.",
+      "pergunta": "Como saber se a oportunidade é viável?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Considerar fechada, pois o contato demonstrou interesse.",
+          "reacao": "A proposta para numa pessoa que não decide.",
+          "aderente": false,
+          "efeito": {
+            "decisor": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Perguntar só se a empresa tem dinheiro.",
+          "reacao": "O contato se ofende.",
+          "aderente": false,
+          "efeito": {
+            "decisor": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Entender quem decide, qual o prazo e o que pesa na escolha.",
+          "reacao": "Você descobre que o diretor de operações aprova.",
+          "aderente": true,
+          "efeito": {
+            "decisor": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O cliente ainda não contou o que precisa.",
+        "B": "O cliente descreve paradas frequentes.",
+        "C": "O cliente desconversa sobre valores."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Sinais de dúvida.",
+          "pergunta": "O contato diz que 'precisa ver com o pessoal'. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Mostrar que a condição atual vale só até sexta, para que ele leve o assunto ao pessoal com urgência e traga um sim.",
+              "reacao": "Ele recua.",
+              "aderente": false,
+              "efeito": {
+                "decisor": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aguardar que ele volte quando quiser.",
+              "reacao": "A oportunidade evapora.",
+              "aderente": false,
+              "efeito": {
+                "decisor": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Perguntar quem participa da decisão e se faz sentido uma conversa com essa pessoa.",
+              "reacao": "O diretor entra na próxima reunião.",
+              "aderente": true,
+              "efeito": {
+                "decisor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A conversa perdeu o rumo.",
+          "pergunta": "Como retomar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Enviar uma proposta padrão para forçar uma resposta.",
+              "reacao": "A proposta não tem a ver com ele.",
+              "aderente": false,
+              "efeito": {
+                "decisor": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Retornar em dias alternados com novidades da empresa, para manter o nome em evidência até ele voltar ao assunto.",
+              "reacao": "Suas ligações passam a ser ignoradas.",
+              "aderente": false,
+              "efeito": {
+                "decisor": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Resumir o problema que ele citou e perguntar se resolvê-lo é prioridade e para quem.",
+              "reacao": "Fica claro o que importa e quem decide.",
+              "aderente": true,
+              "efeito": {
+                "decisor": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fim da reunião.",
+      "pergunta": "Como encerrar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Agradecer o tempo, dizer que está à disposição para o que precisarem e aguardar o retorno deles.",
+          "reacao": "Ninguém chama.",
+          "aderente": false,
+          "efeito": {
+            "proximo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Combinar o próximo passo com data: visita técnica para dimensionar as paradas.",
+          "reacao": "A visita fica agendada.",
+          "aderente": true,
+          "efeito": {
+            "proximo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Prometer uma proposta final no mesmo dia, sem visitar.",
+          "reacao": "O número sai no chute.",
+          "aderente": false,
+          "efeito": {
+            "proximo": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Falta falar com quem decide.",
+        "B": "A relação ficou frágil.",
+        "C": "Você sabe quem decide e o prazo."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Cliente hesitante.",
+          "pergunta": "Que compromisso pedir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "A assinatura de um contrato de um ano.",
+              "reacao": "É cedo demais.",
+              "aderente": false,
+              "efeito": {
+                "proximo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Algo pequeno e útil: 30 minutos com o diretor para olhar os números das paradas.",
+              "reacao": "Ele concorda.",
+              "aderente": true,
+              "efeito": {
+                "proximo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Nenhum por enquanto: enviar o material institucional e deixar que ele procure você quando fizer sentido para ele.",
+              "reacao": "A conversa termina ali.",
+              "aderente": false,
+              "efeito": {
+                "proximo": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Quase sem abertura.",
+          "pergunta": "O que ainda dá para fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Enviar uma mensagem pedindo uma resposta definitiva até o fim da semana, para saber se vale continuar investindo.",
+              "reacao": "Ele encerra o assunto.",
+              "aderente": false,
+              "efeito": {
+                "proximo": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar um resumo do que entendeu, com uma sugestão objetiva, e pedir uma data para retorno.",
+              "reacao": "Ele responde com um dia possível.",
+              "aderente": true,
+              "efeito": {
+                "proximo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Desistir sem registrar nada.",
+              "reacao": "Outra pessoa repetirá os mesmos erros.",
+              "aderente": false,
+              "efeito": {
+                "proximo": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Depois da reunião.",
+      "pergunta": "O que registrar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Necessidade, decisor, prazo e próximo passo no registro comercial, no mesmo dia.",
+          "reacao": "O funil mostra a situação real.",
+          "aderente": true,
+          "efeito": {
+            "crm": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Nada ainda; só quando virar venda.",
+          "reacao": "Detalhes se perdem e o acompanhamento falha.",
+          "aderente": false,
+          "efeito": {
+            "crm": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Marcar como '90% de chance' para mostrar resultado.",
+          "reacao": "A previsão da equipe fica errada.",
+          "aderente": false,
+          "efeito": {
+            "crm": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Não há data para o próximo passo.",
+        "B": "A visita está na agenda.",
+        "C": "A promessa de proposta criou pressão."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Oportunidade incerta.",
+          "pergunta": "Como classificar no funil?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Como em qualificação, anotando o que falta confirmar e quando fará contato.",
+              "reacao": "Você sabe exatamente o que buscar.",
+              "aderente": true,
+              "efeito": {
+                "crm": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Como quase ganha, já que houve conversa e interesse, para manter prioridade na carteira.",
+              "reacao": "A meta se apoia em ilusão.",
+              "aderente": false,
+              "efeito": {
+                "crm": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apagar, pois dá trabalho acompanhar.",
+              "reacao": "Um possível cliente some.",
+              "aderente": false,
+              "efeito": {
+                "crm": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Contato provavelmente perdido.",
+          "pergunta": "O que fazer com ele?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar o motivo e programar um retorno em momento oportuno.",
+              "reacao": "O aprendizado fica e a porta não se fecha.",
+              "aderente": true,
+              "efeito": {
+                "crm": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar como culpa do cliente.",
+              "reacao": "Nada se aprende.",
+              "aderente": false,
+              "efeito": {
+                "crm": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Manter um contato semanal com ofertas e novidades até que ele decida reabrir a conversa.",
+              "reacao": "O contato bloqueia o número.",
+              "aderente": false,
+              "efeito": {
+                "crm": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você respondeu rápido, ouviu, achou quem decide e saiu com próximo passo registrado.",
+    "medio": "A conversa andou, mas faltou entender melhor ou amarrar o próximo passo.",
+    "baixo": "O foco ficou em empurrar a oferta; reveja escuta e qualificação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}
