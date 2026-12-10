@@ -104,6 +104,11 @@ function PainelCompleto({ painel }: { painel: LabPainel }) {
   const iniciar = useIniciarTeste();
   const { indicadores, evolucao } = painel;
   const ultimo = resumoDoUltimoTeste(evolucao.pontos, evolucao.tendenciaDisponivel);
+  // O teste por cenários não mede skills nem estilo: sem dado, esses quadros não aparecem (senão
+  // prometeriam algo que nunca chega). Quem tem dado de testes anteriores continua vendo.
+  const porCenarios = painel.modoDoTeste === "cenarios";
+  const mostrarSkills = !porCenarios || painel.skills.some((s) => s.nivel !== null);
+  const mostrarEstilo = !porCenarios || painel.tipoDePerfil.disponivel;
 
   return (
     <>
@@ -314,47 +319,52 @@ function PainelCompleto({ painel }: { painel: LabPainel }) {
         </Cartao>
       </div>
 
-      <Cartao
-        id="skills"
-        titulo="Suas skills"
-        descricao="O nível mais recente de cada skill, de 1 a 5. O nível validado pelo RH, quando houver, substitui o calculado."
-      >
-        <div className="grid gap-8 lg:grid-cols-2">
-          {painel.skills.some((s) => s.nivel !== null) ? (
-            <Suspense fallback={<AguardandoGrafico />}>
-              <RadarDeSkills skills={painel.skills} />
-            </Suspense>
-          ) : (
-            <p className="self-center text-lab-pequeno text-lab-tinta-2">
-              O radar das suas skills aparece depois do primeiro teste concluído.
-            </p>
-          )}
-          <ul className="divide-y divide-lab-linha">
-            {painel.skills.map((skill) => (
-              <LinhaDeSkill key={skill.skillId} skill={skill} />
-            ))}
-          </ul>
-        </div>
-      </Cartao>
+      {mostrarSkills ? (
+        <Cartao
+          id="skills"
+          titulo="Suas skills"
+          descricao="O nível mais recente de cada skill, de 1 a 5. O nível validado pelo RH, quando houver, substitui o calculado."
+        >
+          <div className="grid gap-8 lg:grid-cols-2">
+            {painel.skills.some((s) => s.nivel !== null) ? (
+              <Suspense fallback={<AguardandoGrafico />}>
+                <RadarDeSkills skills={painel.skills} />
+              </Suspense>
+            ) : (
+              <p className="self-center text-lab-pequeno text-lab-tinta-2">
+                O radar das suas skills aparece depois do primeiro teste concluído.
+              </p>
+            )}
+            <ul className="divide-y divide-lab-linha">
+              {painel.skills.map((skill) => (
+                <LinhaDeSkill key={skill.skillId} skill={skill} />
+              ))}
+            </ul>
+          </div>
+        </Cartao>
+      ) : null}
 
       <div className="grid gap-8 xl:grid-cols-2">
-        <Cartao
-          className={painel.sugestoes.itens.length > 0 ? "" : "xl:col-span-2"}
-          titulo="Seu estilo de liderança"
-          descricao="Como você costuma conduzir a equipe, a partir das suas escolhas."
-        >
-          {painel.tipoDePerfil.disponivel ? (
-            <QuadranteDeEstilos perfil={painel.tipoDePerfil} />
-          ) : (
-            <p className="text-lab-pequeno leading-6 text-lab-tinta-2">
-              Seu perfil aparece depois de {painel.tipoDePerfil.testesNecessarios} testes
-              concluídos. Você fez {painel.tipoDePerfil.testesFeitos}.
-            </p>
-          )}
-        </Cartao>
+        {mostrarEstilo ? (
+          <Cartao
+            className={painel.sugestoes.itens.length > 0 ? "" : "xl:col-span-2"}
+            titulo="Seu estilo de liderança"
+            descricao="Como você costuma conduzir a equipe, a partir das suas escolhas."
+          >
+            {painel.tipoDePerfil.disponivel ? (
+              <QuadranteDeEstilos perfil={painel.tipoDePerfil} />
+            ) : (
+              <p className="text-lab-pequeno leading-6 text-lab-tinta-2">
+                Seu perfil aparece depois de {painel.tipoDePerfil.testesNecessarios} testes
+                concluídos. Você fez {painel.tipoDePerfil.testesFeitos}.
+              </p>
+            )}
+          </Cartao>
+        ) : null}
 
         {painel.sugestoes.itens.length > 0 ? (
           <Cartao
+            className={mostrarEstilo ? "" : "xl:col-span-2"}
             titulo="Sugestões para você"
             {...(painel.sugestoes.origem
               ? { acao: <SeloDeValidacao status={painel.sugestoes.origem.statusValidacao} /> }

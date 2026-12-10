@@ -115,10 +115,11 @@ export function Palco({
     <div
       className={cn(
         "palco relative isolate w-full overflow-hidden rounded-mf-conteiner shadow-mf-3",
-        // No celular o quadro é alto (o painel cabe dentro); do tablet para cima, cinema 16:9.
+        // No celular o quadro cresce com o painel (quem rola é a página, nunca o painel por dentro). Do
+        // tablet para cima, cinema 16:9, sem passar da altura da janela (o botão de confirmar fica à vista).
         telaCheia.ativa
           ? "h-full rounded-none"
-          : "h-[78svh] min-h-[520px] md:aspect-video md:h-auto md:min-h-0"
+          : "min-h-[max(78svh,520px)] md:aspect-video md:min-h-[460px] md:max-h-[max(460px,calc(100svh-8.5rem))]"
       )}
     >
       <svg
@@ -168,7 +169,7 @@ export function Palco({
       />
 
       {/* HUD */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-3 sm:p-4">
+      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-4">
         <div className="flex min-w-0 items-center gap-2 text-xs">
           {hud.hora ? (
             <span className="rounded-md bg-black/50 px-2 py-1 font-mono tabular-nums text-white">
@@ -232,8 +233,16 @@ export function Palco({
       </div>
 
       {/* Legenda e painel, dentro do quadro */}
-      {/* Altura definida (abaixo do HUD): o painel encolhe e rola por dentro, sem sair do quadro. */}
-      <div className="absolute inset-x-0 bottom-0 top-16 z-10 flex flex-col justify-end gap-3 p-3 sm:p-5 [&>*]:shrink-0 [&>section]:min-h-0 [&>section]:shrink">
+      {/* Em tela cheia e do tablet para cima: altura definida (abaixo do HUD), e o painel rola por dentro
+          se não couber. No celular fica no fluxo da página e empurra o quadro para baixo. */}
+      <div
+        className={cn(
+          "z-10 flex flex-col justify-end gap-3 p-3 sm:p-5 [&>*]:shrink-0 [&>section]:min-h-0 [&>section]:shrink",
+          telaCheia.ativa
+            ? "absolute inset-x-0 bottom-0 top-16"
+            : "relative min-h-[inherit] pt-20 sm:pt-20 md:absolute md:inset-x-0 md:bottom-0 md:top-16 md:min-h-0 md:pt-5"
+        )}
+      >
         {legenda}
         {children}
       </div>
