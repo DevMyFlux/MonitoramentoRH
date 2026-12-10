@@ -77,6 +77,11 @@ describe("molde do público", () => {
       "supervisor",
       "coordenador",
       "supervisor",
+      "encarregado",
+      // Os perfis específicos: consultoria, dados, comercial e apoio administrativo.
+      "supervisor",
+      "encarregado",
+      "encarregado",
       "encarregado"
     ]);
   });

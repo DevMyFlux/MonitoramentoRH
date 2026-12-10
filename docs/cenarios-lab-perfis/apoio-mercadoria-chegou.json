@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "apoio-mercadoria-chegou",
+  "area": "gestao",
+  "title": "A mercadoria chegou",
+  "tema": "Conferência, Neovero e nota fiscal",
+  "dificuldade": 1,
+  "visual": "Uma doca de recebimento onde cada caixa ganha um selo conforme é conferida com o pedido e a nota.",
+  "intro": "O fornecedor entrega caixas de lâmpadas e reatores. A nota diz 50 lâmpadas e 10 reatores. O entregador está com pressa e pede que você assine o canhoto.",
+  "publico": "apoio-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "apoio-mercadoria-chegou",
+  "questions": [
+    {
+      "cena": "Caixas na doca.",
+      "pergunta": "O que fazer antes de assinar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Assinar o canhoto para liberar o entregador e fazer a conferência completa com calma logo em seguida.",
+          "reacao": "A falta aparece quando já não há como provar.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Conferir apenas se o número de caixas parece certo.",
+          "reacao": "A caixa dos reatores vem incompleta sem ninguém notar.",
+          "aderente": false,
+          "efeito": {
+            "conferencia": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Conferir quantidade, modelo e estado das caixas com a nota e o pedido de compra.",
+          "reacao": "Há 50 lâmpadas e só 8 reatores.",
+          "aderente": true,
+          "efeito": {
+            "conferencia": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Divergência na entrega.",
+      "pergunta": "Como registrar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Anotar a falta no canhoto, fotografar e avisar compras e o fornecedor no mesmo dia.",
+          "reacao": "O fornecedor reconhece e programa o envio.",
+          "aderente": true,
+          "efeito": {
+            "divergencia": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Aceitar e esperar que o fornecedor perceba.",
+          "reacao": "Ele não percebe, mas cobra o valor cheio.",
+          "aderente": false,
+          "efeito": {
+            "divergencia": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Comentar com um colega do almoxarifado, que costuma falar com o fornecedor, e seguir com o trabalho.",
+          "reacao": "A informação não chega a quem resolve.",
+          "aderente": false,
+          "efeito": {
+            "divergencia": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O canhoto foi assinado sem ressalva.",
+        "B": "Só o número de caixas foi contado.",
+        "C": "Faltam 2 reatores."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "A assinatura já foi dada.",
+          "pergunta": "Depois você percebe que faltam 2 reatores. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Avisar imediatamente compras e o fornecedor, com fotos e a contagem, e registrar o ocorrido.",
+              "reacao": "O fornecedor aceita verificar.",
+              "aderente": true,
+              "efeito": {
+                "divergencia": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Completar a diferença com reatores do estoque antigo, para o recebimento fechar com a nota e a OS seguir.",
+              "reacao": "O erro muda de lugar.",
+              "aderente": false,
+              "efeito": {
+                "divergencia": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Esperar o inventário para ver se aparece.",
+              "reacao": "O prazo de reclamação vence.",
+              "aderente": false,
+              "efeito": {
+                "divergencia": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Lançamento no Neovero.",
+      "pergunta": "Que quantidade de reatores lançar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Os 10 da nota, já que o resto vai chegar.",
+          "reacao": "Alguém conta com reator que não existe.",
+          "aderente": false,
+          "efeito": {
+            "neovero": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Os 8 recebidos, com observação de 2 pendentes.",
+          "reacao": "O estoque mostra a verdade.",
+          "aderente": true,
+          "efeito": {
+            "neovero": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Nada, até a entrega completa.",
+          "reacao": "Os 8 que estão na prateleira ficam invisíveis.",
+          "aderente": false,
+          "efeito": {
+            "neovero": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A falta está documentada.",
+        "B": "Ninguém formalizou a falta.",
+        "C": "A informação ficou na conversa."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Dúvida sobre o que chegou.",
+          "pergunta": "O que fazer antes de lançar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Lançar o que está na nota, que é o documento oficial, e corrigir depois se a contagem mostrar diferença.",
+              "reacao": "O saldo nasce errado.",
+              "aderente": false,
+              "efeito": {
+                "neovero": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Contar de novo e lançar exatamente o que está fisicamente no estoque.",
+              "reacao": "O sistema fica correto.",
+              "aderente": true,
+              "efeito": {
+                "neovero": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Lançar um número aproximado.",
+              "reacao": "Estoque não aceita aproximação.",
+              "aderente": false,
+              "efeito": {
+                "neovero": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Já lançaram 10 no sistema.",
+          "pergunta": "Há só 8 na prateleira. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Deixar como está até chegarem os 2.",
+              "reacao": "A equipe reserva o que não tem.",
+              "aderente": false,
+              "efeito": {
+                "neovero": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir para 8 com o motivo registrado e avisar quem planeja a OS.",
+              "reacao": "O erro não vira parada de serviço.",
+              "aderente": true,
+              "efeito": {
+                "neovero": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Excluir o lançamento inteiro da nota e refazer tudo somente quando os dois reatores chegarem.",
+              "reacao": "As 50 lâmpadas também somem.",
+              "aderente": false,
+              "efeito": {
+                "neovero": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Envio da nota pelo MyFlux.",
+      "pergunta": "Como enviar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Enviar a nota legível, ligada ao pedido, informando a pendência dos 2 reatores.",
+          "reacao": "O financeiro sabe o que pode pagar.",
+          "aderente": true,
+          "efeito": {
+            "nota": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar a nota assim que ela chegar, sem observações, e tratar a pendência direto com o fornecedor.",
+          "reacao": "O valor cheio é programado.",
+          "aderente": false,
+          "efeito": {
+            "nota": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Guardar a nota até a entrega completa.",
+          "reacao": "A nota se perde e o prazo fiscal aperta.",
+          "aderente": false,
+          "efeito": {
+            "nota": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O sistema mostra itens a mais.",
+        "B": "O estoque está fiel ao que chegou.",
+        "C": "O material não aparece no sistema."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Financeiro cobrando a nota.",
+          "pergunta": "A pendência ainda não foi resolvida. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Enviar já, com a ressalva escrita e o contato de quem está tratando a pendência.",
+              "reacao": "Nada é pago errado nem atrasa.",
+              "aderente": true,
+              "efeito": {
+                "nota": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Enviar sem ressalva para parar a cobrança.",
+              "reacao": "O erro segue para o pagamento.",
+              "aderente": false,
+              "efeito": {
+                "nota": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Responder que a nota segue assim que a pendência for resolvida, para o financeiro não pagar nada antes da hora.",
+              "reacao": "A nota vence.",
+              "aderente": false,
+              "efeito": {
+                "nota": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A nota foi enviada duas vezes.",
+          "pergunta": "Como resolver?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Avisar o financeiro qual envio vale e pedir o cancelamento do repetido.",
+              "reacao": "O pagamento em dobro é evitado.",
+              "aderente": true,
+              "efeito": {
+                "nota": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aguardar a conciliação do financeiro, que costuma identificar envios repetidos antes de pagar.",
+              "reacao": "Ele pode não notar.",
+              "aderente": false,
+              "efeito": {
+                "nota": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Enviar uma terceira vez, com a observação certa.",
+              "reacao": "Agora são três registros.",
+              "aderente": false,
+              "efeito": {
+                "nota": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Uma OS aguarda os reatores.",
+      "pergunta": "O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Esperar que ele pergunte.",
+          "reacao": "A equipe fica parada sem necessidade.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dizer que chegou tudo, para não preocupar.",
+          "reacao": "No meio do serviço faltam peças.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Avisar o responsável pela OS que há 8 disponíveis e quando chegam os outros 2.",
+          "reacao": "Ele adianta a maior parte do serviço.",
+          "aderente": true,
+          "efeito": {
+            "os": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O financeiro tem a informação certa.",
+        "B": "O pagamento está em risco de sair errado.",
+        "C": "A nota ficou parada."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O responsável pela OS está cobrando.",
+          "pergunta": "Sem data do fornecedor, o que dizer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar que deve chegar amanhã, que é o prazo comum desse fornecedor, para a equipe já se programar.",
+              "reacao": "A equipe se programa em vão.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer que é assunto de compras.",
+              "reacao": "Ele fica sem resposta.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Informar o que há agora, que a data ainda será confirmada e quando você retorna.",
+              "reacao": "Ele planeja com informação real.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A equipe está parada esperando.",
+          "pergunta": "Como ajudar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar sem dar baixa, para ir mais rápido.",
+              "reacao": "O estoque volta a ficar errado.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir que aguardem a entrega completa, para executar o serviço de uma vez só e dar uma única baixa.",
+              "reacao": "O dia é perdido.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Confirmar o saldo real, entregar os 8 com baixa na OS e acionar compras com urgência.",
+              "reacao": "O serviço anda e a pendência tem dono.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você conferiu, registrou, lançou o real e avisou quem dependia do material.",
+    "medio": "A entrega andou, mas algum registro ou aviso ficou para trás.",
+    "baixo": "A pressa venceu a conferência; reveja recebimento, lançamento e envio da nota."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

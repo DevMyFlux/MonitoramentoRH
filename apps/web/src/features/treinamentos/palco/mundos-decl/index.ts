@@ -2,9 +2,10 @@
 import type { MundoDecl } from "../declarativo";
 import { mundosAdm } from "./adm";
 import { mundosCoo } from "./coo";
+import { mundosDosPerfis } from "./perfis";
 import { mundosRh } from "./rh";
 import { mundosSup } from "./sup";
 
 export const mundosDeclarativos: Readonly<Record<string, MundoDecl>> = Object.fromEntries(
-  [...mundosAdm, ...mundosCoo, ...mundosRh, ...mundosSup].map((m) => [m.id, m])
+  [...mundosAdm, ...mundosCoo, ...mundosRh, ...mundosSup, ...mundosDosPerfis].map((m) => [m.id, m])
 );

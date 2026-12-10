@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "apoio-tres-urgencias",
+  "area": "gestao",
+  "title": "Fim de mês com três urgências",
+  "tema": "Priorização entre OS, notas, estoque e compras",
+  "dificuldade": 3,
+  "visual": "Três relógios correndo em ritmos diferentes sobre uma mesa onde OS, notas e caixas disputam espaço.",
+  "intro": "São 14h do último dia do mês. Uma OS crítica do ar-condicionado da sala de servidores está parada por falta de uma peça; seis notas precisam ir pelo MyFlux até as 17h; e o Neovero diz que há a peça em estoque, mas ninguém a encontra.",
+  "publico": "apoio-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "apoio-tres-urgencias",
+  "questions": [
+    {
+      "cena": "Três urgências na mesa.",
+      "pergunta": "Como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fazer primeiro as seis notas, que têm hora marcada e dependem só de você, e depois cuidar da OS com calma.",
+          "reacao": "A sala de servidores esquenta por três horas.",
+          "aderente": false,
+          "efeito": {
+            "prioridade": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Avaliar o impacto de cada uma, acionar já a busca da peça e reservar horário para as notas.",
+          "reacao": "Duas frentes andam em paralelo.",
+          "aderente": true,
+          "efeito": {
+            "prioridade": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Largar o resto e procurar a peça pessoalmente até encontrar.",
+          "reacao": "As notas ficam para depois do prazo.",
+          "aderente": false,
+          "efeito": {
+            "prioridade": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "A peça não aparece.",
+      "pergunta": "O Neovero mostra 1 unidade. Como procurar de forma eficiente?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ver o último movimento no Neovero e as OS recentes com a peça, e confirmar com quem retirou.",
+          "reacao": "Ela saiu há uma semana em outra OS, sem baixa.",
+          "aderente": true,
+          "efeito": {
+            "estoque": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Vasculhar o almoxarifado prateleira por prateleira até ter certeza.",
+          "reacao": "Uma hora se passa e nada.",
+          "aderente": false,
+          "efeito": {
+            "estoque": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Confiar no saldo do Neovero e avisar a equipe de que a peça está no estoque, só fora do lugar habitual.",
+          "reacao": "O técnico perde tempo procurando.",
+          "aderente": false,
+          "efeito": {
+            "estoque": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A temperatura da sala já preocupa.",
+        "B": "A busca começou e as notas têm horário.",
+        "C": "São 15h e nenhuma nota foi enviada."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Pouco tempo para investigar.",
+          "pergunta": "Qual o caminho mais curto?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Consultar o histórico do item e ligar para o técnico da última OS relacionada.",
+              "reacao": "Em dez minutos se sabe que ela foi usada.",
+              "aderente": true,
+              "efeito": {
+                "estoque": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mandar mensagem no grupo geral da manutenção perguntando quem viu a peça e esperar as respostas.",
+              "reacao": "As respostas chegam à noite.",
+              "aderente": false,
+              "efeito": {
+                "estoque": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Lançar uma nova entrada no Neovero para regularizar.",
+              "reacao": "O sistema passa a ter duas peças que não existem.",
+              "aderente": false,
+              "efeito": {
+                "estoque": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "É preciso comprar hoje.",
+      "pergunta": "O fornecedor habitual entrega amanhã; outro entrega em 2 horas, 40% mais caro e sem cadastro. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Comprar com o próprio dinheiro de quem entrega em 2 horas e pedir reembolso depois.",
+          "reacao": "A compra fica fora do processo e sem garantia.",
+          "aderente": false,
+          "efeito": {
+            "peca": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir ao fornecedor habitual, seguindo o cadastro, e remarcar a OS para amanhã.",
+          "reacao": "Os servidores passam a noite em risco.",
+          "aderente": false,
+          "efeito": {
+            "peca": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levar as duas opções ao gestor, com risco e custo, e pedir compra emergencial pelo procedimento.",
+          "reacao": "A emergência é aprovada com registro.",
+          "aderente": true,
+          "efeito": {
+            "peca": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A peça foi usada em outra OS, sem baixa.",
+        "B": "A peça ainda não foi localizada.",
+        "C": "A equipe procura algo que não está lá."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Gestor em reunião.",
+          "pergunta": "Como conseguir a decisão?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aprovar por conta própria a compra mais rápida e registrar a autorização depois que o gestor sair da reunião.",
+              "reacao": "A compra é contestada depois.",
+              "aderente": false,
+              "efeito": {
+                "peca": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar a reunião acabar para falar com calma.",
+              "reacao": "O fornecedor rápido fecha.",
+              "aderente": false,
+              "efeito": {
+                "peca": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mandar mensagem curta com impacto, opções e prazo, e acionar quem o substitui na aprovação.",
+              "reacao": "O substituto aprova em quinze minutos.",
+              "aderente": true,
+              "efeito": {
+                "peca": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Sala esquentando e sem aprovação.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pegar a peça de outro equipamento sem avisar ninguém.",
+              "reacao": "Outro sistema para.",
+              "aderente": false,
+              "efeito": {
+                "peca": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar na OS que não houve aprovação a tempo e programar a compra para a primeira hora de amanhã.",
+              "reacao": "A parada dura a noite inteira.",
+              "aderente": false,
+              "efeito": {
+                "peca": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Escalar ao nível seguinte com o risco descrito e pedir solução provisória à manutenção.",
+              "reacao": "A decisão sai e o dano é contido.",
+              "aderente": true,
+              "efeito": {
+                "peca": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "São 16h20.",
+      "pergunta": "Faltam as seis notas e uma tem valor diferente do pedido. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Enviar as seis para cumprir o prazo e pedir ao fornecedor um acerto da diferença na compra do mês que vem.",
+          "reacao": "O pagamento errado é programado.",
+          "aderente": false,
+          "efeito": {
+            "notas": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Enviar as cinco corretas e reter a divergente, avisando financeiro e fornecedor do motivo.",
+          "reacao": "O prazo é cumprido sem pagar errado.",
+          "aderente": true,
+          "efeito": {
+            "notas": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Segurar as seis até resolver a divergente, para enviar o lote completo.",
+          "reacao": "Cinco notas atrasam por causa de uma.",
+          "aderente": false,
+          "efeito": {
+            "notas": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A compra correu fora do processo.",
+        "B": "A OS ficou para amanhã.",
+        "C": "A peça está a caminho, com aprovação."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Tempo curtíssimo.",
+          "pergunta": "Só dá para conferir bem algumas. Quais primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "As mais simples, para enviar o maior número possível.",
+              "reacao": "A que vencia hoje fica.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "As de vencimento imediato e maior valor, informando ao financeiro o que ainda falta.",
+              "reacao": "O risco maior é coberto.",
+              "aderente": true,
+              "efeito": {
+                "notas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Enviar as seis de uma vez para garantir o prazo e fazer a conferência com calma no começo do mês seguinte.",
+              "reacao": "Uma vai em duplicidade.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Não há como enviar tudo.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Anexar as notas com os dados que já estiverem preenchidos, para constarem no prazo e completar depois.",
+              "reacao": "Voltam todos.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Avisar o financeiro agora, enviar o que está conferido e combinar o prazo do restante.",
+              "reacao": "A multa é reduzida ou evitada.",
+              "aderente": true,
+              "efeito": {
+                "notas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não dizer nada e enviar tudo amanhã cedo.",
+              "reacao": "O fechamento sai errado.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Dia seguinte.",
+      "pergunta": "O que propor para isso não se repetir?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Um comunicado pedindo que todos se organizem melhor antes do fechamento.",
+          "reacao": "Nada muda.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Uma escala fixa de hora extra em todo fim de mês.",
+          "reacao": "A urgência vira rotina.",
+          "aderente": false,
+          "efeito": {
+            "equipe": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Baixa obrigatória por OS, estoque mínimo de peças críticas e notas enviadas ao longo do mês.",
+          "reacao": "As três causas são atacadas.",
+          "aderente": true,
+          "efeito": {
+            "equipe": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Há pagamento errado em andamento.",
+        "B": "As notas seguiram, com a pendência sinalizada.",
+        "C": "As notas atrasaram."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O gestor pede um resumo.",
+          "pergunta": "O que incluir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apenas o que foi resolvido, deixando as pendências para tratar quando houver uma solução pronta.",
+              "reacao": "A pendência estoura sem aviso.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "A lista de quem errou em cada etapa.",
+              "reacao": "Ninguém mais avisa os problemas.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "O que houve, o que foi decidido, o que ficou pendente e uma proposta para cada causa.",
+              "reacao": "Ele aprova o estoque mínimo.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Houve prejuízo.",
+          "pergunta": "Como tratar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assumir tudo e não relatar, para encerrar o assunto.",
+              "reacao": "As falhas de processo continuam.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apontar que a causa foi a baixa não registrada pelo técnico e pedir que ele seja orientado a não repetir.",
+              "reacao": "Só uma das causas é vista.",
+              "aderente": false,
+              "efeito": {
+                "equipe": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Registrar os fatos sem caçar culpados e propor controles de estoque, compra de emergência e prazo.",
+              "reacao": "A equipe ganha um plano.",
+              "aderente": true,
+              "efeito": {
+                "equipe": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você priorizou pelo impacto, achou a origem, comprou pelo processo, protegeu as notas e corrigiu as causas.",
+    "medio": "Você apagou os incêndios, mas deixou risco ou registro para trás.",
+    "baixo": "A urgência do momento decidiu; reveja prioridade, aprovação, conferência e comunicação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

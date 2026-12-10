@@ -1,0 +1,521 @@
+{
+  "formato": 2,
+  "slug": "dados-relatorio-contraditorio",
+  "area": "operacao",
+  "title": "O relatório que não fecha",
+  "tema": "Integridade de dados e decisão com múltiplas fontes",
+  "dificuldade": 3,
+  "visual": "Três painéis (OS, notas e consumo) que deveriam se encaixar como engrenagens e rangem onde os dados se contradizem.",
+  "intro": "No fechamento mensal, as OS concluídas caíram 20%, o gasto com peças subiu 30%, o diesel do gerador dobrou e há duas notas parecidas lançadas no MyFlux. Seu gestor precisa do relatório amanhã para decidir um corte de orçamento.",
+  "publico": "analise-dados-operacional",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "dados-relatorio-contraditorio",
+  "questions": [
+    {
+      "cena": "Quatro indicadores em conflito.",
+      "pergunta": "Com um dia de prazo, como começar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Revisar cada lançamento do mês, em ordem, até o fim.",
+          "reacao": "O prazo acaba antes de chegar ao que importa.",
+          "aderente": false,
+          "efeito": {
+            "fontes": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Montar primeiro todos os gráficos do modelo mensal com os dados atuais e investigar as diferenças se sobrar tempo.",
+          "reacao": "O relatório fica bonito e possivelmente errado.",
+          "aderente": false,
+          "efeito": {
+            "fontes": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Priorizar o que pode mudar a decisão de corte: cruzar gasto com peças, OS e notas, depois o diesel.",
+          "reacao": "Você ataca o que pesa na decisão.",
+          "aderente": true,
+          "efeito": {
+            "fontes": "ok",
+            "clima": "calmo"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Notas no MyFlux.",
+      "pergunta": "Duas notas têm mesmo fornecedor e valor, com números diferentes. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Comparar itens, pedidos e recebimento físico antes de classificar como duplicidade ou duas compras.",
+          "reacao": "Eram uma nota e a sua substituta, ambas lançadas.",
+          "aderente": true,
+          "efeito": {
+            "notas": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Excluir a nota lançada por último, já que fornecedor e valor são idênticos, e registrar que o gasto com peças foi corrigido.",
+          "reacao": "Se fossem duas compras, some um gasto real.",
+          "aderente": false,
+          "efeito": {
+            "notas": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Manter as duas, pois já estão no sistema.",
+          "reacao": "O gasto com peças aparece inflado.",
+          "aderente": false,
+          "efeito": {
+            "notas": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Metade do mês ainda está por revisar.",
+        "B": "Os gráficos estão prontos, sem análise.",
+        "C": "Você isola as divergências que pesam na decisão."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Falta comprovante de recebimento.",
+          "pergunta": "Como tratar as duas notas agora?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Sinalizar como possível duplicidade, pedir confirmação ao fornecedor e mostrar o gasto com e sem ela.",
+              "reacao": "A incerteza fica visível e dimensionada.",
+              "aderente": true,
+              "efeito": {
+                "notas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Somar as duas e não comentar.",
+              "reacao": "O corte pode se basear em gasto que não existe.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Considerar a segunda nota como duplicada pela experiência com esse fornecedor e retirá-la do total, sem destacar isso no relatório.",
+              "reacao": "O relatório afirma o que não se sabe.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O pagamento das duas está programado.",
+          "pergunta": "O que fazer primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Avisar já o financeiro para reter a suspeita até a conferência, com a evidência.",
+              "reacao": "Evita-se pagar duas vezes.",
+              "aderente": true,
+              "efeito": {
+                "notas": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Concluir o relatório de amanhã e incluir a suspeita em uma seção de observações para o financeiro ler.",
+              "reacao": "O pagamento sai antes do alerta.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apagar uma nota para o sistema não pagar.",
+              "reacao": "Altera-se registro fiscal sem controle.",
+              "aderente": false,
+              "efeito": {
+                "notas": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Consumo do gerador.",
+      "pergunta": "O diesel dobrou. A energia da rede também caiu em uma semana. Qual leitura é mais sólida?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Concluir que há desvio de combustível e reportar.",
+          "reacao": "Acusa-se sem base.",
+          "aderente": false,
+          "efeito": {
+            "diesel": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Verificar se houve queda de energia e horas de gerador no período antes de supor desvio ou vazamento.",
+          "reacao": "O registro mostra 4 dias de falta de energia.",
+          "aderente": true,
+          "efeito": {
+            "diesel": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Tratar como erro de lançamento e usar a média.",
+          "reacao": "Um evento real é apagado do relatório.",
+          "aderente": false,
+          "efeito": {
+            "diesel": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A duplicidade foi esclarecida.",
+        "B": "As notas seguem sob dúvida.",
+        "C": "O gasto pode estar errado."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Não há registro das horas do gerador.",
+          "pergunta": "Como avaliar o diesel?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Substituir o consumo deste mês pela média dos três anteriores, que é mais estável e evita distorcer a comparação.",
+              "reacao": "O relatório deixa de ser deste mês.",
+              "aderente": false,
+              "efeito": {
+                "diesel": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Estimar as horas pela queda na energia da rede, comparar com o consumo do equipamento e declarar a estimativa.",
+              "reacao": "A ordem de grandeza bate e a lacuna fica registrada.",
+              "aderente": true,
+              "efeito": {
+                "diesel": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Deixar o diesel fora do relatório.",
+              "reacao": "O gestor não vê um custo relevante.",
+              "aderente": false,
+              "efeito": {
+                "diesel": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Circula a suspeita contra um operador.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Citar o nome no relatório como possível responsável.",
+              "reacao": "Uma pessoa é exposta sem prova.",
+              "aderente": false,
+              "efeito": {
+                "diesel": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não atribuir culpa; reunir horas de gerador, abastecimentos e queda de energia e tratar com o gestor.",
+              "reacao": "A suspeita é substituída por fatos.",
+              "aderente": true,
+              "efeito": {
+                "diesel": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Informar apenas o gasto total com combustível, sem separar o gerador, para não abrir uma discussão antes da decisão.",
+              "reacao": "Se houver desvio ou falha, continua.",
+              "aderente": false,
+              "efeito": {
+                "diesel": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Reunião com o gestor.",
+      "pergunta": "Ele quer um número único: cortar 15% de peças? Como responder?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Mostrar que parte da alta é duplicidade e emergência, que a queda de OS indica risco, e comparar cenários.",
+          "reacao": "O corte é revisto para não parar a manutenção.",
+          "aderente": true,
+          "efeito": {
+            "gestor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Confirmar o corte de 15% em peças, que é conservador diante de uma alta de 30%, e acompanhar o efeito no mês seguinte.",
+          "reacao": "Corta-se com base num número inflado.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que os dados não permitem concluir nada.",
+          "reacao": "O gestor decide sem você.",
+          "aderente": false,
+          "efeito": {
+            "gestor": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O diesel virou uma acusação ou um buraco.",
+        "B": "O diesel é explicado pela falta de energia.",
+        "C": "O custo do diesel sumiu."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Há pontos ainda não confirmados.",
+          "pergunta": "Como apresentar sem travar a decisão?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Separar o confirmado do pendente e dizer como cada pendência mudaria a recomendação.",
+              "reacao": "O gestor decide conhecendo o risco.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Arredondar as pendências a favor do corte.",
+              "reacao": "A decisão herda um viés.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir mais uma semana para confirmar todas as pendências e só então apresentar uma análise completa.",
+              "reacao": "A decisão acontece sem os dados.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O corte já foi anunciado.",
+          "pergunta": "Os dados mostram que ele vai afetar manutenções críticas. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Levar rapidamente o impacto por OS crítica e propor um corte alternativo com menor risco.",
+              "reacao": "Há tempo de ajustar antes de uma parada.",
+              "aderente": true,
+              "efeito": {
+                "gestor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reorganizar o relatório destacando os dados que sustentam o corte, já que a decisão está tomada.",
+              "reacao": "O dado deixa de servir para alertar.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Enviar o alerta a toda a empresa.",
+              "reacao": "O conflito toma o lugar da correção.",
+              "aderente": false,
+              "efeito": {
+                "gestor": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Depois da entrega.",
+      "pergunta": "O que mudar para o próximo fechamento?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fazer um relatório mais longo, com mais gráficos.",
+          "reacao": "Os mesmos erros aparecem em mais páginas.",
+          "aderente": false,
+          "efeito": {
+            "processo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Concentrar em você a revisão de tudo na véspera.",
+          "reacao": "Depende de uma pessoa e de sorte.",
+          "aderente": false,
+          "efeito": {
+            "processo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Impedir nota repetida na conferência, registrar horas do gerador e fechar OS só com baixa de material.",
+          "reacao": "As três contradições deixam de nascer.",
+          "aderente": true,
+          "efeito": {
+            "processo": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O gestor ajusta o corte com base nos cenários.",
+        "B": "A decisão saiu com base frágil.",
+        "C": "A decisão foi tomada sem a análise."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Algumas falhas continuam abertas.",
+          "pergunta": "Qual atacar primeiro?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "A padronização das planilhas e dos gráficos, para que os próximos relatórios sejam lidos com mais facilidade.",
+              "reacao": "O visual melhora, o risco fica.",
+              "aderente": false,
+              "efeito": {
+                "processo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar um sistema novo.",
+              "reacao": "Os próximos meses repetem o erro.",
+              "aderente": false,
+              "efeito": {
+                "processo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "A que gera pagamento ou decisão errada: conferência de nota contra pedido e recebimento.",
+              "reacao": "O maior risco financeiro é fechado.",
+              "aderente": true,
+              "efeito": {
+                "processo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O relatório perdeu credibilidade.",
+          "pergunta": "Como recuperar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Substituir o arquivo antigo sem avisar.",
+              "reacao": "Quem percebe passa a duvidar de tudo.",
+              "aderente": false,
+              "efeito": {
+                "processo": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Mostrar que as inconsistências vieram de lançamentos de outras áreas e pedir que elas revisem os próprios dados.",
+              "reacao": "Ninguém assume a correção.",
+              "aderente": false,
+              "efeito": {
+                "processo": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Publicar a correção, explicar a origem dos erros e acordar conferências simples com os responsáveis.",
+              "reacao": "A confiança volta com método.",
+              "aderente": true,
+              "efeito": {
+                "processo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você priorizou o que mudava a decisão, separou fato de hipótese e corrigiu a origem.",
+    "medio": "Você entregou, mas alguma conclusão saiu antes da evidência ou faltou tratar a causa.",
+    "baixo": "O relatório confirmou impressões; reveja cruzamento de fontes, notas e clareza sobre incertezas."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

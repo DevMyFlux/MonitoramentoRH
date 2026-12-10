@@ -13,17 +13,22 @@ import { mundosDeclarativos } from "./mundos-decl";
 import { pacoteDeCena } from "./pacotes";
 
 const PASTA = resolve(__dirname, "../../../../../../docs/cenarios-lab-v2/ramificados");
-const arquivos = readdirSync(PASTA).filter((f) => f.endsWith(".json"));
+const PASTA_DOS_PERFIS = resolve(PASTA, "../../cenarios-lab-perfis");
+const jsonDe = (pasta: string) =>
+  readdirSync(pasta)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => resolve(pasta, f));
+const arquivos = [...jsonDe(PASTA), ...jsonDe(PASTA_DOS_PERFIS)];
 const CLIMAS = ["calmo", "tenso", "critico"];
 
-describe("cenários ramificados (36)", () => {
-  it("há 36 cenários e 36 mundos declarativos, um para cada", () => {
-    expect(arquivos).toHaveLength(36);
-    expect(Object.keys(mundosDeclarativos)).toHaveLength(36);
+describe("cenários ramificados (36 gerais + 12 por perfil)", () => {
+  it("há 48 cenários e 48 mundos declarativos, um para cada", () => {
+    expect(arquivos).toHaveLength(48);
+    expect(Object.keys(mundosDeclarativos)).toHaveLength(48);
   });
 
   describe.each(arquivos)("%s", (arquivo) => {
-    const conteudo = JSON.parse(readFileSync(resolve(PASTA, arquivo), "utf8"));
+    const conteudo = JSON.parse(readFileSync(arquivo, "utf8"));
     const decl = mundosDeclarativos[conteudo.scenePack];
 
     it("cumpre o contrato do formato 2 e aponta para um mundo que existe", () => {

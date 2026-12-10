@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "com-conta-chave",
+  "area": "comercial",
+  "title": "O maior cliente quer sair",
+  "tema": "Estratégia de conta e desenvolvimento de negócios",
+  "dificuldade": 3,
+  "visual": "Uma constelação de contratos com uma estrela principal perdendo brilho enquanto outras oportunidades piscam ao redor.",
+  "intro": "Seu maior cliente, 35% da sua carteira, avisa que vai cotar outros fornecedores depois de três atrasos de atendimento. No mesmo mês ele estuda abrir duas unidades, e um cliente novo, grande, exigiria quase toda a capacidade livre da operação.",
+  "publico": "comercial-negocios",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "com-conta-chave",
+  "questions": [
+    {
+      "cena": "Aviso do cliente.",
+      "pergunta": "Qual é o primeiro movimento?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Antecipar a renovação com 15% de desconto, para fechar o novo contrato antes que ele receba outras propostas.",
+          "reacao": "Ele diz que o problema nunca foi preço.",
+          "aderente": false,
+          "efeito": {
+            "escuta": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir uma reunião para entender o impacto dos atrasos para ele, sem levar proposta pronta.",
+          "reacao": "Descobre-se que um atraso parou uma linha dele.",
+          "aderente": true,
+          "efeito": {
+            "escuta": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Enviar um relatório mostrando que a maioria dos chamados foi no prazo.",
+          "reacao": "A estatística soa como negação.",
+          "aderente": false,
+          "efeito": {
+            "escuta": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Dentro da sua empresa.",
+      "pergunta": "A operação diz que atrasou por falta de técnico na região. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Prometer ao cliente atendimento em 2 horas e avisar a operação depois.",
+          "reacao": "A promessa nasce impossível.",
+          "aderente": false,
+          "efeito": {
+            "operacao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Registrar que a causa é operacional, avisar o cliente que o setor está ciente e aguardar a normalização.",
+          "reacao": "A conta fica sem resposta.",
+          "aderente": false,
+          "efeito": {
+            "operacao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levar o impacto e a receita em risco e montar com a operação um compromisso que ela cumpra.",
+          "reacao": "Define-se técnico dedicado nas janelas críticas.",
+          "aderente": true,
+          "efeito": {
+            "operacao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O desconto não tocou na queixa.",
+        "B": "O cliente mostra o custo real dos atrasos.",
+        "C": "O cliente se sentiu contestado."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Operação resistente.",
+          "pergunta": "Ela não quer priorizar um cliente. Como convencer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Levar o caso direto à diretoria, mostrando que a operação está colocando em risco a maior receita da carteira.",
+              "reacao": "A colaboração acaba.",
+              "aderente": false,
+              "efeito": {
+                "operacao": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Contornar combinando direto com um técnico amigo.",
+              "reacao": "O arranjo cai na primeira semana.",
+              "aderente": false,
+              "efeito": {
+                "operacao": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar receita, histórico e causa dos atrasos, e propor um teste de 60 dias com meta medida.",
+              "reacao": "A operação aceita o teste.",
+              "aderente": true,
+              "efeito": {
+                "operacao": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Proposta de recuperação.",
+      "pergunta": "O que apresentar ao cliente?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Plano com metas de atendimento, revisão mensal e o que ele recebe se a meta falhar.",
+          "reacao": "Ele suspende a cotação por 90 dias.",
+          "aderente": true,
+          "efeito": {
+            "conta": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Um contrato de três anos com preço menor.",
+          "reacao": "Prender sem resolver aumenta a desconfiança.",
+          "aderente": false,
+          "efeito": {
+            "conta": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Um pedido de desculpas e a promessa de melhorar.",
+          "reacao": "Sem medida, nada muda para ele.",
+          "aderente": false,
+          "efeito": {
+            "conta": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A promessa começa a falhar.",
+        "B": "O cliente continua sem solução.",
+        "C": "Há um compromisso realista para apresentar."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Cliente desconfiado.",
+          "pergunta": "Ele pede garantia. Como responder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Propor um período de prova com indicadores visíveis para os dois e saída sem multa se falhar.",
+              "reacao": "O risco dele diminui e ele fica.",
+              "aderente": true,
+              "efeito": {
+                "conta": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Assumir pessoalmente o compromisso de que não haverá novos atrasos e se colocar à disposição a qualquer hora.",
+              "reacao": "Ele sabe que isso não existe.",
+              "aderente": false,
+              "efeito": {
+                "conta": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir confiança pelos anos de parceria.",
+              "reacao": "O histórico recente pesa mais.",
+              "aderente": false,
+              "efeito": {
+                "conta": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A saída é provável.",
+          "pergunta": "Como reduzir a perda?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Propor manter a unidade mais crítica com serviço reforçado e uma transição organizada no restante.",
+              "reacao": "Parte da conta é preservada.",
+              "aderente": true,
+              "efeito": {
+                "conta": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Ameaçar com a multa contratual.",
+              "reacao": "Perde-se tudo, inclusive a referência.",
+              "aderente": false,
+              "efeito": {
+                "conta": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Oferecer três meses sem cobrança como compensação, para que ele tenha tempo de voltar a confiar no serviço.",
+              "reacao": "Custa caro e não corrige a causa.",
+              "aderente": false,
+              "efeito": {
+                "conta": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "O cliente novo.",
+      "pergunta": "Ele quer começar em 30 dias e usaria 80% da capacidade livre. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fechar o contrato completo no prazo pedido, para reduzir de uma vez a dependência do cliente atual.",
+          "reacao": "A operação estoura e os dois sofrem.",
+          "aderente": false,
+          "efeito": {
+            "prospect": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Recusar para se dedicar só ao cliente atual.",
+          "reacao": "A carteira continua refém de um contrato.",
+          "aderente": false,
+          "efeito": {
+            "prospect": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Propor entrada em fases, alinhada com a operação, sem consumir o que garante a conta atual.",
+          "reacao": "Ele aceita começar com uma unidade.",
+          "aderente": true,
+          "efeito": {
+            "prospect": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A conta tem um plano acompanhado.",
+        "B": "A conta segue por um fio.",
+        "C": "A relação se desgastou."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Capacidade no limite.",
+          "pergunta": "Como tratar o cliente novo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Prometer os 30 dias e resolver depois.",
+              "reacao": "O primeiro atraso vem no segundo mês.",
+              "aderente": false,
+              "efeito": {
+                "prospect": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Segurar a resposta até a operação ter folga, para não prometer um prazo que depois precise mudar.",
+              "reacao": "Ele fecha com outro.",
+              "aderente": false,
+              "efeito": {
+                "prospect": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Ser transparente sobre o prazo possível e oferecer um piloto com data para ampliar.",
+              "reacao": "Ele respeita a franqueza.",
+              "aderente": true,
+              "efeito": {
+                "prospect": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Operação sobrecarregada.",
+          "pergunta": "A diretoria quer o contrato novo para compensar a perda. O que recomendar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Assinar agora para garantir a receita e acertar com a operação a forma de atender ao longo da implantação.",
+              "reacao": "O problema se repete em escala maior.",
+              "aderente": false,
+              "efeito": {
+                "prospect": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Desistir de novos negócios este ano.",
+              "reacao": "A carteira encolhe.",
+              "aderente": false,
+              "efeito": {
+                "prospect": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Mostrar o risco de perder também o novo e condicionar a entrada a reforço de equipe.",
+              "reacao": "A diretoria aprova a contratação antes.",
+              "aderente": true,
+              "efeito": {
+                "prospect": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Olhando o próximo ano.",
+      "pergunta": "As unidades novas do cliente atual e outros negócios competem pela mesma equipe. Como decidir?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Concentrar tudo no cliente atual, que já conhece a empresa.",
+          "reacao": "A dependência passa de 50%.",
+          "aderente": false,
+          "efeito": {
+            "carteira": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Condicionar a expansão às metas cumpridas e ampliar a carteira em paralelo, por etapas.",
+          "reacao": "A receita cresce com menos risco.",
+          "aderente": true,
+          "efeito": {
+            "carteira": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Buscar o maior número de clientes novos possível.",
+          "reacao": "A qualidade cai em todos.",
+          "aderente": false,
+          "efeito": {
+            "carteira": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A capacidade virou o novo gargalo.",
+        "B": "A oportunidade nova escapou.",
+        "C": "O crescimento está dimensionado."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Recursos limitados.",
+          "pergunta": "O que priorizar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "As oportunidades de fechamento mais rápido, para recompor o caixa e reduzir logo a pressão sobre a carteira.",
+              "reacao": "A carteira se desorganiza.",
+              "aderente": false,
+              "efeito": {
+                "carteira": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Estabilizar a conta atual e escolher poucas oportunidades com encaixe na capacidade.",
+              "reacao": "O resultado fica previsível.",
+              "aderente": true,
+              "efeito": {
+                "carteira": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "A meta do trimestre, custe o que custar.",
+              "reacao": "O custo chega no trimestre seguinte.",
+              "aderente": false,
+              "efeito": {
+                "carteira": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Parte da receita foi perdida.",
+          "pergunta": "Como reconstruir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Compensar com descontos agressivos.",
+              "reacao": "Vende-se muito, ganha-se pouco.",
+              "aderente": false,
+              "efeito": {
+                "carteira": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Corrigir com a operação o que causou a perda e montar um funil diversificado com metas realistas.",
+              "reacao": "A carteira se recompõe com base melhor.",
+              "aderente": true,
+              "efeito": {
+                "carteira": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Apresentar à diretoria que a perda reflete o momento do mercado e compensar com uma campanha de prospecção mais ampla.",
+              "reacao": "A causa interna continua.",
+              "aderente": false,
+              "efeito": {
+                "carteira": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você ouviu a causa, comprometeu a operação, protegeu a conta e cresceu sem prometer demais.",
+    "medio": "A conta ou o crescimento ficaram de pé, mas um dos dois pagou o preço.",
+    "baixo": "Preço e promessa substituíram a estratégia; reveja escuta, capacidade e carteira."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

@@ -35,6 +35,7 @@ import {
   leituraDoCenario,
   moldeDoPublico,
   origemDoPerfil,
+  publicoDoPerfilProfissional,
   publicoPelasRegras,
   type RegraDePublico,
   ponteDaProximaV2,
@@ -238,6 +239,11 @@ export class TrilhaDeCenarios {
       this.db.treinoRegraPublico.findMany({ orderBy: [{ criadoEm: "asc" }, { id: "asc" }] })
     ]);
     if (!area) return null;
+    // Cargo com conteúdo próprio vem primeiro; sem ele, valem as regras por nível e área. Se o perfil
+    // específico ainda não tem cenário aprovado, a pessoa segue no público geral em vez de ficar sem teste.
+    const especifico = publicoDoPerfilProfissional({ areaSlug: area.slug, cargo: user.cargo });
+    if (especifico && (await this.aprovadosDoPublico(this.db, especifico)).length > 0)
+      return especifico;
     return publicoPelasRegras(
       regras.map((r) => ({
         nivelGovernanca: r.nivel as RegraDePublico["nivelGovernanca"],
@@ -679,7 +685,9 @@ export class TrilhaDeCenarios {
     if (tentativa.status !== "em_andamento")
       throw new HttpError(409, "LAB_CENARIO_ENCERRADO", "Este cenário já foi concluído.");
 
-    const anteriores = Object.fromEntries(tentativa.respostas.map((r) => [r.perguntaId, r.alternativa]));
+    const anteriores = Object.fromEntries(
+      tentativa.respostas.map((r) => [r.perguntaId, r.alternativa])
+    );
     let reacao;
     try {
       reacao = reacaoDe(cenario, perguntaId, alternativa, anteriores);
@@ -872,7 +880,10 @@ export class TrilhaDeCenarios {
         // Formato 2: a "decisão" é a pergunta e o que se esperava é a alternativa aderente.
         else
           descumpridas.push(
-            cenario.formato === 2 ? `${d.label} (o esperado: ${d.procedure})` : d.label
+            // O procedimento já vem com ponto final; sem tirá-lo, a frase terminaria em ".).".
+            cenario.formato === 2
+              ? `${d.label} (o esperado: ${d.procedure.replace(/\.\s*$/, "")})`
+              : d.label
           );
       }
       const desfecho = c.desfecho as unknown as TreinoDesfecho;
@@ -890,7 +901,7 @@ export class TrilhaDeCenarios {
       (formato2
         ? `escolheu a alternativa aderente em ${cumpridas} de ${totais} perguntas `
         : `cumpriu ${cumpridas} de ${totais} decisões `) +
-      `(${aderencia}%). Resultados: ${niveis.ok} adequado(s), ${niveis.warn} de atenção e ${niveis.bad} crítico(s).`;
+      `(${aderencia.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%). Resultados: ${niveis.ok} adequado(s), ${niveis.warn} de atenção e ${niveis.bad} crítico(s).`;
     await tx.labResultado.create({
       data: {
         sessaoId,

@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "dados-consumo-agua",
+  "area": "operacao",
+  "title": "O consumo de água disparou",
+  "tema": "Monitoramento de consumo e análise",
+  "dificuldade": 2,
+  "visual": "Um gráfico de consumo que sobe como maré dentro de um prédio; a linha esfria quando a causa é encontrada.",
+  "intro": "No monitoramento mensal, a água subiu 38% em relação à média. Energia e gás estão estáveis, a ocupação do prédio não mudou e o relatório vence em três dias.",
+  "publico": "analise-dados-operacional",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "dados-consumo-agua",
+  "questions": [
+    {
+      "cena": "Gráfico com um salto no mês.",
+      "pergunta": "Antes de alarmar alguém, o que verificar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Se outras unidades também reclamaram da conta.",
+          "reacao": "Não diz nada sobre este medidor.",
+          "aderente": false,
+          "efeito": {
+            "dado": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Se as leituras e o período estão corretos: dígitos, data da medição e número de dias comparados.",
+          "reacao": "A leitura está certa: o aumento é real.",
+          "aderente": true,
+          "efeito": {
+            "dado": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Nada além do que já está no sistema: o número veio do medidor e deve entrar no relatório como está.",
+          "reacao": "Um erro de digitação passaria como crise.",
+          "aderente": false,
+          "efeito": {
+            "dado": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Leituras diárias do medidor.",
+      "pergunta": "O consumo da madrugada, com o prédio vazio, triplicou. O que isso sugere?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Que os usuários passaram a gastar mais água durante o expediente, provavelmente por causa do calor.",
+          "reacao": "O horário do salto contradiz a hipótese.",
+          "aderente": false,
+          "efeito": {
+            "padrao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Que o mês teve mais dias úteis.",
+          "reacao": "Dias úteis não explicam consumo de madrugada.",
+          "aderente": false,
+          "efeito": {
+            "padrao": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Perda contínua, como vazamento ou boia com defeito, já que não há uso no horário.",
+          "reacao": "A busca ganha um alvo.",
+          "aderente": true,
+          "efeito": {
+            "padrao": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A pergunta sobre outras unidades não ajudou.",
+        "B": "O dado está correto: o aumento é real.",
+        "C": "O número seguiu sem conferência."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Há dúvida sobre a qualidade do dado.",
+          "pergunta": "Só há leituras semanais. Como descobrir quando a água é gasta?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Dividir o total da semana por sete e comparar.",
+              "reacao": "A média esconde o horário.",
+              "aderente": false,
+              "efeito": {
+                "padrao": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar o fechamento do próximo mês para confirmar se foi um pico isolado antes de investir tempo nisso.",
+              "reacao": "A água continua indo embora.",
+              "aderente": false,
+              "efeito": {
+                "padrao": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pedir duas leituras, à noite e de manhã cedo, por alguns dias com o prédio vazio.",
+              "reacao": "A perda noturna aparece em dois dias.",
+              "aderente": true,
+              "efeito": {
+                "padrao": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Hora de agir.",
+      "pergunta": "Como acionar a manutenção?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Abrir OS com o gráfico, o horário da anomalia, o volume estimado e os pontos suspeitos.",
+          "reacao": "A equipe encontra uma boia travada no reservatório.",
+          "aderente": true,
+          "efeito": {
+            "os": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Avisar o encarregado em uma conversa rápida que o consumo subiu e pedir que a equipe fique de olho.",
+          "reacao": "O recado se perde.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Abrir uma OS genérica: 'verificar consumo de água'.",
+          "reacao": "A equipe não sabe onde nem quando olhar.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O foco foi para o comportamento das pessoas.",
+        "B": "A análise parou no calendário.",
+        "C": "Tudo indica vazamento contínuo."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "A causa ainda não está clara.",
+          "pergunta": "O que a OS precisa pedir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Inspeção de reservatórios, boias e descargas, com leitura do medidor antes e depois de fechar registros.",
+              "reacao": "Isolando trechos, o vazamento aparece.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Troca imediata do medidor.",
+              "reacao": "Gasta-se sem testar a hipótese.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Uma campanha de economia com cartazes.",
+              "reacao": "O vazamento não lê cartaz.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O volume perdido só cresce e há infiltração.",
+          "pergunta": "Como escalar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Abrir OS urgente com a evidência e o risco de dano, e avisar o responsável pela operação.",
+              "reacao": "A prioridade muda e o trecho é fechado.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Detalhar o problema no relatório mensal com gráficos completos e levar o tema na próxima reunião de resultados.",
+              "reacao": "A infiltração avança três dias.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Fechar a água do prédio inteiro por conta própria.",
+              "reacao": "A operação para sem aviso.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Relatório mensal.",
+      "pergunta": "Como apresentar o aumento?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Diluir o mês na média do ano para o gráfico ficar estável.",
+          "reacao": "O problema some da vista e volta depois.",
+          "aderente": false,
+          "efeito": {
+            "relatorio": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Anexar a tabela completa de leituras diárias, para que cada gestor analise os números e tire suas conclusões.",
+          "reacao": "Ninguém extrai a conclusão.",
+          "aderente": false,
+          "efeito": {
+            "relatorio": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Mostrar o salto, a causa encontrada, a ação feita, o custo estimado e o que será acompanhado.",
+          "reacao": "A gestão entende e apoia.",
+          "aderente": true,
+          "efeito": {
+            "relatorio": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A boia travada foi localizada e trocada.",
+        "B": "A manutenção ainda não sabe o que procurar.",
+        "C": "A ação em campo atrasou."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Prazo apertado e causa só provável.",
+          "pergunta": "O que escrever?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Afirmar que o vazamento está resolvido.",
+              "reacao": "A conta seguinte desmente.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Omitir a água e relatar só energia e gás.",
+              "reacao": "A gestão perde a chance de agir.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Separar o que está confirmado do que é hipótese, com a próxima verificação e a data.",
+              "reacao": "O relatório é honesto e acionável.",
+              "aderente": true,
+              "efeito": {
+                "relatorio": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A gestão já recebeu a conta e cobra.",
+          "pergunta": "Como responder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Culpar a manutenção pela demora.",
+              "reacao": "A discussão substitui a solução.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Abrir uma contestação junto à concessionária pedindo a revisão da conta, alegando possível erro de leitura no mês.",
+              "reacao": "A contestação é negada.",
+              "aderente": false,
+              "efeito": {
+                "relatorio": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Explicar o que se sabe, o que falhou no acompanhamento e o plano com prazos curtos.",
+              "reacao": "A cobrança vira apoio à correção.",
+              "aderente": true,
+              "efeito": {
+                "relatorio": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Depois do conserto.",
+      "pergunta": "Como saber se resolveu e evitar a próxima surpresa?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aguardar a próxima conta da concessionária, que traz a medição oficial, e comparar com a média dos meses anteriores.",
+          "reacao": "Se não resolveu, perde-se mais um mês.",
+          "aderente": false,
+          "efeito": {
+            "meta": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Acompanhar a leitura noturna por duas semanas e criar um alerta para desvio diário acima de um limite.",
+          "reacao": "A próxima anomalia é vista em um dia.",
+          "aderente": true,
+          "efeito": {
+            "meta": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Passar a medir todos os recursos de hora em hora, manualmente.",
+          "reacao": "A rotina não se sustenta.",
+          "aderente": false,
+          "efeito": {
+            "meta": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O relatório deixou dúvidas.",
+        "B": "O número foi suavizado.",
+        "C": "A gestão aprovou o acompanhamento."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Ainda há incerteza.",
+          "pergunta": "Qual o acompanhamento mínimo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Perguntar à manutenção se acha que resolveu.",
+              "reacao": "Opinião no lugar de medida.",
+              "aderente": false,
+              "efeito": {
+                "meta": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Leitura diária no mesmo horário até estabilizar, comparada à média anterior.",
+              "reacao": "Fica claro se a perda cessou.",
+              "aderente": true,
+              "efeito": {
+                "meta": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Encerrar a OS e o assunto.",
+              "reacao": "Ninguém nota a reincidência.",
+              "aderente": false,
+              "efeito": {
+                "meta": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O consumo segue alto.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Atualizar a média de referência com o novo patamar de consumo, para os próximos relatórios compararem de forma justa.",
+              "reacao": "O desperdício vira padrão.",
+              "aderente": false,
+              "efeito": {
+                "meta": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reabrir a OS com as novas leituras, testar outros trechos e atualizar a gestão.",
+              "reacao": "A segunda perda é localizada.",
+              "aderente": true,
+              "efeito": {
+                "meta": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Parar de reportar até ter certeza.",
+              "reacao": "A gestão descobre pela conta.",
+              "aderente": false,
+              "efeito": {
+                "meta": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você validou o dado, leu o padrão, acionou com evidência e acompanhou o efeito.",
+    "medio": "Você encontrou parte da resposta, mas faltou análise, clareza ou acompanhamento.",
+    "baixo": "O número foi repassado sem investigação; reveja validação e leitura do padrão."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

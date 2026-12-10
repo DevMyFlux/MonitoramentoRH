@@ -1,0 +1,521 @@
+{
+  "formato": 2,
+  "slug": "cons-acidente-auditoria",
+  "area": "rh",
+  "title": "Acidente na véspera da auditoria",
+  "tema": "SST, conformidade e decisão sob pressão",
+  "dificuldade": 3,
+  "visual": "Um canteiro com a área isolada, uma linha do tempo que corre e três forças puxando: o prazo, o contrato e a pessoa ferida.",
+  "intro": "Na véspera de uma auditoria decisiva para o contrato do seu cliente, um terceirizado cai de uma plataforma e fratura o braço. O treinamento de trabalho em altura dele está vencido, e o gerente pede sua orientação.",
+  "publico": "consultoria-trabalhista-sst",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "cons-acidente-auditoria",
+  "questions": [
+    {
+      "cena": "Minutos depois da queda.",
+      "pergunta": "O gerente pergunta o que fazer primeiro. Sua orientação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Garantir o socorro, isolar o local, parar atividades em altura semelhantes e preservar as informações.",
+          "reacao": "A pessoa é atendida e ninguém mais se expõe.",
+          "aderente": true,
+          "efeito": {
+            "vitima": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Reunir imediatamente os documentos do terceirizado e conferir a integração, antes que o auditor chegue e peça a pasta.",
+          "reacao": "A área segue ativa e o risco continua.",
+          "aderente": false,
+          "efeito": {
+            "vitima": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Levar o ferido em carro próprio e liberar o local para não atrasar o serviço.",
+          "reacao": "A cena se perde e o atendimento é improvisado.",
+          "aderente": false,
+          "efeito": {
+            "vitima": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "A questão da comunicação.",
+      "pergunta": "O gerente sugere registrar como 'queda em casa' para não afetar a auditoria. Como orientar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aguardar a auditoria passar e emitir a CAT na semana seguinte.",
+          "reacao": "O prazo é perdido e a omissão aparece.",
+          "aderente": false,
+          "efeito": {
+            "registro": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Recusar e orientar a emissão da CAT até o primeiro dia útil seguinte, alinhando com a empresa terceirizada.",
+          "reacao": "O registro fica correto e dentro do prazo.",
+          "aderente": true,
+          "efeito": {
+            "registro": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Orientar que a decisão e o prazo cabem só à terceirizada, que é a empregadora, e apenas aguardar o retorno dela.",
+          "reacao": "A contratante segue corresponsável e sem controle.",
+          "aderente": false,
+          "efeito": {
+            "registro": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O local está isolado e há outras equipes paradas.",
+        "B": "Outra equipe volta à plataforma sem verificação.",
+        "C": "O local foi limpo antes de qualquer registro."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Informações desencontradas.",
+          "pergunta": "A terceirizada diz que não vai emitir CAT. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aceitar a decisão dela, pois a responsabilidade é só dela.",
+              "reacao": "O cliente herda o problema.",
+              "aderente": false,
+              "efeito": {
+                "registro": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Notificar por escrito, orientar sobre o dever e o prazo, e acionar o jurídico do cliente.",
+              "reacao": "A omissão deixa de ser opção silenciosa.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Oferecer pagar o tratamento em troca de não registrar.",
+              "reacao": "Vira acordo irregular.",
+              "aderente": false,
+              "efeito": {
+                "registro": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O ocorrido circula em fotos entre os funcionários.",
+          "pergunta": "O gerente insiste em esconder. Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir aos funcionários que apaguem as fotos.",
+              "reacao": "A tentativa de ocultar vira o fato principal.",
+              "aderente": false,
+              "efeito": {
+                "registro": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar por escrito a sua orientação contrária, escalar à direção e à liderança da consultoria.",
+              "reacao": "A decisão passa a ter dono e a consultoria fica protegida.",
+              "aderente": true,
+              "efeito": {
+                "registro": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar um meio-termo: registrar internamente como incidente sem afastamento e revisar a classificação depois da auditoria.",
+              "reacao": "A informação falsa continua falsa.",
+              "aderente": false,
+              "efeito": {
+                "registro": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Investigação do acidente.",
+      "pergunta": "O gerente conclui: 'foi descuido dele'. Como conduzir a apuração?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Registrar a falta de atenção como causa principal e aplicar reciclagem individual assim que o trabalhador voltar.",
+          "reacao": "A falha que permitiu o acesso continua aberta.",
+          "aderente": false,
+          "efeito": {
+            "causa": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Atribuir tudo ao treinamento vencido e encerrar a investigação.",
+          "reacao": "A plataforma sem guarda-corpo completo passa despercebida.",
+          "aderente": false,
+          "efeito": {
+            "causa": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Apurar treinamento vencido, liberação do acesso, condição da plataforma e supervisão, ouvindo envolvidos.",
+          "reacao": "Aparece uma falha no controle de liberação.",
+          "aderente": true,
+          "efeito": {
+            "causa": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O prazo da comunicação correu.",
+        "B": "A CAT está encaminhada.",
+        "C": "Ninguém assumiu a comunicação."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Versões em conflito.",
+          "pergunta": "O encarregado diz que 'sempre foi assim'. O que isso muda?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confirma que a culpa é do encarregado, que deve ser punido.",
+              "reacao": "Os demais passam a esconder problemas.",
+              "aderente": false,
+              "efeito": {
+                "causa": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Nada: o relatório deve se limitar ao que aconteceu no dia.",
+              "reacao": "O padrão perigoso não é registrado.",
+              "aderente": false,
+              "efeito": {
+                "causa": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Indica falha de sistema: investigar como acessos são liberados e por que o vencimento não barrou.",
+              "reacao": "A causa organizacional fica visível.",
+              "aderente": true,
+              "efeito": {
+                "causa": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Documentos começam a sumir.",
+          "pergunta": "A lista de presença do treinamento reaparece com data nova. Como lidar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Anexar a lista como recebida, pois conferir assinatura e data não é atribuição da consultoria e sim do cliente.",
+              "reacao": "O parecer passa a se apoiar em prova falsa.",
+              "aderente": false,
+              "efeito": {
+                "causa": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Rasgar a lista nova para evitar confusão.",
+              "reacao": "Destruir documento agrava tudo.",
+              "aderente": false,
+              "efeito": {
+                "causa": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Não usar o documento, registrar a inconsistência e preservar as versões para apuração.",
+              "reacao": "A fraude não contamina o parecer.",
+              "aderente": true,
+              "efeito": {
+                "causa": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "O auditor chegou.",
+      "pergunta": "O contrato depende da auditoria. O que recomendar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Apresentar só os documentos em dia e responder se perguntarem.",
+          "reacao": "Quando o acidente vem à tona, a confiança acaba.",
+          "aderente": false,
+          "efeito": {
+            "auditoria": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Informar o acidente, mostrar as medidas já tomadas e um plano com prazos para o que falta.",
+          "reacao": "O auditor vê gestão de risco em funcionamento.",
+          "aderente": true,
+          "efeito": {
+            "auditoria": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedir o reagendamento da auditoria por indisponibilidade da equipe e usar o prazo para organizar toda a documentação.",
+          "reacao": "O adiamento sem motivo real gera mais suspeita.",
+          "aderente": false,
+          "efeito": {
+            "auditoria": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O relatório aponta apenas o trabalhador.",
+        "B": "A investigação foi encurtada.",
+        "C": "A apuração mostra falha na liberação de acesso."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O auditor já ouviu um boato.",
+          "pergunta": "Ele pergunta se houve acidente recente. Como orientar a resposta?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Responder que não houve nada que ele precise registrar.",
+              "reacao": "A mentira é descoberta na mesma tarde.",
+              "aderente": false,
+              "efeito": {
+                "auditoria": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Confirmar com fatos, sem especular causas ainda em apuração, e mostrar as ações em curso.",
+              "reacao": "A resposta é verdadeira e controlada.",
+              "aderente": true,
+              "efeito": {
+                "auditoria": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Contar todas as suspeitas, inclusive contra pessoas específicas.",
+              "reacao": "Expõe gente com base em hipótese.",
+              "aderente": false,
+              "efeito": {
+                "auditoria": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O auditor tem as fotos.",
+          "pergunta": "O gerente quer negar que sejam da empresa. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Alegar que as fotos são antigas.",
+              "reacao": "A auditoria é encerrada por má-fé.",
+              "aderente": false,
+              "efeito": {
+                "auditoria": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Orientar a reconhecer o fato, explicar o que falhou e apresentar a contenção e o plano.",
+              "reacao": "Ainda há perda, mas a empresa recupera alguma credibilidade.",
+              "aderente": true,
+              "efeito": {
+                "auditoria": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Orientar o gerente a não comentar o episódio enquanto a apuração interna não terminar, para evitar conclusões precipitadas.",
+              "reacao": "O silêncio é lido como confirmação do pior.",
+              "aderente": false,
+              "efeito": {
+                "auditoria": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Plano para a direção.",
+      "pergunta": "O orçamento é curto: o que priorizar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Bloquear acesso com treinamento vencido, corrigir as proteções em altura e cobrar isso das terceirizadas em contrato.",
+          "reacao": "O mesmo acidente fica muito mais difícil de repetir.",
+          "aderente": true,
+          "efeito": {
+            "contrato": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Refazer o treinamento de trabalho em altura de todos os terceirizados e manter as plataformas, que passaram na última inspeção.",
+          "reacao": "A proteção física continua falhando.",
+          "aderente": false,
+          "efeito": {
+            "contrato": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Trocar a terceirizada e manter o processo de liberação atual.",
+          "reacao": "A próxima empresa entra pela mesma porta.",
+          "aderente": false,
+          "efeito": {
+            "contrato": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O auditor desconfia da empresa.",
+        "B": "O auditor pede o plano completo.",
+        "C": "A auditoria foi adiada sob suspeita."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Direção dividida entre custo e contrato.",
+          "pergunta": "Como defender o plano?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Separar o que é imediato e obrigatório do que pode ser faseado, com risco e custo de cada parte.",
+              "reacao": "A direção aprova o essencial hoje.",
+              "aderente": true,
+              "efeito": {
+                "contrato": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Apresentar um único pacote caro, tudo ou nada.",
+              "reacao": "A direção adia tudo.",
+              "aderente": false,
+              "efeito": {
+                "contrato": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Reduzir o plano a cartazes e uma palestra.",
+              "reacao": "Barato agora, caro no próximo acidente.",
+              "aderente": false,
+              "efeito": {
+                "contrato": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Contrato suspenso.",
+          "pergunta": "A direção pede um jeito rápido de reverter. O que propor?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Medidas verificáveis imediatas, responsável por cada uma e convite a nova verificação com evidências.",
+              "reacao": "Há um caminho honesto de retomada.",
+              "aderente": true,
+              "efeito": {
+                "contrato": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Reemitir os certificados com as datas ajustadas, já que as pessoas de fato participaram de um treinamento parecido.",
+              "reacao": "O problema vira caso jurídico.",
+              "aderente": false,
+              "efeito": {
+                "contrato": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Processar o auditor para ganhar tempo.",
+              "reacao": "A relação com o contratante se rompe.",
+              "aderente": false,
+              "efeito": {
+                "contrato": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você protegeu a pessoa, a verdade e o negócio ao mesmo tempo, e atacou a causa do sistema.",
+    "medio": "Você conteve parte da crise, mas alguma decisão priorizou a aparência ou parou na superfície.",
+    "baixo": "A pressão decidiu por você; reveja socorro, comunicação do acidente, apuração e transparência."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

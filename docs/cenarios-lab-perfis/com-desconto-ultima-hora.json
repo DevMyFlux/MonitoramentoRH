@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "com-desconto-ultima-hora",
+  "area": "comercial",
+  "title": "O desconto de última hora",
+  "tema": "Negociação e valor",
+  "dificuldade": 2,
+  "visual": "Uma balança em que preço e valor oscilam: cada concessão sem troca desequilibra os pratos.",
+  "intro": "Na véspera da assinatura, o comprador diz que um concorrente ofereceu 18% a menos e pede o mesmo preço. Você pode conceder até 7% por conta própria. A sua proposta inclui atendimento em 4 horas; a dele, não se sabe.",
+  "publico": "comercial-negocios",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "com-desconto-ultima-hora",
+  "questions": [
+    {
+      "cena": "Mensagem do comprador.",
+      "pergunta": "Como reagir ao pedido de 18%?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Conceder os 7% imediatamente para mostrar boa vontade.",
+          "reacao": "O comprador agora pede os 11% restantes.",
+          "aderente": false,
+          "efeito": {
+            "proposta": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir para entender o que está incluído na outra proposta antes de falar em preço.",
+          "reacao": "O concorrente atende só em 48 horas.",
+          "aderente": true,
+          "efeito": {
+            "proposta": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Dizer que o concorrente é ruim e que o preço é este.",
+          "reacao": "O comprador se sente pressionado.",
+          "aderente": false,
+          "efeito": {
+            "proposta": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Comparação na mesa.",
+      "pergunta": "Como defender a sua proposta?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Traduzir o atendimento em 4 horas no custo que uma parada de dois dias traria para ele.",
+          "reacao": "Ele reconhece o risco que não tinha calculado.",
+          "aderente": true,
+          "efeito": {
+            "valor": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Listar todas as qualidades da sua empresa.",
+          "reacao": "Ele não vê relação com o pedido.",
+          "aderente": false,
+          "efeito": {
+            "valor": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Reforçar que a sua empresa tem mais tempo de mercado e uma qualidade reconhecida, que justificam a diferença.",
+          "reacao": "Sem prova, soa como discurso.",
+          "aderente": false,
+          "efeito": {
+            "valor": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O desconto concedido virou novo ponto de partida.",
+        "B": "A proposta concorrente não inclui o atendimento rápido.",
+        "C": "O comprador ficou na defensiva."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Comprador focado só no número.",
+          "pergunta": "Como trazer o valor de volta?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Perguntar quanto custa para ele um dia de operação parada e comparar com a diferença de preço.",
+              "reacao": "A diferença deixa de parecer grande.",
+              "aderente": true,
+              "efeito": {
+                "valor": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Oferecer um pacote de visitas e treinamentos extras no lugar do desconto, para aumentar o que ele percebe que recebe.",
+              "reacao": "Não toca no que importa.",
+              "aderente": false,
+              "efeito": {
+                "valor": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Aceitar que só o preço conta.",
+              "reacao": "A negociação vira leilão.",
+              "aderente": false,
+              "efeito": {
+                "valor": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Hora de ajustar.",
+      "pergunta": "Como chegar a um acordo?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dar 7% sem pedir nada em troca.",
+          "reacao": "A margem cai e ele volta a pedir na renovação.",
+          "aderente": false,
+          "efeito": {
+            "troca": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Manter o preço e explicar que qualquer desconto comprometeria o atendimento em 4 horas que foi prometido.",
+          "reacao": "O negócio para por poucos pontos.",
+          "aderente": false,
+          "efeito": {
+            "troca": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Trocar: 7% em contrato de 24 meses, ou preço menor com prazo de atendimento maior.",
+          "reacao": "Ele aceita conversar sobre o contrato longo.",
+          "aderente": true,
+          "efeito": {
+            "troca": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Ele quer ficar, mas precisa de algum ajuste.",
+        "B": "Ele ainda não vê diferença.",
+        "C": "A conversa travou no preço."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Margem apertada.",
+          "pergunta": "Que concessão faz sentido?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Conceder logo os 7% da sua alçada, mostrando que chegou ao limite, para encerrar a discussão de preço ainda hoje.",
+              "reacao": "Não sobra espaço para nada.",
+              "aderente": false,
+              "efeito": {
+                "troca": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Prometer um serviço extra sem calcular o custo.",
+              "reacao": "A entrega vira prejuízo escondido.",
+              "aderente": false,
+              "efeito": {
+                "troca": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Uma menor, condicionada a prazo ou volume, explicando o que muda se a condição não for cumprida.",
+              "reacao": "A margem se sustenta.",
+              "aderente": true,
+              "efeito": {
+                "troca": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Última chance.",
+          "pergunta": "Ele só fecha com 15%. Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Prometer 15% e acertar com o gestor depois.",
+              "reacao": "A promessa não pode ser cumprida.",
+              "aderente": false,
+              "efeito": {
+                "troca": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Manter o escopo no papel, ajustar internamente a frequência de atendimento e fechar no valor dele.",
+              "reacao": "O primeiro chamado vira conflito.",
+              "aderente": false,
+              "efeito": {
+                "troca": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Oferecer um escopo reduzido que caiba no valor dele, deixando claro o que sai.",
+              "reacao": "Ele aceita começar menor.",
+              "aderente": true,
+              "efeito": {
+                "troca": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Ele pede 9%.",
+      "pergunta": "Está acima da sua alçada. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Aprovar na hora e explicar depois.",
+          "reacao": "O gestor não autoriza e você precisa voltar atrás.",
+          "aderente": false,
+          "efeito": {
+            "limite": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Dizer que precisa de aprovação, levar ao gestor com a contrapartida e dar um horário de retorno.",
+          "reacao": "O gestor aprova com um contrato mais longo.",
+          "aderente": true,
+          "efeito": {
+            "limite": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Esconder o desconto extra como bonificação em outra linha.",
+          "reacao": "A irregularidade aparece no faturamento.",
+          "aderente": false,
+          "efeito": {
+            "limite": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A concessão sem troca abriu precedente.",
+        "B": "O impasse continua.",
+        "C": "Surge uma troca que serve aos dois."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Prazo apertado para resposta.",
+          "pergunta": "O gestor não atende. Como proceder?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Garantir os 9% para não perder o momento.",
+              "reacao": "O risco passa a ser seu e da empresa.",
+              "aderente": false,
+              "efeito": {
+                "limite": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Confirmar ao cliente o que já pode garantir e marcar retorno sobre o restante.",
+              "reacao": "Ele aceita esperar até amanhã.",
+              "aderente": true,
+              "efeito": {
+                "limite": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Evitar contato até ter a aprovação em mãos, para não passar insegurança nem prometer algo que mude.",
+              "reacao": "Ele entende como recusa.",
+              "aderente": false,
+              "efeito": {
+                "limite": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Você já falou em um número que não pode dar.",
+          "pergunta": "Como corrigir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter o número falado na minuta e tentar a aprovação depois que o cliente já tiver assinado.",
+              "reacao": "A venda é barrada na assinatura.",
+              "aderente": false,
+              "efeito": {
+                "limite": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Avisar logo o cliente e o gestor, explicar o engano e apresentar o que é possível.",
+              "reacao": "Há desgaste, mas sem surpresa no contrato.",
+              "aderente": true,
+              "efeito": {
+                "limite": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Culpar o sistema pelo valor.",
+              "reacao": "A confiança cai.",
+              "aderente": false,
+              "efeito": {
+                "limite": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fechamento.",
+      "pergunta": "O que garantir antes de assinar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Assinar logo e ajustar os detalhes depois.",
+          "reacao": "Cada lado lembra de um acordo diferente.",
+          "aderente": false,
+          "efeito": {
+            "acordo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Fechar o preço por escrito e deixar as contrapartidas combinadas em conversa, para não travar a assinatura.",
+          "reacao": "O desconto fica, a contrapartida some.",
+          "aderente": false,
+          "efeito": {
+            "acordo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Escrever preço, contrapartidas e prazo de atendimento, e passar o combinado para a operação.",
+          "reacao": "Quem entrega sabe o que foi vendido.",
+          "aderente": true,
+          "efeito": {
+            "acordo": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O número prometido gerou retrabalho.",
+        "B": "A resposta sobre o desconto está encaminhada.",
+        "C": "O acordo segue com pontas soltas."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Cliente apressado para assinar.",
+          "pergunta": "Falta definir o prazo de atendimento. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Usar o prazo padrão de outro contrato parecido e ajustar mais adiante, se necessário.",
+              "reacao": "A operação não consegue cumprir.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Omitir o prazo.",
+              "reacao": "O cliente cobra o que imaginou.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Segurar o ponto e escrever o prazo combinado antes da assinatura.",
+              "reacao": "Evita-se a primeira reclamação.",
+              "aderente": true,
+              "efeito": {
+                "acordo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Acordo cheio de exceções.",
+          "pergunta": "Como evitar problema na entrega?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar o que der e ver se ele reclama.",
+              "reacao": "Ele reclama e cancela.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Encaminhar o contrato assinado à operação e deixar que ela trate cada exceção conforme os chamados chegarem.",
+              "reacao": "A operação descobre no primeiro chamado.",
+              "aderente": false,
+              "efeito": {
+                "acordo": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Revisar com a operação o que é viável e confirmar por escrito com o cliente antes de começar.",
+              "reacao": "Os excessos são corrigidos a tempo.",
+              "aderente": true,
+              "efeito": {
+                "acordo": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você entendeu a oferta rival, vendeu valor, trocou em vez de ceder e respeitou a alçada.",
+    "medio": "O negócio avançou, mas parte da margem ou da clareza se perdeu.",
+    "baixo": "O preço comandou a negociação; reveja valor, contrapartida e alçada."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

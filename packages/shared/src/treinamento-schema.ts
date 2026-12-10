@@ -35,7 +35,12 @@ export const treinoPublicos = [
   "supervisor-manutencao-adm",
   "coordenador-administrativo",
   "rh",
-  "administrativo-geral"
+  "administrativo-geral",
+  // Perfis profissionais específicos: escolhidos pela área E pelo cargo (publicoDoPerfilProfissional).
+  "consultoria-trabalhista-sst",
+  "analise-dados-operacional",
+  "comercial-negocios",
+  "apoio-administrativo"
 ] as const;
 export type TreinoPublico = (typeof treinoPublicos)[number];
 export const treinoTons = ["good", "warn", "bad"] as const;

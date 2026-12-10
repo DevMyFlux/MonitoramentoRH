@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "dados-estoque-nao-bate",
+  "area": "operacao",
+  "title": "O estoque não bate",
+  "tema": "Controle de estoque e conferência",
+  "dificuldade": 1,
+  "visual": "Um corredor de estoque com prateleiras que acendem em verde ou vermelho quando a contagem fecha ou não com o sistema.",
+  "intro": "O Neovero mostra 40 filtros de ar em estoque. Na contagem da prateleira, você encontra 28. Uma OS prevista para amanhã precisa de 20.",
+  "publico": "analise-dados-operacional",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "dados-estoque-nao-bate",
+  "questions": [
+    {
+      "cena": "Prateleira com menos itens que o sistema.",
+      "pergunta": "O que fazer primeiro?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Ajustar o Neovero para 28 agora mesmo.",
+          "reacao": "Se havia item em outro local, o erro só mudou de lado.",
+          "aderente": false,
+          "efeito": {
+            "contagem": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Recontar, conferindo código e outros locais onde o item possa estar guardado.",
+          "reacao": "Você confirma que são mesmo 28.",
+          "aderente": true,
+          "efeito": {
+            "contagem": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Considerar o saldo do sistema, que é o registro oficial, e supor que o restante está em outro armário.",
+          "reacao": "A OS é planejada com filtros que não existem.",
+          "aderente": false,
+          "efeito": {
+            "contagem": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Histórico de movimentações.",
+      "pergunta": "Faltam 12. Onde procurar a explicação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Nas saídas por OS e nas entradas recentes, comparando com notas e requisições.",
+          "reacao": "Aparece uma retirada de 12 sem baixa, usada numa OS.",
+          "aderente": true,
+          "efeito": {
+            "historico": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "No relatório de consumo e no histórico de compras do ano, para ver se esse tipo de filtro costuma faltar.",
+          "reacao": "O dado não tem relação com o item.",
+          "aderente": false,
+          "efeito": {
+            "historico": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Perguntando em um grupo se alguém sabe dos filtros.",
+          "reacao": "Chegam palpites, sem registro.",
+          "aderente": false,
+          "efeito": {
+            "historico": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O sistema já foi alterado, sem saber por quê.",
+        "B": "A recontagem confirma 28 unidades.",
+        "C": "O planejamento conta com 40 filtros."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O ajuste anterior apagou a pista.",
+          "pergunta": "Como reconstruir o que aconteceu?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Cruzar o saldo anterior com requisições, OS executadas e notas de entrada do período.",
+              "reacao": "A retirada sem baixa reaparece.",
+              "aderente": true,
+              "efeito": {
+                "historico": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Registrar como perda e seguir.",
+              "reacao": "A causa continua ativa.",
+              "aderente": false,
+              "efeito": {
+                "historico": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Lançar uma entrada de ajuste de 12 unidades para o saldo voltar a bater com o planejamento da OS.",
+              "reacao": "O sistema passa a inventar peças.",
+              "aderente": false,
+              "efeito": {
+                "historico": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Tela de lançamento do Neovero.",
+      "pergunta": "Como corrigir o sistema?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fazer um ajuste de inventário de -12, sem vincular a nenhuma OS, para o saldo ficar correto ainda hoje.",
+          "reacao": "O saldo fecha, mas o custo some do histórico.",
+          "aderente": false,
+          "efeito": {
+            "ajuste": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar para lançar no fechamento do mês.",
+          "reacao": "Outras pessoas planejam com saldo errado.",
+          "aderente": false,
+          "efeito": {
+            "ajuste": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Lançar a baixa dos 12 vinculada à OS que usou o material, com a observação do ocorrido.",
+          "reacao": "Saldo e custo da OS ficam corretos.",
+          "aderente": true,
+          "efeito": {
+            "ajuste": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Você achou uma retirada sem baixa numa OS.",
+        "B": "A explicação não apareceu.",
+        "C": "As respostas do grupo se contradizem."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Saldo ainda duvidoso.",
+          "pergunta": "Não há certeza sobre parte da diferença. Como registrar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Atribuir tudo à OS mais recente para fechar.",
+              "reacao": "Uma OS fica com custo falso.",
+              "aderente": false,
+              "efeito": {
+                "ajuste": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Não lançar nada até descobrir tudo.",
+              "reacao": "O saldo errado continua sendo usado.",
+              "aderente": false,
+              "efeito": {
+                "ajuste": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Baixar o que tem OS comprovada e registrar o restante como divergência em apuração.",
+              "reacao": "O sistema mostra o que se sabe e o que falta.",
+              "aderente": true,
+              "efeito": {
+                "ajuste": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Várias pessoas já mexeram no saldo.",
+          "pergunta": "O número no sistema mudou três vezes hoje. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Pedir que cada pessoa que alterou o saldo explique por mensagem o que fez e só então decidir qual dos números vale.",
+              "reacao": "O saldo segue oscilando.",
+              "aderente": false,
+              "efeito": {
+                "ajuste": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Excluir os lançamentos do dia.",
+              "reacao": "O histórico se perde de vez.",
+              "aderente": false,
+              "efeito": {
+                "ajuste": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Contar de novo, fazer um único ajuste justificado e avisar quem lança para não alterar sem registro.",
+              "reacao": "O saldo volta a ter um dono.",
+              "aderente": true,
+              "efeito": {
+                "ajuste": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "OS programada para amanhã.",
+      "pergunta": "São 28 filtros para uma OS de 20 e um estoque mínimo de 15. O que fazer?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Só reservar os 20, pois há quantidade suficiente.",
+          "reacao": "Sobram 8 e a próxima OS para.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Reservar os 20 para a OS e já pedir reposição, avisando que o saldo ficará abaixo do mínimo.",
+          "reacao": "A OS acontece e a compra começa a tempo.",
+          "aderente": true,
+          "efeito": {
+            "os": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Segurar a OS até a reposição chegar, para não consumir o estoque e deixar o setor sem nenhuma reserva.",
+          "reacao": "A manutenção atrasa sem necessidade.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O saldo fecha, mas sem rastreio.",
+        "B": "O sistema ainda mostra 40.",
+        "C": "O sistema mostra 28, com o motivo registrado."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Saldo com ressalva.",
+          "pergunta": "Antes de prometer material para a OS, o que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Confirmar pelo número do sistema.",
+              "reacao": "A equipe descobre a falta em cima da hora.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Separar fisicamente os 20 filtros hoje e confirmar com o responsável pela OS.",
+              "reacao": "A promessa se apoia no que está na mão.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cancelar a OS por precaução.",
+              "reacao": "O equipamento fica sem manutenção.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A equipe da OS já está a caminho.",
+          "pergunta": "Só há certeza de 16 filtros. Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Entregar os 16 sem avisar.",
+              "reacao": "O serviço para no meio.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Avisar agora o responsável pela OS, priorizar os pontos críticos e abrir compra urgente.",
+              "reacao": "A equipe reorganiza o serviço antes de parar.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Pegar os filtros reservados para a OS da semana seguinte e registrar essa troca quando a reposição chegar.",
+              "reacao": "O problema se repete no dia seguinte.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Fim do dia.",
+      "pergunta": "Como evitar a próxima divergência?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Fazer um inventário geral e completo a cada semestre, parando o almoxarifado por um dia para recontar todos os itens do cadastro.",
+          "reacao": "Os erros se acumulam por meses.",
+          "aderente": false,
+          "efeito": {
+            "rotina": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Pedir por e-mail que todos tenham mais cuidado.",
+          "reacao": "Nada muda no processo.",
+          "aderente": false,
+          "efeito": {
+            "rotina": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Exigir baixa vinculada à OS na retirada e contar por amostragem os itens de maior giro toda semana.",
+          "reacao": "A diferença passa a ser pega em dias.",
+          "aderente": true,
+          "efeito": {
+            "rotina": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O estoque ficou no limite.",
+        "B": "A OS está atendida e a reposição pedida.",
+        "C": "A manutenção sofreu atraso."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O problema pode se repetir.",
+          "pergunta": "Qual ajuste simples vale mais?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Aumentar o estoque mínimo para compensar as diferenças.",
+              "reacao": "Compra-se mais para esconder o erro.",
+              "aderente": false,
+              "efeito": {
+                "rotina": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Centralizar tudo em você, inclusive fora do expediente.",
+              "reacao": "O controle vira gargalo.",
+              "aderente": false,
+              "efeito": {
+                "rotina": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Nenhum material sai sem número de OS anotado, com conferência no fim do turno.",
+              "reacao": "A baixa deixa de depender de memória.",
+              "aderente": true,
+              "efeito": {
+                "rotina": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "A confiança no sistema acabou.",
+          "pergunta": "Como recuperar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Manter em paralelo uma planilha própria, conferida por você, e usar o Neovero apenas para o lançamento obrigatório.",
+              "reacao": "Passam a existir dois estoques.",
+              "aderente": false,
+              "efeito": {
+                "rotina": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Aceitar que estoque nunca bate.",
+              "reacao": "As paradas se repetem.",
+              "aderente": false,
+              "efeito": {
+                "rotina": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Inventariar primeiro os itens críticos, corrigir com justificativa e fixar a regra de baixa por OS.",
+              "reacao": "O sistema volta a ser confiável onde mais importa.",
+              "aderente": true,
+              "efeito": {
+                "rotina": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você confirmou o dado, achou a causa, corrigiu com rastreio e protegeu a OS.",
+    "medio": "Você fechou o número, mas parte da causa ou do risco ficou aberta.",
+    "baixo": "O sistema foi ajustado no escuro; reveja contagem, rastreio e baixa por OS."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}

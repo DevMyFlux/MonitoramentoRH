@@ -54,6 +54,23 @@ Fora da tabela (por exemplo, coordenador de Compras), vale o nível: supervisor 
 `administrativo-geral`. A tabela editável fica para a configuração (Fase 7). Conta COMUM sem cargo,
 nível e área não inicia (`LAB_CADASTRO_INCOMPLETO`).
 
+### Perfis com conteúdo próprio (área + cargo)
+
+Antes da tabela acima, o servidor olha o **cargo**. Se área e cargo baterem com um perfil abaixo, a
+pessoa recebe os cenários dele (um fácil, um médio e um difícil, em `docs/cenarios-lab-perfis/`).
+
+| Área           | O cargo menciona                              | Público                       |
+| -------------- | --------------------------------------------- | ----------------------------- |
+| RH             | conformidade, SST ou segurança do trabalho    | `consultoria-trabalhista-sst` |
+| Operacional    | dados                                         | `analise-dados-operacional`   |
+| Comercial      | negócios, comercial, vendas ou vendedor       | `comercial-negocios`          |
+| Administrativo | auxiliar administrativo                       | `apoio-administrativo`        |
+
+Se o perfil ainda não tiver cenário aprovado no ambiente, vale a tabela geral (a pessoa não fica sem
+teste). Para publicar: em Configuração de treinamentos, importar `docs/cenarios-lab-perfis-importar.json`
+e aprovar em lote. As atividades de cada cargo orientaram a escrita; o cadastro não tem um campo de
+atividades. Os textos são **exemplo** até a área responsável validar.
+
 ## Como o servidor monta e protege a trilha
 
 - Escolhe cenários **aprovados** do público, **sem repetir** os já feitos pela pessoa; só quando os

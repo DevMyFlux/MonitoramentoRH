@@ -1,0 +1,485 @@
+{
+  "formato": 2,
+  "slug": "apoio-escopo-compra",
+  "area": "gestao",
+  "title": "As três cotações que não se comparam",
+  "tema": "Escopo técnico de compra",
+  "dificuldade": 2,
+  "visual": "Três propostas flutuando em formatos diferentes que se alinham em colunas quando o escopo fica claro.",
+  "intro": "Uma OS pede a troca de uma bomba d'água. Você pediu cotações escrevendo apenas 'bomba para o prédio'. Chegaram três: R$ 1.900, R$ 3.400 e R$ 6.100.",
+  "publico": "apoio-administrativo",
+  "locale": "pt-BR",
+  "exemplo": true,
+  "scenePack": "apoio-escopo-compra",
+  "questions": [
+    {
+      "cena": "Três valores muito diferentes.",
+      "pergunta": "O que essa diferença provavelmente indica?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Que cada fornecedor entendeu uma bomba diferente, porque o pedido não especificou.",
+          "reacao": "Uma é de outra potência e outra inclui instalação.",
+          "aderente": true,
+          "efeito": {
+            "analise": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Que o fornecedor mais caro está cobrando bem acima do mercado.",
+          "reacao": "A cotação dele era a única completa.",
+          "aderente": false,
+          "efeito": {
+            "analise": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Que dá para escolher o mais barato, já que todos cotaram uma bomba.",
+          "reacao": "A bomba barata não atende a altura do prédio.",
+          "aderente": false,
+          "efeito": {
+            "analise": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ]
+    },
+    {
+      "cena": "Hora de refazer o pedido.",
+      "pergunta": "Onde buscar as informações?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Em um modelo de escopo de outra compra qualquer.",
+          "reacao": "As especificações não têm a ver.",
+          "aderente": false,
+          "efeito": {
+            "escopo": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Na placa da bomba atual, no histórico da OS e com o técnico: vazão, altura, tensão e conexões.",
+          "reacao": "O técnico completa os dados em uma visita.",
+          "aderente": true,
+          "efeito": {
+            "escopo": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Pedindo ao fornecedor com a menor cotação que indique o modelo mais usado em prédios desse porte.",
+          "reacao": "Ele descreve o que tem em estoque.",
+          "aderente": false,
+          "efeito": {
+            "escopo": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "Você percebe que o pedido deixou margem demais.",
+        "B": "A suspeita recai sobre um fornecedor.",
+        "C": "A bomba mais barata quase foi comprada."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "O técnico está ocupado.",
+          "pergunta": "Como obter os dados sem esperar a semana toda?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Estimar a potência pelo tamanho da bomba antiga e pelo número de andares do prédio, e já pedir.",
+              "reacao": "A estimativa erra.",
+              "aderente": false,
+              "efeito": {
+                "escopo": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pedir uma foto da placa e da instalação e confirmar com ele os pontos em dúvida.",
+              "reacao": "Os dados chegam no mesmo dia.",
+              "aderente": true,
+              "efeito": {
+                "escopo": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Comprar a mais potente, por garantia.",
+              "reacao": "Gasta-se o dobro e a instalação não comporta.",
+              "aderente": false,
+              "efeito": {
+                "escopo": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Redação do escopo.",
+      "pergunta": "Qual versão enviar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "'Bomba de boa qualidade, de marca conhecida, com urgência'.",
+          "reacao": "Voltam três coisas diferentes.",
+          "aderente": false,
+          "efeito": {
+            "tecnico": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "O manual completo da bomba antiga em anexo, para cada fornecedor localizar os dados de que precisa.",
+          "reacao": "Cada um lê um pedaço.",
+          "aderente": false,
+          "efeito": {
+            "tecnico": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Especificações, o que está incluído, prazo, garantia e referência da OS.",
+          "reacao": "As novas cotações chegam comparáveis.",
+          "aderente": true,
+          "efeito": {
+            "tecnico": "ok",
+            "clima": "calmo"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "O escopo ainda usa informação de outro caso.",
+        "B": "Os dados técnicos estão em mãos.",
+        "C": "Falta validação técnica."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Um fornecedor pede esclarecimento.",
+          "pergunta": "Ele pergunta se a instalação está incluída. O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Responder apenas ao fornecedor que perguntou, deixando os outros como estão.",
+              "reacao": "As propostas voltam a divergir.",
+              "aderente": false,
+              "efeito": {
+                "tecnico": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Dizer que cote como achar melhor.",
+              "reacao": "Não há como comparar.",
+              "aderente": false,
+              "efeito": {
+                "tecnico": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Definir no escopo e enviar a mesma resposta aos três.",
+              "reacao": "Todos cotam a mesma coisa.",
+              "aderente": true,
+              "efeito": {
+                "tecnico": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Prazo estourando.",
+          "pergunta": "Dá para encurtar o escopo?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Sim, pedindo só 'igual à anterior'.",
+              "reacao": "Ninguém sabe qual era a anterior.",
+              "aderente": false,
+              "efeito": {
+                "tecnico": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Pular a nova cotação e fechar com o fornecedor do valor intermediário, justificando a urgência da troca.",
+              "reacao": "A compra é barrada por falta de justificativa.",
+              "aderente": false,
+              "efeito": {
+                "tecnico": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Sim, em uma página objetiva, sem tirar vazão, altura, tensão, instalação e prazo.",
+              "reacao": "Fica rápido e ainda comparável.",
+              "aderente": true,
+              "efeito": {
+                "tecnico": "ok",
+                "clima": "calmo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "Novas cotações: R$ 3.100 com instalação e 12 meses de garantia; R$ 2.700 sem instalação e com 3 meses.",
+      "pergunta": "A instalação à parte custa R$ 800. O que recomendar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "A de R$ 2.700, por ter o menor valor de proposta e atender à especificação.",
+          "reacao": "A instalação à parte estoura o orçamento.",
+          "aderente": false,
+          "efeito": {
+            "compra": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "A de R$ 3.100: a outra chega a R$ 3.500 com a instalação e tem menos garantia.",
+          "reacao": "A compra é aprovada com justificativa clara.",
+          "aderente": true,
+          "efeito": {
+            "compra": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Enviar as duas sem comentário, para o gestor decidir qual prefere.",
+          "reacao": "A decisão atrasa e volta para você.",
+          "aderente": false,
+          "efeito": {
+            "compra": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "As propostas continuam desencontradas.",
+        "B": "O processo perdeu tempo.",
+        "C": "As propostas chegam comparáveis."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Gestor quer o menor preço.",
+          "pergunta": "Como apresentar?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Apenas os valores das propostas, como ele pediu.",
+              "reacao": "O custo escondido aparece depois.",
+              "aderente": false,
+              "efeito": {
+                "compra": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Um quadro curto com custo total, garantia e prazo de cada uma.",
+              "reacao": "Ele escolhe pelo custo total.",
+              "aderente": true,
+              "efeito": {
+                "compra": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Defender que a proposta mais cara tende a dar menos problema e vale a diferença.",
+              "reacao": "Sem dados, ele não se convence.",
+              "aderente": false,
+              "efeito": {
+                "compra": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "Só uma proposta atende, e é a mais cara.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Ajustar a descrição do escopo para que a proposta mais barata também atenda e a compra caiba no orçamento.",
+              "reacao": "Compra-se o que não resolve.",
+              "aderente": false,
+              "efeito": {
+                "compra": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Documentar por que as outras não atendem e levar para aprovação com essa justificativa.",
+              "reacao": "A compra passa com transparência.",
+              "aderente": true,
+              "efeito": {
+                "compra": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dividir a compra em duas notas para caber na alçada.",
+              "reacao": "É fracionar para fugir do controle.",
+              "aderente": false,
+              "efeito": {
+                "compra": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cena": "A entrega leva 10 dias.",
+      "pergunta": "E a OS?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Atualizar a OS com a previsão e combinar com a manutenção uma solução provisória.",
+          "reacao": "O prédio não fica sem água.",
+          "aderente": true,
+          "efeito": {
+            "os": "ok",
+            "clima": "calmo"
+          }
+        },
+        {
+          "id": "B",
+          "texto": "Deixar a OS aberta como está, até a bomba chegar.",
+          "reacao": "Todos ligam para perguntar.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        },
+        {
+          "id": "C",
+          "texto": "Encerrar a OS como atendida, já que a compra foi aprovada, e abrir outra quando a bomba chegar.",
+          "reacao": "A bomba nunca é instalada.",
+          "aderente": false,
+          "efeito": {
+            "os": "ruim",
+            "clima": "tenso"
+          }
+        }
+      ],
+      "ponte": {
+        "A": "A escolha gerou custo extra.",
+        "B": "A compra foi aprovada.",
+        "C": "A decisão segue pendente."
+      },
+      "variantes": {
+        "tenso": {
+          "cena": "Moradores reclamando da água.",
+          "pergunta": "Como agir?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Informar a previsão na OS e acionar a manutenção para a medida provisória.",
+              "reacao": "As reclamações têm resposta.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Responder que a instalação deve sair amanhã, para acalmar todos enquanto a entrega é negociada.",
+              "reacao": "A promessa não se cumpre.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Dizer que depende do fornecedor.",
+              "reacao": "Ninguém assume.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "tenso"
+              }
+            }
+          ]
+        },
+        "critico": {
+          "cena": "O fornecedor avisou atraso.",
+          "pergunta": "O que fazer?",
+          "alternativas": [
+            {
+              "id": "A",
+              "texto": "Registrar na OS, avisar o gestor e consultar o segundo fornecedor com o mesmo escopo.",
+              "reacao": "Surge uma alternativa em 4 dias.",
+              "aderente": true,
+              "efeito": {
+                "os": "ok",
+                "clima": "calmo"
+              }
+            },
+            {
+              "id": "B",
+              "texto": "Esperar sem avisar, torcendo para o prazo se manter.",
+              "reacao": "A falta de água vira crise.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            },
+            {
+              "id": "C",
+              "texto": "Cancelar o pedido atual e abrir uma nova cotação completa, buscando fornecedores com prazo menor.",
+              "reacao": "Perdem-se mais duas semanas.",
+              "aderente": false,
+              "efeito": {
+                "os": "ruim",
+                "clima": "critico"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "encerramento": {
+    "alto": "Você percebeu a causa, escreveu um escopo comparável, justificou a escolha e cuidou da OS.",
+    "medio": "A compra saiu, com retrabalho ou lacunas na justificativa.",
+    "baixo": "O preço guiou uma compra sem especificação; reveja escopo e comparação."
+  },
+  "faixas": {
+    "altoMin": 4,
+    "medioMin": 2
+  }
+}
