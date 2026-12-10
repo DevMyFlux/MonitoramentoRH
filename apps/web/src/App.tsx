@@ -1,10 +1,12 @@
 import { homeFor, podeAbrirRota } from "@my-flux/shared";
 import type { AuthenticatedUser } from "@my-flux/types";
+import { useQueryClient } from "@tanstack/react-query";
 import { type ComponentType, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AppShell } from "./components/layout";
 import { ApiError, clearSession, request, saveSession, session } from "./features/my-flux/client";
 import { AssistenteDeSuporte } from "./features/suporte/assistente-de-suporte";
+import { TrocarSenhaObrigatoria } from "./pages/trocar-senha-obrigatoria";
 
 // MODO DE TESTE (desligado por padrão; só com VITE_MODO_TESTE_SEM_LOGIN=true): sem tela de login,
 // todo visitante entra como o DEV do seed e as credenciais de demonstração vão no pacote. Nunca ligar
@@ -34,6 +36,7 @@ export function App({
 }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const queryClient = useQueryClient();
   const [usuario, setUsuario] = useState<AuthenticatedUser | null>(null);
   const [authError, setAuthError] = useState(false);
   // Bumped by the session-expired listener to force the effect below to
@@ -140,6 +143,24 @@ export function App({
       </main>
     );
   }
+
+  // Com senha provisória, nenhuma tela abre antes de a pessoa criar a própria.
+  if (usuario.senhaProvisoria)
+    return (
+      <TrocarSenhaObrigatoria
+        email={usuario.email}
+        aoConcluir={() => {
+          queryClient.clear();
+          setUsuario(null);
+          setRetryTick((tick) => tick + 1);
+        }}
+        aoSair={() => {
+          clearSession();
+          queryClient.clear();
+          navigate("/login", { replace: true });
+        }}
+      />
+    );
 
   if (!podeAbrirRota(usuario.role, location.pathname))
     return <Navigate to={homeFor(usuario.role, usuario.menu)} replace />;

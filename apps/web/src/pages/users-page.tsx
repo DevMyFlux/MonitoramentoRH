@@ -9,7 +9,17 @@ import {
   type NivelDeGovernanca
 } from "@my-flux/shared";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ban, CircleAlert, CircleCheck, Pencil, Plus, ShieldCheck, UserCog } from "lucide-react";
+import {
+  Ban,
+  CircleAlert,
+  CircleCheck,
+  KeyRound,
+  Pencil,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  UserCog
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   AvisoTemporario,
@@ -23,7 +33,12 @@ import {
   TituloDePagina
 } from "../components/ui";
 import { useUsuarioAtual } from "../features/auth/use-usuario-atual";
-import { apiDeUsuarios, type AreaDaLista, type Conta } from "../features/usuarios/api";
+import {
+  apiDeUsuarios,
+  type AreaDaLista,
+  type Conta,
+  type EntregaDaSenha
+} from "../features/usuarios/api";
 import {
   errosDaApi,
   perfisQueOAtorCria,
@@ -32,8 +47,6 @@ import {
   type ErrosDoFormulario
 } from "../features/usuarios/formulario";
 import { cn } from "../lib/cn";
-
-const SENHA_INICIAL_PADRAO = "ChangeMe!2026";
 
 const nomeDoNivel = (nivel: string | null) =>
   nivel && nivel in rotuloDoNivel ? rotuloDoNivel[nivel as NivelDeGovernanca] : "—";
@@ -50,6 +63,10 @@ export function UsersPage() {
   const [aviso, setAviso] = useState("");
   const [criando, setCriando] = useState(false);
   const [editando, setEditando] = useState<Conta | null>(null);
+  // Redefinir senha e excluir: só o desenvolvedor vê (a API também só aceita dele).
+  const [redefinindo, setRedefinindo] = useState<Conta | null>(null);
+  const [excluindo, setExcluindo] = useState<Conta | null>(null);
+  const [senhaParaEntregar, setSenhaParaEntregar] = useState<SenhaParaEntregar | null>(null);
 
   const contas = useQuery({
     queryKey: ["usuarios", "contas", soPendentes],
@@ -182,6 +199,11 @@ export function UsersPage() {
                     <td className="px-4 py-3">
                       <div className="font-medium text-mf-tinta">{conta.name}</div>
                       <div className="text-xs text-mf-texto-2">{conta.email}</div>
+                      {conta.senhaProvisoria ? (
+                        <div className="mt-1 text-xs font-medium text-mf-alerta">
+                          Ainda com senha provisória
+                        </div>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3">
                       {conta.cadastroIncompleto.length > 0 ? (
@@ -240,6 +262,29 @@ export function UsersPage() {
                           {conta.isActive ? "Bloquear" : "Reativar"}
                           <span className="sr-only"> {conta.name}</span>
                         </Button>
+                        {ator?.role === "DEV" && conta.id !== ator.id ? (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              icon={<KeyRound size={14} />}
+                              onClick={() => setRedefinindo(conta)}
+                            >
+                              Redefinir senha
+                              <span className="sr-only"> de {conta.name}</span>
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="text-mf-perigo"
+                              icon={<Trash2 size={14} />}
+                              onClick={() => setExcluindo(conta)}
+                            >
+                              Excluir
+                              <span className="sr-only"> {conta.name}</span>
+                            </Button>
+                          </>
+                        ) : null}
                       </div>
                     </td>
                   </tr>
@@ -264,12 +309,54 @@ export function UsersPage() {
           perfis={perfisCriaveis}
           areas={(areas.data ?? []).filter((a) => a.ativa)}
           ehDev={ator?.role === "DEV"}
-          aoCriar={() => {
+          aoCriar={(nome, email, entrega) => {
             setCriando(false);
-            setAviso("Usuário criado com cadastro completo e registro de auditoria.");
+            if (entrega.senhaProvisoria)
+              setSenhaParaEntregar({ nome, email, senha: entrega.senhaProvisoria });
+            else setAviso(`Usuário criado. A senha provisória foi enviada para ${email}.`);
             recarregar();
           }}
         />
+      ) : null}
+      {redefinindo ? (
+        <JanelaDeConfirmacao
+          titulo="Redefinir senha"
+          descricao={`${redefinindo.name} (${redefinindo.email})`}
+          explicacao="Será gerada uma nova senha provisória. A senha atual deixa de valer, as sessões abertas são encerradas e a pessoa terá de criar outra senha no próximo acesso."
+          confirmar="Redefinir senha"
+          aoFechar={() => setRedefinindo(null)}
+          aoConfirmar={async () => {
+            const entrega = await apiDeUsuarios.redefinirSenha(redefinindo.id);
+            setRedefinindo(null);
+            if (entrega.senhaProvisoria)
+              setSenhaParaEntregar({
+                nome: redefinindo.name,
+                email: redefinindo.email,
+                senha: entrega.senhaProvisoria
+              });
+            else setAviso(`Nova senha provisória enviada para ${redefinindo.email}.`);
+            recarregar();
+          }}
+        />
+      ) : null}
+      {excluindo ? (
+        <JanelaDeConfirmacao
+          titulo="Excluir usuário"
+          descricao={`${excluindo.name} (${excluindo.email})`}
+          explicacao="A conta sai da lista e nunca mais entra no sistema. Não dá para desfazer. Os registros de auditoria e os testes já feitos são preservados, e o e-mail fica livre para um novo cadastro."
+          confirmar="Excluir definitivamente"
+          perigo
+          aoFechar={() => setExcluindo(null)}
+          aoConfirmar={async () => {
+            await apiDeUsuarios.excluir(excluindo.id);
+            setExcluindo(null);
+            setAviso("Usuário excluído.");
+            recarregar();
+          }}
+        />
+      ) : null}
+      {senhaParaEntregar ? (
+        <JanelaDaSenha dados={senhaParaEntregar} aoFechar={() => setSenhaParaEntregar(null)} />
       ) : null}
       {editando ? (
         <JanelaDoCadastro
@@ -284,6 +371,94 @@ export function UsersPage() {
         />
       ) : null}
     </div>
+  );
+}
+
+type SenhaParaEntregar = { nome: string; email: string; senha: string };
+
+function JanelaDeConfirmacao({
+  titulo,
+  descricao,
+  explicacao,
+  confirmar,
+  perigo = false,
+  aoFechar,
+  aoConfirmar
+}: {
+  titulo: string;
+  descricao: string;
+  explicacao: string;
+  confirmar: string;
+  perigo?: boolean;
+  aoFechar: () => void;
+  aoConfirmar: () => Promise<void>;
+}) {
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  return (
+    <Janela titulo={titulo} descricao={descricao} aoFechar={aoFechar}>
+      <div className="mt-5 grid gap-4">
+        <p className="text-sm leading-6 text-mf-texto">{explicacao}</p>
+        <MensagemGeral texto={erro} />
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button type="button" variant="ghost" onClick={aoFechar}>
+            Cancelar
+          </Button>
+          <Button
+            type="button"
+            className={perigo ? "!bg-mf-perigo !text-white" : ""}
+            disabled={enviando}
+            aria-busy={enviando}
+            onClick={() => {
+              setEnviando(true);
+              setErro("");
+              aoConfirmar().catch((e: unknown) => {
+                setErro(e instanceof Error ? e.message : "Não foi possível concluir.");
+                setEnviando(false);
+              });
+            }}
+          >
+            {enviando ? "Aguarde..." : confirmar}
+          </Button>
+        </div>
+      </div>
+    </Janela>
+  );
+}
+
+/** Quando o e-mail não saiu: a senha aparece uma única vez, para ser entregue por outro meio. */
+function JanelaDaSenha({ dados, aoFechar }: { dados: SenhaParaEntregar; aoFechar: () => void }) {
+  const [copiado, setCopiado] = useState(false);
+  return (
+    <Janela
+      titulo="Senha provisória"
+      descricao={`${dados.nome} (${dados.email})`}
+      aoFechar={aoFechar}
+    >
+      <div className="mt-5 grid gap-4">
+        <p className="text-sm leading-6 text-mf-texto">
+          O e-mail não foi enviado. Copie a senha agora e entregue à pessoa:{" "}
+          <strong>ela não aparece de novo</strong>. No primeiro acesso o sistema pede a troca.
+        </p>
+        <p className="select-all rounded-mf-controle border border-mf-linha bg-mf-fundo p-3 text-center font-mono text-lg text-mf-tinta">
+          {dados.senha}
+        </p>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              void navigator.clipboard?.writeText(dados.senha).then(() => setCopiado(true));
+            }}
+          >
+            {copiado ? "Copiada" : "Copiar senha"}
+          </Button>
+          <Button type="button" onClick={aoFechar}>
+            Já anotei
+          </Button>
+        </div>
+      </div>
+    </Janela>
   );
 }
 
@@ -366,7 +541,7 @@ function JanelaDeConta({
   areas: AreaDaLista[];
   ehDev: boolean;
   aoFechar: () => void;
-  aoCriar: () => void;
+  aoCriar: (nome: string, email: string, entrega: EntregaDaSenha) => void;
 }) {
   const operacoes = useQuery({
     queryKey: ["usuarios", "operacoes"],
@@ -377,7 +552,6 @@ function JanelaDeConta({
     name: "",
     email: "",
     role: perfis.at(-1) ?? "",
-    password: SENHA_INICIAL_PADRAO,
     cargo: "",
     nivelGovernanca: "",
     areaId: ""
@@ -403,7 +577,7 @@ function JanelaDeConta({
     if (Object.values(encontrados).some(Boolean)) return setErros(encontrados);
     setEnviando(true);
     try {
-      await apiDeUsuarios.criar({
+      const entrega = await apiDeUsuarios.criar({
         ...valores,
         name: valores.name.trim(),
         email: valores.email.trim(),
@@ -412,7 +586,7 @@ function JanelaDeConta({
           ? [{ isGlobal: true }]
           : [{ isGlobal: false, operationId: operacaoEscolhida }]
       });
-      aoCriar();
+      aoCriar(valores.name.trim(), valores.email.trim(), entrega);
     } catch (e) {
       const doServidor = errosDaApi(e);
       if (Object.keys(doServidor).length) setErros(doServidor);
@@ -482,14 +656,10 @@ function JanelaDeConta({
           obrigatorio
           erro={erros.role ?? ""}
         />
-        <CampoDeTexto
-          rotulo="Senha inicial"
-          tipo="password"
-          valor={valores.password}
-          aoMudar={campo("password")}
-          obrigatorio
-          erro={erros.password ?? ""}
-        />
+        <p className="self-end rounded-mf-controle bg-mf-fundo p-3 text-xs leading-5 text-mf-texto-2">
+          A senha provisória é gerada pelo sistema e enviada ao e-mail informado. A pessoa cria a
+          própria senha no primeiro acesso.
+        </p>
         {valores.role === "DEV" && ehDev ? (
           <label className="flex items-center gap-2 text-sm text-mf-texto sm:col-span-2">
             <input type="checkbox" checked={global} onChange={(e) => setGlobal(e.target.checked)} />

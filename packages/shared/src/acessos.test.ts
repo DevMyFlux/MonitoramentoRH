@@ -70,7 +70,7 @@ describe("gestão de usuários: criar, editar, desativar, remover e trocar perfi
             }
   });
 
-  it("desativar e remover: hierarquia, nunca a própria conta, e o último DEV fica", () => {
+  it("desativar segue a hierarquia; remover é só do DEV; nunca a própria conta nem o último DEV", () => {
     for (const acao of ["usuario:desativar", "usuario:remover"] as const)
       for (const ator of perfis)
         for (const alvoPerfil of perfis)
@@ -80,6 +80,7 @@ describe("gestão de usuários: criar, editar, desativar, remover e trocar perfi
               const esperado =
                 !proprio &&
                 GERENCIA[ator][alvoPerfil] &&
+                (acao !== "usuario:remover" || ator === "DEV") &&
                 !(alvoPerfil === "DEV" && devsAtivos <= 1);
               expect(
                 can(eu(ator), acao, alvo),

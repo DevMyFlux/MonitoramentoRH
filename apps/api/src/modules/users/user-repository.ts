@@ -10,6 +10,7 @@ const userSelect = {
   email: true,
   name: true,
   passwordHash: true,
+  senhaProvisoria: true,
   cargo: true,
   nivelGovernanca: true,
   area: { select: { id: true, nome: true } },
@@ -113,6 +114,7 @@ export class UserRepository {
           email: data.email,
           name: data.name,
           passwordHash: data.passwordHash,
+          senhaProvisoria: true,
           roleId: role.id,
           createdBy: data.actorId,
           cargo: data.cargo,
@@ -291,7 +293,7 @@ export class UserRepository {
     await this.db.$transaction([
       this.db.user.update({
         where: { id: resetToken.userId },
-        data: { passwordHash }
+        data: { passwordHash, senhaProvisoria: false, senhaAlteradaEm: new Date() }
       }),
       this.db.passwordResetToken.update({
         where: { id: resetToken.id },
@@ -374,6 +376,7 @@ function mapUserWithPassword(user: UserWithAuth): AuthenticatedUser & { password
     passwordHash: user.passwordHash,
     role: user.role.name,
     scopes: user.scopes,
+    ...(user.senhaProvisoria ? { senhaProvisoria: true } : {}),
     cargo: user.cargo,
     nivelGovernanca: user.nivelGovernanca,
     area: user.area

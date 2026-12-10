@@ -185,8 +185,12 @@ export function decidirAcesso<A extends AcaoDeAcesso>(
       return decidirGestaoDeUsuario(ator, t, t.novoPerfil);
     }
     case "usuario:desativar":
-    case "usuario:remover":
       return decidirGestaoDeUsuario(ator, a as UsuarioAlvo);
+    case "usuario:remover":
+      // Excluir é exclusivo do DEV, qualquer que seja o perfil do alvo.
+      return ator.role === "DEV"
+        ? decidirGestaoDeUsuario(ator, a as UsuarioAlvo)
+        : negar("perfil");
 
     case "lab:fazer-teste":
       // Todos os perfis fazem o teste (a equipe, para validar e demonstrar: origem "interno").

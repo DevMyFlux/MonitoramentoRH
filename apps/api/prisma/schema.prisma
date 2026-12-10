@@ -148,6 +148,9 @@ model User {
   email                String               @unique
   name                 String
   passwordHash         String
+  /// Senha gerada pelo sistema: a pessoa precisa criar a própria antes de usar qualquer coisa.
+  senhaProvisoria      Boolean              @default(false)
+  senhaAlteradaEm      DateTime?
   roleId               String               @db.Uuid
   role                 Role                 @relation(fields: [roleId], references: [id])
   isActive             Boolean              @default(true)

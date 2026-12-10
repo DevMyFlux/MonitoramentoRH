@@ -48,6 +48,8 @@ import {
 import { registrarRotasDoLab } from "./modules/leadership-lab/lab-routes.js";
 import { registrarTravaDoComum } from "./modules/identity/comum-guard.js";
 import { registrarRotasDeCadastroDaConta } from "./modules/users/user-account-routes.js";
+import { registrarRotasDeSenha } from "./modules/users/senha-routes.js";
+import { registrarTravaDaSenhaProvisoria } from "./modules/auth/senha-provisoria-guard.js";
 import { ConfiguracaoDosTreinamentos } from "./modules/treinamentos/treinamentos-configuracao.js";
 import { registrarRotasDosTreinamentos } from "./modules/treinamentos/treinamentos-routes.js";
 import {
@@ -165,6 +167,8 @@ export async function buildApp(
     }
   });
   const userRepository = new UserRepository(prisma);
+  // Senha provisória: nada além de criar a senha própria, em nenhum perfil.
+  registrarTravaDaSenhaProvisoria(app, userRepository, apiPrefix);
   // O COMUM só alcança o Leadership Lab (e o que é global): negado por padrão, antes de a rota rodar.
   registrarTravaDoComum(app, userRepository, apiPrefix);
   const operationalRepository = new OperationalRepository(prisma);
@@ -254,6 +258,9 @@ export async function buildApp(
   // QLP e Recrutamento: ocultos (rotas só existem se o módulo estiver ativo no registro).
   await registrarModulosOcultos(app, { users: userRepository, prisma, apiPrefix });
   await app.register(async a => registrarRotasDeCadastroDaConta(a, userRepository, prisma), { prefix: apiPrefix });
+  await app.register(async (a) => registrarRotasDeSenha(a, userRepository, prisma), {
+    prefix: apiPrefix
+  });
   await app.register(async a => registerWorkspaceRoutes(a, userRepository, prisma), { prefix: apiPrefix });
   await app.register(async a => registerEmployeeScheduleRoutes(a, userRepository, prisma), { prefix: apiPrefix });
 
