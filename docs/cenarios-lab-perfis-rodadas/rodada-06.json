@@ -1,0 +1,2702 @@
+[
+  {
+    "formato": 2,
+    "slug": "cons-atestado-duvidoso",
+    "area": "rh",
+    "title": "O atestado que parece estranho",
+    "tema": "Atestados médicos e postura do RH",
+    "dificuldade": 1,
+    "visual": "Um atestado com um carimbo borrado sobre a mesa, uma lupa e um relógio do prazo de entrega.",
+    "intro": "O gestor de um cliente liga: um trabalhador entregou um atestado de três dias e ele 'tem certeza de que é falso, o carimbo está borrado'. Ele quer descontar os dias e advertir o trabalhador.",
+    "publico": "consultoria-trabalhista-sst",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "cons-generico",
+    "questions": [
+      {
+        "cena": "Ligação do gestor.",
+        "pergunta": "O que orientar primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Pedir calma e explicar que não se desconta nem se pune com base em suspeita, e que primeiro é preciso verificar o documento.",
+            "reacao": "Você evita uma decisão precipitada.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Concordar e orientar o desconto imediato.",
+            "reacao": "O trabalhador pode ser punido injustamente.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que atestado nunca pode ser questionado.",
+            "reacao": "Existe um caminho de verificação.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Verificação.",
+        "pergunta": "Como verificar?",
+        "ponte": {
+          "A": "O gestor aguardou a verificação.",
+          "B": "O desconto foi feito de imediato.",
+          "C": "O gestor foi proibido de questionar."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Perguntar ao trabalhador, na frente dos colegas, se o atestado é verdadeiro.",
+            "reacao": "A exposição é constrangedora.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Conferir os dados do médico e da unidade de saúde e, se necessário, contatar o emissor para confirmar a emissão, de forma discreta.",
+            "reacao": "A conferência é objetiva e discreta.",
+            "aderente": true,
+            "efeito": {
+              "equipe": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Pedir que ele traga outro atestado.",
+            "reacao": "Você presume falsidade sem prova.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Resultado.",
+        "pergunta": "O atestado é verdadeiro; o carimbo era apenas de má qualidade. O que fazer?",
+        "ponte": {
+          "A": "O trabalhador foi exposto.",
+          "B": "A verificação foi objetiva.",
+          "C": "Outro atestado foi exigido."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Aceitar, mas manter uma advertência 'por precaução'.",
+            "reacao": "A advertência não tem base.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Descontar, para evitar discussão.",
+            "reacao": "O desconto é indevido.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Aceitar o atestado, orientar o gestor a não descontar e registrar que foi verificado.",
+            "reacao": "O caso se encerra com respeito.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Conversa com o gestor.",
+        "pergunta": "Ele diz que 'mesmo assim desconfia do trabalhador'. O que responder?",
+        "ponte": {
+          "A": "A advertência foi mantida.",
+          "B": "O desconto foi feito.",
+          "C": "O atestado foi aceito e registrado."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Explicar que desconfiar sem fatos prejudica o clima e que, se houver um padrão de faltas, o caminho é registrar os fatos e conversar com o trabalhador.",
+            "reacao": "A desconfiança é encaminhada.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Concordar e sugerir observar o trabalhador mais de perto.",
+            "reacao": "Você incentiva perseguição.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que o assunto está encerrado e que ele não deve falar sobre isso.",
+            "reacao": "A conversa não ajuda.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Rotina.",
+        "pergunta": "O que deixar combinado para próximos casos?",
+        "ponte": {
+          "A": "O gestor entendeu o caminho dos fatos.",
+          "B": "O gestor passou a observar o trabalhador.",
+          "C": "O gestor ficou sem orientação."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Aceitar todo atestado sem conferir.",
+            "reacao": "A conferência razoável faz parte do processo.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Um fluxo simples: receber, conferir os dados do atestado, registrar e só então decidir, com tratamento confidencial.",
+            "reacao": "O processo é claro e justo.",
+            "aderente": true,
+            "efeito": {
+              "plano": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Deixar que cada gestor decida do seu jeito.",
+            "reacao": "O tratamento é desigual.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você evitou a punição por suspeita, verificou com discrição e deixou um fluxo justo.",
+      "medio": "Você tratou o caso, mas deixou exposição ou tratamento desigual.",
+      "baixo": "Punir por suspeita sem conferir é injusto e arriscado; reveja verificação, respeito e fluxo."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "cons-pcmso-desatualizado",
+    "area": "rh",
+    "title": "O PCMSO que não acompanha a fábrica",
+    "tema": "SST: programa de controle médico e riscos",
+    "dificuldade": 2,
+    "visual": "Um documento de programa de saúde com datas antigas ao lado de uma linha de produção com máquinas novas.",
+    "intro": "Um cliente comprou novas máquinas, mais barulhentas, e passou a usar um produto químico novo na linha. O PCMSO e o PGR são os mesmos de três anos atrás, e o médico do trabalho 'não foi chamado'.",
+    "publico": "consultoria-trabalhista-sst",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "cons-generico",
+    "questions": [
+      {
+        "cena": "Visita à fábrica.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer ao cliente que os programas já estão válidos.",
+            "reacao": "Os documentos não refletem a realidade.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Levantar as mudanças (máquinas, produtos, funções) e verificar o que os programas atuais dizem sobre esses riscos.",
+            "reacao": "Você compara a realidade com o papel.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Pedir ao cliente que refaça todos os documentos do zero em uma semana.",
+            "reacao": "A urgência cria documentos ruins.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Comparação.",
+        "pergunta": "Os programas não mencionam o ruído nem o produto novo. O que isso significa?",
+        "ponte": {
+          "A": "Os documentos foram considerados válidos.",
+          "B": "Você tem a lista de mudanças e a comparação.",
+          "C": "O prazo foi curto demais."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Que basta acrescentar uma frase aos documentos.",
+            "reacao": "A frase não resolve o risco real.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Que, como ninguém reclamou, não há risco.",
+            "reacao": "A ausência de queixa não mede risco.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Que o inventário de riscos precisa ser revisto e que exames e medidas de proteção talvez precisem ser ajustados.",
+            "reacao": "A consequência é identificada.",
+            "aderente": true,
+            "efeito": {
+              "equipe": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Avaliação.",
+        "pergunta": "Como avaliar o risco novo?",
+        "ponte": {
+          "A": "Uma frase foi acrescentada.",
+          "B": "Não houve revisão.",
+          "C": "O inventário será revisto."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Fazer medições de ruído e levantar a ficha do produto químico, com a participação do médico do trabalho e dos trabalhadores expostos.",
+            "reacao": "A avaliação é técnica e participativa.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Usar a estimativa do gerente sobre o barulho.",
+            "reacao": "A estimativa não vale como medição.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Copiar a avaliação de outra empresa parecida.",
+            "reacao": "Cada local tem as suas condições.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Medidas.",
+        "pergunta": "O ruído está acima do limite em duas máquinas. O que propor?",
+        "ponte": {
+          "A": "A avaliação foi técnica e participativa.",
+          "B": "A estimativa do gerente foi usada.",
+          "C": "Foi copiada a avaliação de outra empresa."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Entregar protetor auditivo e dar o assunto como resolvido.",
+            "reacao": "O protetor é a última medida, não a única.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Priorizar medidas na fonte (como isolamento ou manutenção), complementar com proteção auditiva adequada e incluir os expostos no programa de audiometria.",
+            "reacao": "As medidas seguem uma ordem lógica.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Reduzir o tempo de exposição sem medir novamente.",
+            "reacao": "O resultado não é verificado.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Documentos.",
+        "pergunta": "Como atualizar os documentos?",
+        "ponte": {
+          "A": "O protetor foi entregue e o resto, esquecido.",
+          "B": "As medidas foram priorizadas.",
+          "C": "A redução não foi verificada."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Trocar apenas a data dos documentos.",
+            "reacao": "A data nova não muda o conteúdo.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Deixar para a próxima revisão anual.",
+            "reacao": "O risco já existe hoje.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Atualizar o inventário de riscos e o plano de ação, ajustar o PCMSO com exames compatíveis e definir quando revisar novamente, inclusive a cada mudança.",
+            "reacao": "Os documentos refletem a realidade.",
+            "aderente": true,
+            "efeito": {
+              "plano": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você comparou realidade e papel, mediu, priorizou medidas e atualizou os documentos.",
+      "medio": "Você avançou em parte, mas deixou medição, medida ou documento incompletos.",
+      "baixo": "Documento antigo não protege contra risco novo; reveja comparação, avaliação e medidas."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "cons-demissao-gestante",
+    "area": "rh",
+    "title": "A demissão e a gravidez descoberta",
+    "tema": "Estabilidade da gestante",
+    "dificuldade": 3,
+    "visual": "Uma carta de desligamento sobre a mesa e um exame com um pequeno símbolo de gestação ao lado.",
+    "intro": "Um cliente demitiu uma trabalhadora sem justa causa na semana passada. Hoje ela entregou um exame que mostra que estava grávida na data do desligamento, e o gestor diz: 'ela escondeu de propósito, não vamos reintegrar'.",
+    "publico": "consultoria-trabalhista-sst",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "cons-generico",
+    "questions": [
+      {
+        "cena": "Notícia do cliente.",
+        "pergunta": "O que orientar primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Concordar que ela escondeu e que não há o que fazer.",
+            "reacao": "Você ignora uma regra conhecida.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Dizer que o cliente será condenado de qualquer jeito.",
+            "reacao": "A afirmação é categórica demais.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Explicar que a estabilidade da gestante vale desde a confirmação da gravidez, independentemente de o empregador ou ela saberem, e que é preciso analisar o caso.",
+            "reacao": "O cliente entende o ponto central.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Análise.",
+        "pergunta": "Que dados confirmar?",
+        "ponte": {
+          "A": "A regra foi ignorada.",
+          "B": "A condenação foi dada como certa.",
+          "C": "O cliente entendeu a regra."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "A data da confirmação da gravidez pelo exame, a data do desligamento, o tipo de aviso prévio e se houve homologação.",
+            "reacao": "A análise tem fatos.",
+            "aderente": true,
+            "efeito": {
+              "equipe": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Apenas a data do desligamento.",
+            "reacao": "Faltam informações para a conclusão.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "A opinião da própria trabalhadora sobre o que ocorreu.",
+            "reacao": "A opinião não substitui a data.",
+            "aderente": false,
+            "efeito": {
+              "equipe": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Confirmação.",
+        "pergunta": "O exame confirma que a gravidez já existia na data do desligamento. O que recomendar?",
+        "ponte": {
+          "A": "Há fatos e datas confirmados.",
+          "B": "Só a data do desligamento foi usada.",
+          "C": "Houve uso da opinião dela."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Ignorar o exame e manter a demissão.",
+            "reacao": "A ação judicial é quase certa.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Oferecer a reintegração, ou, se não for possível, avaliar a indenização do período de estabilidade, com apoio jurídico.",
+            "reacao": "As saídas legais são apresentadas.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Pedir que ela assine um documento abrindo mão da estabilidade.",
+            "reacao": "A renúncia pode não ser válida.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Conversa com a trabalhadora.",
+        "pergunta": "Como conduzir a conversa com ela?",
+        "ponte": {
+          "A": "A demissão foi mantida.",
+          "B": "As saídas legais foram apresentadas.",
+          "C": "Houve pressão por uma renúncia."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Evitar a conversa e deixar tudo a cargo do jurídico.",
+            "reacao": "A relação se rompe sem diálogo.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Sugerir que ela deixou de contar de má-fé.",
+            "reacao": "A acusação piora o conflito.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Com respeito, explicar a decisão da empresa, ouvir a posição dela e registrar o que for acordado de forma transparente.",
+            "reacao": "A conversa é digna e documentada.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Prevenção.",
+        "pergunta": "O que sugerir ao cliente para o futuro?",
+        "ponte": {
+          "A": "Não houve diálogo.",
+          "B": "A acusação aumentou o conflito.",
+          "C": "A conversa foi digna e documentada."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Um roteiro de checagem antes de desligamentos, para identificar situações de estabilidade, e treinamento dos gestores sobre o tema.",
+            "reacao": "O risco é visto antes.",
+            "aderente": true,
+            "efeito": {
+              "plano": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Exigir exame de gravidez antes de qualquer desligamento.",
+            "reacao": "A exigência é abusiva e discriminatória.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Evitar contratar mulheres em idade fértil.",
+            "reacao": "É discriminação.",
+            "aderente": false,
+            "efeito": {
+              "plano": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você explicou a regra, confirmou fatos, apresentou saídas legais, conduziu com respeito e preveniu.",
+      "medio": "Você tratou parte do caso, mas deixou saída, diálogo ou prevenção incompletos.",
+      "baixo": "Esperar que ela tenha escondido não afasta a estabilidade; reveja regra, fatos, saídas e prevenção sem discriminar."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "dados-unidades-misturadas",
+    "area": "operacao",
+    "title": "Quilos e toneladas na mesma coluna",
+    "tema": "Qualidade do dado: unidades de medida",
+    "dificuldade": 1,
+    "visual": "Uma coluna de pesos com números de ordens de grandeza muito diferentes e uma régua que não bate.",
+    "intro": "Na planilha de produção, a coluna 'peso' tem valores como 850 e 2,3. Você suspeita que algumas linhas estejam em quilos e outras em toneladas. O total do mês parece absurdo.",
+    "publico": "analise-dados-operacional",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "dados-generico",
+    "questions": [
+      {
+        "cena": "Total do mês.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Ver se existe uma coluna de unidade ou se a diferença vem de determinada origem, e olhar a distribuição dos valores.",
+            "reacao": "Você procura a regra antes de converter.",
+            "aderente": true,
+            "efeito": {
+              "base": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Multiplicar por 1000 todos os valores abaixo de 10.",
+            "reacao": "Você cria uma regra sem conferir.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Entregar o total como está e comentar que parece alto.",
+            "reacao": "O número errado circula.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Padrão.",
+        "pergunta": "Os valores pequenos vêm todos da unidade B, que usa toneladas. O que fazer?",
+        "ponte": {
+          "A": "Há uma origem que explica a diferença.",
+          "B": "A regra foi criada sem conferir.",
+          "C": "O total errado circulou."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Converter só os valores que pareçam estranhos.",
+            "reacao": "A regra vira palpite.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Confirmar com a unidade B a unidade usada e converter pela origem, registrando a regra.",
+            "reacao": "A conversão é confirmada e rastreável.",
+            "aderente": true,
+            "efeito": {
+              "fonte": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Excluir a unidade B do total.",
+            "reacao": "O total fica incompleto.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Casos de borda.",
+        "pergunta": "A unidade B tem um valor de 1.200, que não parece ser em toneladas. O que fazer?",
+        "ponte": {
+          "A": "A regra virou palpite.",
+          "B": "A conversão foi confirmada.",
+          "C": "A unidade B foi excluída."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dividir por 1000, como os demais.",
+            "reacao": "Pode ser um erro de outra natureza.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Deixar como está, porque é só um valor.",
+            "reacao": "Um valor pode distorcer o total.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Marcar como suspeito, perguntar à unidade e não corrigir por suposição.",
+            "reacao": "O dado duvidoso é tratado à parte.",
+            "aderente": true,
+            "efeito": {
+              "analise": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Conferência.",
+        "pergunta": "Como conferir o total corrigido?",
+        "ponte": {
+          "A": "O valor foi dividido por suposição.",
+          "B": "O valor foi deixado.",
+          "C": "O valor suspeito foi marcado."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Comparar com outra fonte, como o faturamento ou o estoque, para ver se a ordem de grandeza faz sentido.",
+            "reacao": "Uma fonte independente valida o total.",
+            "aderente": true,
+            "efeito": {
+              "gestor": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Considerar certo, porque a conta fechou.",
+            "reacao": "Fechar a conta não prova que está certo.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Pedir a um colega que olhe a planilha rapidamente.",
+            "reacao": "A conferência fica superficial.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Prevenção.",
+        "pergunta": "Como evitar o problema no futuro?",
+        "ponte": {
+          "A": "O total foi validado por outra fonte.",
+          "B": "O total fechou sem validação.",
+          "C": "A conferência foi superficial."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Avisar as unidades por e-mail para prestarem atenção.",
+            "reacao": "O aviso se perde.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Definir uma unidade padrão, incluir uma coluna de unidade na planilha e validar a entrada para impedir valores fora de faixa.",
+            "reacao": "A causa é atacada.",
+            "aderente": true,
+            "efeito": {
+              "relatorio": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Corrigir manualmente a cada mês.",
+            "reacao": "O trabalho se repete.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você achou o padrão, confirmou a unidade, tratou o caso suspeito, validou e preveniu.",
+      "medio": "Você corrigiu parte do problema, mas deixou validação ou prevenção incompletas.",
+      "baixo": "Converter por suposição troca um erro por outro; reveja padrão, confirmação e validação."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "dados-amostra-pequena",
+    "area": "operacao",
+    "title": "A conclusão com poucos casos",
+    "tema": "Análise: tamanho da amostra e cautela",
+    "dificuldade": 2,
+    "visual": "Um gráfico de barras com poucas observações e uma faixa de incerteza larga em torno das barras.",
+    "intro": "Você compara o tempo de reparo de duas equipes: a equipe A leva em média 3 horas; a B, 5 horas. A equipe B tem apenas 6 reparos no período. O gestor quer trocar o líder da B 'porque os números provam'.",
+    "publico": "analise-dados-operacional",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "dados-generico",
+    "questions": [
+      {
+        "cena": "Comparação das equipes.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Concordar, pois a diferença é de duas horas.",
+            "reacao": "A diferença pode ser acaso.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Verificar quantos casos há em cada equipe e como os tempos variam, antes de concluir.",
+            "reacao": "Você mede a confiança do número.",
+            "aderente": true,
+            "efeito": {
+              "base": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que a amostra é pequena e que nada pode ser concluído.",
+            "reacao": "Você descarta qualquer informação.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Distribuição.",
+        "pergunta": "Na B, quatro reparos levaram 2 horas e dois levaram 12 horas. O que isso mostra?",
+        "ponte": {
+          "A": "A diferença foi aceita como prova.",
+          "B": "Você olhou número de casos e variação.",
+          "C": "Nada foi concluído."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Que a equipe B é pior.",
+            "reacao": "A maioria dos reparos foi mais rápida.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Que os dados da B estão errados.",
+            "reacao": "Você supõe erro sem checar.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Que dois casos pesam muito na média e que é preciso entender por que foram tão longos.",
+            "reacao": "Você olha os casos extremos.",
+            "aderente": true,
+            "efeito": {
+              "fonte": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Investigação.",
+        "pergunta": "O que verificar nos dois reparos longos?",
+        "ponte": {
+          "A": "A B foi considerada pior.",
+          "B": "O dado foi tido como errado.",
+          "C": "Dois casos puxam a média."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "O tipo de equipamento, a dificuldade do serviço e se houve espera por peça ou liberação.",
+            "reacao": "Você compara coisas comparáveis.",
+            "aderente": true,
+            "efeito": {
+              "analise": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Apenas a data do reparo.",
+            "reacao": "A data não explica a duração.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Quem foi o técnico que executou.",
+            "reacao": "Você personaliza antes de entender.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Achado.",
+        "pergunta": "Os dois casos foram máquinas mais complexas, que a equipe A nunca atendeu. O que fazer?",
+        "ponte": {
+          "A": "Você comparou serviços comparáveis.",
+          "B": "A data foi analisada.",
+          "C": "O técnico foi apontado."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Manter a comparação geral, que é mais simples.",
+            "reacao": "A comparação segue injusta.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Comparar apenas os serviços de mesmo tipo, ou separar por complexidade, e dizer quais conclusões a amostra permite.",
+            "reacao": "A comparação é justa e honesta sobre o limite.",
+            "aderente": true,
+            "efeito": {
+              "gestor": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Excluir os dois casos longos, para a B ficar melhor.",
+            "reacao": "Você muda o resultado.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Conversa com o gestor.",
+        "pergunta": "Como apresentar ao gestor que queria trocar o líder?",
+        "ponte": {
+          "A": "A comparação geral foi mantida.",
+          "B": "A comparação foi justa e com limite explicado.",
+          "C": "Casos foram excluídos."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer que ele estava errado.",
+            "reacao": "O tom prejudica a conversa.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Entregar a tabela e deixar que ele conclua.",
+            "reacao": "Ele pode repetir a conclusão apressada.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Mostrar os dados, a limitação da amostra e sugerir acompanhar por mais tempo antes de decidir sobre pessoas.",
+            "reacao": "A decisão não depende de um número frágil.",
+            "aderente": true,
+            "efeito": {
+              "relatorio": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você olhou a amostra, entendeu os extremos, comparou de forma justa e orientou a decisão.",
+      "medio": "Você corrigiu parte da leitura, mas deixou a comparação ou a conversa incompletas.",
+      "baixo": "Poucos casos pesam muito na média; reveja amostra, extremos e cautela com pessoas."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "dados-numero-sem-fonte",
+    "area": "operacao",
+    "title": "O número que o diretor já divulgou",
+    "tema": "Integridade analítica sob pressão",
+    "dificuldade": 3,
+    "visual": "Um slide com um número grande já impresso e, por baixo, uma planilha com outro número, mais discreto.",
+    "intro": "O diretor apresentou ontem, em reunião externa, que a empresa reduziu o desperdício em 30%. Hoje você refaz a conta com a base completa e chega a 18%. O diretor pede: 'confirme o 30% para a diretoria, já falei'.",
+    "publico": "analise-dados-operacional",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "dados-generico",
+    "questions": [
+      {
+        "cena": "Pedido do diretor.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Confirmar os 30%, para evitar um constrangimento.",
+            "reacao": "Você confirma o que sabe estar errado.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Enviar o número de 18% por e-mail geral, avisando todo mundo.",
+            "reacao": "Você expõe o diretor sem conversar.",
+            "aderente": false,
+            "efeito": {
+              "base": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Rever a conta, procurando a diferença entre os dois números, antes de qualquer resposta.",
+            "reacao": "Você confirma se o erro é seu.",
+            "aderente": true,
+            "efeito": {
+              "base": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Revisão.",
+        "pergunta": "Descobre-se que os 30% usaram só duas unidades, as de melhor desempenho. O que fazer?",
+        "ponte": {
+          "A": "Os 30% foram confirmados.",
+          "B": "O e-mail geral foi enviado.",
+          "C": "Você achou a causa da diferença."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Conversar com o diretor em particular, mostrar a diferença, explicar a base de cada número e propor como corrigir a informação.",
+            "reacao": "Você leva o fato com respeito e solução.",
+            "aderente": true,
+            "efeito": {
+              "fonte": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Aceitar o 30% e fazer um comentário sobre as unidades que ficaram de fora.",
+            "reacao": "O comentário não corrige o número.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Esperar que alguém questione.",
+            "reacao": "A correção chega tarde.",
+            "aderente": false,
+            "efeito": {
+              "fonte": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Conversa.",
+        "pergunta": "Ele diz: 'fica difícil voltar atrás com o público'. O que responder?",
+        "ponte": {
+          "A": "Você levou o fato ao diretor.",
+          "B": "O número foi aceito com ressalva.",
+          "C": "Você esperou."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Concordar em manter o número e alterar depois.",
+            "reacao": "A correção fica sem prazo.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Reconhecer a dificuldade e mostrar as opções, como esclarecer que o dado é de duas unidades e divulgar o resultado completo, com o ganho real de 18%.",
+            "reacao": "A verdade é apresentada com saída.",
+            "aderente": true,
+            "efeito": {
+              "analise": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que não participará de nada que use o 30%.",
+            "reacao": "Você se afasta sem ajudar.",
+            "aderente": false,
+            "efeito": {
+              "analise": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Decisão.",
+        "pergunta": "O diretor decide manter o 30% em uma apresentação já marcada. O que fazer?",
+        "ponte": {
+          "A": "A correção ficou sem prazo.",
+          "B": "As opções foram apresentadas.",
+          "C": "Você se afastou."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Apresentar o 30% como se fosse seu.",
+            "reacao": "Você assume um número que sabe incorreto.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Divulgar o 18% por conta própria na reunião.",
+            "reacao": "A ação isolada gera conflito.",
+            "aderente": false,
+            "efeito": {
+              "gestor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Registrar por escrito a diferença e a base de cada número, deixar o relatório com o dado completo e levar a questão ao nível acima, se necessário.",
+            "reacao": "A verdade fica documentada e o caminho formal existe.",
+            "aderente": true,
+            "efeito": {
+              "gestor": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Depois.",
+        "pergunta": "O que fazer para evitar a repetição?",
+        "ponte": {
+          "A": "O 30% foi assumido por você.",
+          "B": "Você divulgou por conta própria.",
+          "C": "A diferença foi documentada."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Propor que números externos passem por uma revisão rápida da análise, com fonte e base descritas.",
+            "reacao": "O processo evita o problema.",
+            "aderente": true,
+            "efeito": {
+              "relatorio": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Exigir ser consultado em tudo.",
+            "reacao": "A exigência é exagerada.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Não fazer nada, porque o assunto passou.",
+            "reacao": "O erro volta.",
+            "aderente": false,
+            "efeito": {
+              "relatorio": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você verificou a conta, levou o fato com respeito, documentou e propôs revisão dos números externos.",
+      "medio": "Você sustentou parte da verdade, mas deixou conversa ou processo incompletos.",
+      "baixo": "Confirmar o que se sabe errado ou expor sem conversar prejudica a todos; reveja verificação, diálogo e registro."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "com-reuniao-remarcada",
+    "area": "comercial",
+    "title": "A reunião remarcada três vezes",
+    "tema": "Gestão de agenda e atenção ao cliente",
+    "dificuldade": 1,
+    "visual": "Um calendário com a mesma reunião sendo empurrada para a frente e um cliente cada vez mais distante.",
+    "intro": "Você remarcou três vezes a reunião com um cliente importante, por urgências internas. Na última, ele respondeu apenas: 'tudo bem'. Agora você tem um horário livre e uma tarefa interna atrasada.",
+    "publico": "comercial-negocios",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "com-generico",
+    "questions": [
+      {
+        "cena": "Agenda.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Reconhecer o incômodo, pedir desculpas e propor uma data firme, que você consiga cumprir.",
+            "reacao": "Você assume a responsabilidade.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Remarcar de novo e esperar que ele entenda.",
+            "reacao": "A confiança se desgasta.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Enviar um resumo por e-mail e dispensar a reunião.",
+            "reacao": "O cliente não pediu isso.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Resposta.",
+        "pergunta": "Ele aceita, mas diz que 'já começou a olhar outras opções'. O que fazer?",
+        "ponte": {
+          "A": "Você propôs uma data firme.",
+          "B": "A reunião foi remarcada de novo.",
+          "C": "A reunião foi dispensada."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer que as outras opções são piores.",
+            "reacao": "Você critica sem conhecer.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Perguntar o que ele precisa resolver e preparar a reunião em torno disso.",
+            "reacao": "Você foca na necessidade.",
+            "aderente": true,
+            "efeito": {
+              "proposta": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Oferecer um desconto para ele ficar.",
+            "reacao": "O desconto não resolve a atenção que faltou.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Preparação.",
+        "pergunta": "O que preparar para a reunião?",
+        "ponte": {
+          "A": "Você criticou outras opções.",
+          "B": "Você vai conversar sobre a necessidade dele.",
+          "C": "Você ofereceu desconto."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Preparar uma apresentação geral da empresa.",
+            "reacao": "Ele já conhece a empresa.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Improvisar, porque já o conhece.",
+            "reacao": "O improviso mostra descuido.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Revisar o histórico, os pontos em aberto e o que ele já pediu antes, para a conversa começar de onde parou.",
+            "reacao": "Ele percebe cuidado.",
+            "aderente": true,
+            "efeito": {
+              "conversa": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Reunião.",
+        "pergunta": "No início, ele diz que está com pouco tempo. O que fazer?",
+        "ponte": {
+          "A": "A apresentação geral foi preparada.",
+          "B": "A reunião foi improvisada.",
+          "C": "O histórico foi revisado."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Ir direto ao que importa, dizer o que resolveu e o que falta, e combinar o próximo passo claro.",
+            "reacao": "O tempo dele é respeitado.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Seguir o roteiro inteiro, para não perder nada.",
+            "reacao": "Ele se sente desrespeitado.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Propor remarcar mais uma vez.",
+            "reacao": "Seria a quarta.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Depois.",
+        "pergunta": "Como evitar novos adiamentos?",
+        "ponte": {
+          "A": "O próximo passo ficou claro.",
+          "B": "O roteiro foi seguido inteiro.",
+          "C": "Houve uma quarta remarcação."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer a todos que está sempre ocupado.",
+            "reacao": "A mensagem não ajuda.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Proteger na agenda os horários de clientes importantes e combinar com a equipe como tratar urgências internas.",
+            "reacao": "A prioridade fica protegida.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Aceitar que adiamentos acontecem.",
+            "reacao": "O padrão continua.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você assumiu o erro, focou na necessidade, preparou bem e protegeu a agenda.",
+      "medio": "Você recuperou parte da relação, mas deixou preparo ou proteção de agenda incompletos.",
+      "baixo": "Remarcar de novo ou oferecer desconto não substitui atenção; reveja desculpa, preparo e agenda."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "com-prazo-impossivel",
+    "area": "comercial",
+    "title": "O prazo que o cliente exige",
+    "tema": "Gestão de expectativas e compromissos",
+    "dificuldade": 2,
+    "visual": "Um calendário com um prazo circulado em vermelho e uma linha de produção em ritmo mais lento.",
+    "intro": "Um cliente grande quer um pedido em 10 dias; o prazo normal é de 25. Seu gestor diz: 'diga que sim, a gente dá um jeito'. Você sabe que a produção está cheia.",
+    "publico": "comercial-negocios",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "com-generico",
+    "questions": [
+      {
+        "cena": "Pedido do cliente.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer que sim, como o gestor pediu.",
+            "reacao": "Você assume um prazo que não verificou.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Dizer ao cliente que vai verificar a viabilidade com a produção e voltar com uma resposta honesta em um dia.",
+            "reacao": "Você ganha tempo sem prometer.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que é impossível, sem consultar ninguém.",
+            "reacao": "Você fecha a porta sem checar.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Produção.",
+        "pergunta": "A produção diz que, com horas extras e reordenação, dá em 16 dias. O que fazer?",
+        "ponte": {
+          "A": "Você prometeu 10 dias.",
+          "B": "Você pediu um dia para verificar.",
+          "C": "Você recusou sem consultar."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Prometer 10 dias, para fechar o negócio.",
+            "reacao": "O descumprimento é quase certo.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Dizer que o prazo normal é 25, sem mais.",
+            "reacao": "Você ignora o esforço possível.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Levar ao cliente 16 dias, explicar o que foi feito para chegar a isso e perguntar se uma entrega parcial ajudaria.",
+            "reacao": "Você traz uma resposta real e uma alternativa.",
+            "aderente": true,
+            "efeito": {
+              "proposta": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Negociação.",
+        "pergunta": "O cliente diz que 16 dias é tarde, mas aceita entrega parcial em 10. O que fazer?",
+        "ponte": {
+          "A": "A promessa de 10 dias foi feita.",
+          "B": "O prazo normal foi mantido.",
+          "C": "Você propôs 16 dias e entrega parcial."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Verificar com a produção quais itens e quantidades cabem nos 10 dias e combinar por escrito o que será entregue em cada data.",
+            "reacao": "O compromisso é específico.",
+            "aderente": true,
+            "efeito": {
+              "conversa": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Aceitar a entrega parcial sem definir o que será entregue.",
+            "reacao": "Há risco de mal-entendido.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Prometer a entrega total em 10 dias, para evitar a divisão.",
+            "reacao": "Você volta ao problema original.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Custo.",
+        "pergunta": "As horas extras elevam o custo. O que fazer?",
+        "ponte": {
+          "A": "Você combinou por escrito o que e quando.",
+          "B": "A entrega parcial ficou vaga.",
+          "C": "Você prometeu a entrega total."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Absorver o custo e não comentar.",
+            "reacao": "O custo oculto pode corroer a margem.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Informar o gestor do custo adicional, propor repassar parte ao cliente de forma transparente e decidir com os números.",
+            "reacao": "A decisão é informada.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Cobrar uma taxa sem avisar o cliente antes.",
+            "reacao": "O cliente se sente surpreendido.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Entrega.",
+        "pergunta": "Durante a produção, surge um atraso de dois dias na entrega parcial. O que fazer?",
+        "ponte": {
+          "A": "O custo foi absorvido sem avisar.",
+          "B": "O custo foi tratado com transparência.",
+          "C": "A taxa foi cobrada sem aviso."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Esperar a data chegar e explicar então.",
+            "reacao": "O cliente é surpreendido.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Não avisar e torcer para recuperar o prazo.",
+            "reacao": "O risco é todo seu.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Avisar o cliente assim que souber, explicar o motivo e a nova data, e oferecer o que for possível para reduzir o impacto.",
+            "reacao": "O cliente é tratado com antecedência.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você checou antes de prometer, negociou alternativas, tratou o custo e avisou do atraso.",
+      "medio": "Você evitou a pior promessa, mas deixou custo ou comunicação incompletos.",
+      "baixo": "Prometer sem checar cria o problema que depois será seu; reveja viabilidade, alternativa e aviso."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "com-conflito-comissao",
+    "area": "comercial",
+    "title": "Dois vendedores, um cliente",
+    "tema": "Ética comercial e conflito interno",
+    "dificuldade": 3,
+    "visual": "Dois cartões de visita apontando para o mesmo cliente e uma balança com uma comissão no centro.",
+    "intro": "Um cliente importante fechou negócio com você, mas um colega diz que 'ele foi dele', pois já havia feito o primeiro contato meses atrás. A comissão é alta, e o gestor pede que vocês 'resolvam entre si'.",
+    "publico": "comercial-negocios",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "com-generico",
+    "questions": [
+      {
+        "cena": "Conversa com o colega.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Dizer que o cliente é seu e que ele não tem o que reclamar.",
+            "reacao": "Você não ouve nem verifica.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Ceder a comissão para evitar conflito.",
+            "reacao": "Você abre mão sem checar o que é justo.",
+            "aderente": false,
+            "efeito": {
+              "cliente": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Ouvir a versão dele com calma e reunir os registros: datas de contato, e-mails e o histórico no CRM.",
+            "reacao": "Você parte dos fatos.",
+            "aderente": true,
+            "efeito": {
+              "cliente": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Registros.",
+        "pergunta": "O CRM mostra um contato dele há seis meses, sem continuidade. O que isso significa?",
+        "ponte": {
+          "A": "Você afirmou que o cliente era seu.",
+          "B": "Você cedeu.",
+          "C": "Você tem os registros."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Que ele teve uma contribuição inicial, mas o fechamento veio de um novo trabalho seu, e que a regra de divisão deve ser consultada.",
+            "reacao": "Você reconhece o que é dele.",
+            "aderente": true,
+            "efeito": {
+              "proposta": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Que o contato dele não vale, porque não houve continuidade.",
+            "reacao": "Você desconsidera a parte dele.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Que ele merece toda a comissão.",
+            "reacao": "Você ignora o seu trabalho.",
+            "aderente": false,
+            "efeito": {
+              "proposta": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Regra.",
+        "pergunta": "A política da empresa trata de divisão de comissão em casos assim. O que fazer?",
+        "ponte": {
+          "A": "Você reconheceu a contribuição dele e buscou a regra.",
+          "B": "A contribuição foi desconsiderada.",
+          "C": "Você ignorou seu trabalho."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Propor uma divisão pela sua interpretação, sem consultar a regra.",
+            "reacao": "A interpretação é parcial.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Aplicar a regra e propor ao colega e ao gestor uma divisão alinhada a ela, com base nos registros.",
+            "reacao": "A regra resolve com imparcialidade.",
+            "aderente": true,
+            "efeito": {
+              "conversa": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Deixar que o gestor decida sem apresentar os registros.",
+            "reacao": "A decisão fica sem base.",
+            "aderente": false,
+            "efeito": {
+              "conversa": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Reação.",
+        "pergunta": "O colega aceita, mas diz que 'não vai esquecer isso'. O que fazer?",
+        "ponte": {
+          "A": "A divisão foi pela sua interpretação.",
+          "B": "A divisão segue a regra.",
+          "C": "O gestor decidiu sem base."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Ignorar o comentário.",
+            "reacao": "O ressentimento cresce.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Responder com uma ameaça.",
+            "reacao": "O conflito piora.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Agradecer a abertura, deixar claro que você reconhece a contribuição dele e combinar como atuarão em contas compartilhadas.",
+            "reacao": "O conflito vira alinhamento.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Prevenção.",
+        "pergunta": "O que sugerir ao gestor para evitar novos conflitos?",
+        "ponte": {
+          "A": "O ressentimento cresceu.",
+          "B": "O conflito piorou.",
+          "C": "Há um alinhamento para contas compartilhadas."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Registrar no CRM o responsável por cada conta e o histórico dos contatos, e deixar clara a regra de divisão para todos.",
+            "reacao": "A regra e o registro evitam disputa.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Deixar que os vendedores resolvam sempre entre si.",
+            "reacao": "O conflito pode se repetir.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Proibir os vendedores de contatar clientes de colegas.",
+            "reacao": "A proibição trava a empresa.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você partiu dos fatos, reconheceu a contribuição do colega, seguiu a regra e preveniu novos conflitos.",
+      "medio": "Você resolveu o caso, mas deixou o alinhamento ou a prevenção incompletos.",
+      "baixo": "Reivindicar sem checar ou ceder para evitar conflito não resolve; reveja fatos, regra e registro."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "apoio-correspondencia-urgente",
+    "area": "gestao",
+    "title": "A correspondência que ficou na mesa",
+    "tema": "Organização de documentos recebidos",
+    "dificuldade": 1,
+    "visual": "Uma pilha de envelopes com um deles carimbado como 'com prazo' que se destaca e ganha um relógio.",
+    "intro": "Ao voltar de um dia de folga, você encontra uma pilha de correspondências. Entre elas, uma notificação de uma prefeitura com prazo de 5 dias, recebida há 4. Seu colega diz que 'achou que não era nada'.",
+    "publico": "apoio-administrativo",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "apoio-generico",
+    "questions": [
+      {
+        "cena": "Pilha de correspondências.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Separar o que tem prazo, abrir a notificação e levar imediatamente ao responsável com a data de vencimento.",
+            "reacao": "O que é urgente é tratado agora.",
+            "aderente": true,
+            "efeito": {
+              "pedido": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Registrar tudo em ordem e deixar a notificação para o fim.",
+            "reacao": "O prazo está acabando.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Avisar o colega que ele errou e continuar o trabalho.",
+            "reacao": "O problema continua.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Notificação.",
+        "pergunta": "O responsável diz que precisa de um documento que está em outra área. O que fazer?",
+        "ponte": {
+          "A": "A notificação chegou ao responsável com o prazo.",
+          "B": "A notificação ficou para o fim.",
+          "C": "O colega foi repreendido."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Enviar um e-mail e esperar a resposta.",
+            "reacao": "O prazo não permite espera.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Contatar a área, explicar a urgência e acompanhar a entrega, informando o responsável do andamento.",
+            "reacao": "Você faz o documento circular.",
+            "aderente": true,
+            "efeito": {
+              "fornecedor": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que o documento não é da sua função.",
+            "reacao": "Você se exime.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Prazo.",
+        "pergunta": "Falta um dia para o prazo e o documento não chegou. O que fazer?",
+        "ponte": {
+          "A": "A resposta ficou pendente.",
+          "B": "Você acompanhou a entrega.",
+          "C": "Você se eximiu."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Esperar o último dia.",
+            "reacao": "O risco aumenta.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Registrar uma data de recebimento posterior à real.",
+            "reacao": "Você falsifica um registro.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Avisar o responsável, buscar o documento pessoalmente se possível e, se não der, preparar um pedido de prorrogação.",
+            "reacao": "Há um plano alternativo.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Protocolo.",
+        "pergunta": "O documento chega e é protocolado no último dia. O que fazer?",
+        "ponte": {
+          "A": "A espera consumiu o prazo.",
+          "B": "O registro foi falsificado.",
+          "C": "Há um plano alternativo."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Guardar o comprovante de protocolo, avisar o responsável e registrar o desfecho no controle.",
+            "reacao": "O caso é encerrado com prova.",
+            "aderente": true,
+            "efeito": {
+              "controle": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Considerar encerrado, sem guardar nada.",
+            "reacao": "Não há prova do cumprimento.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Perguntar ao colega por que não abriu antes.",
+            "reacao": "A conversa não resolve.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Rotina.",
+        "pergunta": "Como evitar que correspondências com prazo fiquem paradas?",
+        "ponte": {
+          "A": "O comprovante e o desfecho foram registrados.",
+          "B": "Nada foi guardado.",
+          "C": "A conversa não resolveu."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Pedir mais atenção ao colega.",
+            "reacao": "O pedido não muda o processo.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Criar uma rotina diária de abertura e triagem, com um registro de data de recebimento e um substituto para ausências.",
+            "reacao": "O fluxo não depende de uma pessoa.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Avisar que ninguém deve faltar.",
+            "reacao": "O problema volta com a primeira ausência.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você tratou o prazo, acompanhou o documento, guardou a prova e criou rotina com substituto.",
+      "medio": "Você resolveu o caso, mas deixou prova ou rotina incompletas.",
+      "baixo": "Esperar o último dia ou falsificar data cria risco; reveja urgência, plano e rotina."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "apoio-dois-chefes",
+    "area": "gestao",
+    "title": "Dois chefes, duas urgências",
+    "tema": "Conflito de prioridades entre solicitantes",
+    "dificuldade": 2,
+    "visual": "Duas setas vindas de lados opostos, cada uma com um selo de urgente, apontando para a mesma mesa.",
+    "intro": "Às 14h, seu gerente pede um relatório até as 17h. Às 14h30, outro gerente, de outra área, pede uma apresentação também até as 17h. Você não consegue fazer as duas coisas bem a tempo.",
+    "publico": "apoio-administrativo",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "apoio-generico",
+    "questions": [
+      {
+        "cena": "Dois pedidos.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Fazer o primeiro pedido e ignorar o segundo.",
+            "reacao": "O outro gerente não sabe.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Estimar o tempo de cada tarefa e verificar o que cada um realmente precisa até as 17h.",
+            "reacao": "Você mede a viabilidade.",
+            "aderente": true,
+            "efeito": {
+              "pedido": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Fazer um pouco de cada, para atender os dois.",
+            "reacao": "Nenhum fica pronto.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Estimativa.",
+        "pergunta": "Cada tarefa leva três horas. O que fazer?",
+        "ponte": {
+          "A": "O segundo pedido foi ignorado.",
+          "B": "Você sabe o tempo de cada tarefa.",
+          "C": "Nenhum pedido foi concluído."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Escolher você mesmo qual atender, sem avisar.",
+            "reacao": "Você decide sem os dados deles.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Pedir ao primeiro que resolva com o segundo.",
+            "reacao": "Você devolve o problema.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Contar a situação aos dois gerentes e perguntar se algum dos prazos pode ser flexível ou se há ajuda possível.",
+            "reacao": "A prioridade é decidida por eles, com transparência.",
+            "aderente": true,
+            "efeito": {
+              "fornecedor": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Respostas.",
+        "pergunta": "O primeiro gerente diz que o prazo é flexível até as 18h; o segundo diz que não. O que fazer?",
+        "ponte": {
+          "A": "A escolha foi sua, sem aviso.",
+          "B": "O problema foi devolvido.",
+          "C": "Os dois sabem da situação."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Atender o segundo às 17h e entregar o primeiro às 18h, confirmando por escrito com ambos.",
+            "reacao": "O combinado é claro.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Atender o primeiro às 17h e deixar o segundo para depois.",
+            "reacao": "Você ignora a informação dada.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Entregar os dois às 18h, para não fazer diferença.",
+            "reacao": "O segundo não aceitou.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Execução.",
+        "pergunta": "Às 16h, o segundo gerente pede uma mudança grande na apresentação. O que fazer?",
+        "ponte": {
+          "A": "Os prazos foram confirmados por escrito.",
+          "B": "O segundo foi deixado para depois.",
+          "C": "Os dois foram atrasados."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Aceitar a mudança e atrasar o relatório sem avisar.",
+            "reacao": "O primeiro é surpreendido.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Avisar que a mudança impacta o prazo do primeiro relatório, perguntar o que é essencial e combinar o que cabe.",
+            "reacao": "O impacto é visível.",
+            "aderente": true,
+            "efeito": {
+              "controle": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Recusar a mudança.",
+            "reacao": "Você não negocia.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Depois.",
+        "pergunta": "Como evitar a mesma situação no futuro?",
+        "ponte": {
+          "A": "O primeiro foi surpreendido.",
+          "B": "O impacto foi tratado com transparência.",
+          "C": "A mudança foi recusada."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Aceitar que isso acontece.",
+            "reacao": "A sobrecarga continua.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Trabalhar mais horas.",
+            "reacao": "O problema permanece.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Propor aos gerentes uma forma simples de pedir trabalho, com prazo e prioridade, e alinhar com seu superior quem decide em conflitos.",
+            "reacao": "Há um critério claro.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você mediu, expôs o conflito, combinou por escrito, tratou a mudança e criou critério.",
+      "medio": "Você resolveu o dia, mas deixou comunicação ou critério incompletos.",
+      "baixo": "Decidir sozinho ou entregar pela metade esconde o problema; reveja transparência, combinado e critério."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  },
+  {
+    "formato": 2,
+    "slug": "apoio-brinde-fornecedor",
+    "area": "gestao",
+    "title": "O presente do fornecedor",
+    "tema": "Conflito de interesses e integridade em compras",
+    "dificuldade": 3,
+    "visual": "Uma caixa de presente sobre a mesa ao lado de duas propostas, uma com selo dourado e outra comum.",
+    "intro": "Você participa da análise de propostas para a compra de um serviço de manutenção. Um dos fornecedores entrega em sua casa uma cesta cara, com um cartão: 'com os cumprimentos da nossa equipe'. A proposta dele é boa, mas não a melhor.",
+    "publico": "apoio-administrativo",
+    "locale": "pt-BR",
+    "exemplo": true,
+    "scenePack": "apoio-generico",
+    "questions": [
+      {
+        "cena": "Cesta recebida.",
+        "pergunta": "O que fazer primeiro?",
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Aceitar, pois é só um gesto de cortesia.",
+            "reacao": "O presente chega no meio de uma concorrência.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Dividir com os colegas sem dizer a origem.",
+            "reacao": "A origem fica oculta.",
+            "aderente": false,
+            "efeito": {
+              "pedido": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Não usar o presente, guardá-lo sem abrir mais e consultar o código de conduta da empresa sobre brindes.",
+            "reacao": "Você preserva a sua isenção.",
+            "aderente": true,
+            "efeito": {
+              "pedido": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Código de conduta.",
+        "pergunta": "O código diz que brindes acima de determinado valor devem ser comunicados e recusados. O que fazer?",
+        "ponte": {
+          "A": "Você aceitou o presente.",
+          "B": "A origem foi ocultada.",
+          "C": "Você preservou a isenção e consultou a regra."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Comunicar o recebimento ao seu superior ou à área de conformidade e devolver o presente com uma nota educada.",
+            "reacao": "A conduta é transparente.",
+            "aderente": true,
+            "efeito": {
+              "fornecedor": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Ficar com ele e não dizer nada.",
+            "reacao": "Você esconde o recebimento.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Devolver sem comunicar a ninguém.",
+            "reacao": "A empresa não fica sabendo.",
+            "aderente": false,
+            "efeito": {
+              "fornecedor": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Análise.",
+        "pergunta": "Como proceder na análise das propostas?",
+        "ponte": {
+          "A": "O recebimento foi comunicado e devolvido.",
+          "B": "O presente foi mantido em segredo.",
+          "C": "A devolução foi silenciosa."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Seguir a análise normalmente, sem avisar.",
+            "reacao": "Fica uma suspeita possível.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Informar a situação à comissão, avaliar se é preciso se declarar impedido e seguir critérios objetivos e documentados.",
+            "reacao": "A análise se protege contra suspeita.",
+            "aderente": true,
+            "efeito": {
+              "prazo": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Favorecer a proposta mais barata, para provar que não foi influenciado.",
+            "reacao": "Você inverte o viés.",
+            "aderente": false,
+            "efeito": {
+              "prazo": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Pressão do fornecedor.",
+        "pergunta": "O fornecedor liga e pergunta se 'recebeu o presente'. O que fazer?",
+        "ponte": {
+          "A": "A análise seguiu sem aviso.",
+          "B": "A comissão sabe do caso.",
+          "C": "Você favoreceu outra proposta."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Agradecer e dizer que a proposta dele é boa.",
+            "reacao": "Você sugere influência.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Não atender mais o fornecedor, sem explicar.",
+            "reacao": "A falta de resposta gera dúvidas.",
+            "aderente": false,
+            "efeito": {
+              "controle": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Dizer que o presente foi devolvido por política da empresa, que a análise segue os critérios e que ele não deve enviar brindes.",
+            "reacao": "A mensagem é clara e profissional.",
+            "aderente": true,
+            "efeito": {
+              "controle": "ok",
+              "clima": "calmo"
+            }
+          }
+        ]
+      },
+      {
+        "cena": "Registro.",
+        "pergunta": "O que registrar e propor?",
+        "ponte": {
+          "A": "Você sugeriu influência.",
+          "B": "O silêncio gerou dúvidas.",
+          "C": "O fornecedor foi informado da regra."
+        },
+        "alternativas": [
+          {
+            "id": "A",
+            "texto": "Registrar o ocorrido, o que foi feito e sugerir que fornecedores recebam, nos processos de compra, a orientação sobre brindes.",
+            "reacao": "O processo fica mais claro.",
+            "aderente": true,
+            "efeito": {
+              "registro": "ok",
+              "clima": "calmo"
+            }
+          },
+          {
+            "id": "B",
+            "texto": "Não registrar, para não gerar problemas.",
+            "reacao": "Não há prova da sua conduta.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          },
+          {
+            "id": "C",
+            "texto": "Registrar e criticar o fornecedor em público.",
+            "reacao": "A crítica pública não é necessária.",
+            "aderente": false,
+            "efeito": {
+              "registro": "ruim",
+              "clima": "tenso"
+            }
+          }
+        ]
+      }
+    ],
+    "encerramento": {
+      "alto": "Você preservou a isenção, comunicou, devolveu, se declarou na análise e registrou.",
+      "medio": "Você agiu com cuidado em parte, mas deixou comunicação, impedimento ou registro incompletos.",
+      "baixo": "Aceitar ou esconder presente em concorrência compromete a compra; reveja comunicação, impedimento e registro."
+    },
+    "faixas": {
+      "altoMin": 4,
+      "medioMin": 2
+    }
+  }
+]

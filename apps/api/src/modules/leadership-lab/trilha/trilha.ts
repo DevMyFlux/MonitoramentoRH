@@ -155,6 +155,7 @@ export type MotivoSemTeste =
   | "termo-pendente"
   | "cadastro-incompleto"
   | "sem-cenarios"
+  | "todos-concluidos"
   | "limite-diario"
   | "teste-legado-em-andamento";
 
@@ -329,18 +330,22 @@ export class TrilhaDeCenarios {
   }
 
   /**
-   * Escolhe os cenários: os INÉDITOS para a pessoa, sorteados; se não bastarem, completa com os que
-   * ela fez há mais tempo (o ciclo recomeça). Nunca repete um cenário na mesma trilha. A trilha sai em
-   * rampa de dificuldade (veja `rampa.ts`): comum, depois média, depois difícil.
+   * Escolhe os cenários: os INÉDITOS para a pessoa, sorteados. Nunca repete um cenário na mesma trilha.
+   * A trilha sai em rampa de dificuldade (veja `rampa.ts`): comum, depois média, depois difícil.
+   *
+   * `semRepetir` (o participante, COMUM): só entram cenários que a pessoa nunca concluiu; se restarem
+   * menos que `quantos`, a trilha sai mais curta, e se não restar nenhum, `esgotado` vem verdadeiro
+   * (nada é repetido). Sem ele (teste interno da equipe), os feitos há mais tempo completam a trilha.
    */
   private async escolher(
     db: Db | Tx,
     participanteId: string,
     publico: TreinoPublico,
-    quantos: number
+    quantos: number,
+    semRepetir: boolean
   ) {
     const pool = await this.aprovadosDoPublico(db, publico);
-    if (pool.length === 0) return [];
+    if (pool.length === 0) return { lista: [], esgotado: false };
     const feitos = await db.labTentativaCenario.findMany({
       where: {
         status: "concluida",
@@ -363,7 +368,13 @@ export class TrilhaDeCenarios {
       .filter((v) => ultima.has(v.cenarioId))
       .sort((a, b) => (ultima.get(a.cenarioId) ?? 0) - (ultima.get(b.cenarioId) ?? 0));
     // Em rampa de dificuldade: o 1º cenário é o mais simples e o último, o mais difícil.
-    return escolherEmRampa({ ineditos, jaFeitos, quantos, embaralhar: this.embaralhar });
+    const lista = escolherEmRampa({
+      ineditos,
+      jaFeitos: semRepetir ? [] : jaFeitos,
+      quantos,
+      embaralhar: this.embaralhar
+    });
+    return { lista, esgotado: semRepetir && lista.length === 0 };
   }
 
   // -------------------------------------------------------------------------
@@ -396,10 +407,17 @@ export class TrilhaDeCenarios {
     // Quem pode escolher o público vê, para o público da conta (se houver), quantos cenários teria.
     if (publico === null) return this.semTeste(user, true, null, null, 0);
     const quantos = await this.quantidadeDe(participanteId, publico);
-    const total = (await this.escolher(this.db, participanteId, publico, quantos)).length;
-    return total === 0
+    const { lista, esgotado } = await this.escolher(
+      this.db,
+      participanteId,
+      publico,
+      quantos,
+      user.role === "COMUM"
+    );
+    if (esgotado) return this.semTeste(user, false, "todos-concluidos", publico, 0);
+    return lista.length === 0
       ? this.semTeste(user, false, "sem-cenarios", publico, 0)
-      : this.semTeste(user, true, null, publico, total);
+      : this.semTeste(user, true, null, publico, lista.length);
   }
 
   private semTeste(
@@ -502,7 +520,20 @@ export class TrilhaDeCenarios {
     const quantos = await this.quantidadeDe(participanteId, publico);
     try {
       const sessaoId = await this.db.$transaction(async (tx) => {
-        const escolhidos = await this.escolher(tx, participanteId, publico, quantos);
+        const { lista: escolhidos, esgotado } = await this.escolher(
+          tx,
+          participanteId,
+          publico,
+          quantos,
+          user.role === "COMUM"
+        );
+        if (esgotado)
+          throw new HttpError(
+            409,
+            "LAB_TODOS_CONCLUIDOS",
+            "Você já concluiu todos os cenários disponíveis para o seu perfil. Novos cenários serão liberados em breve.",
+            { publico }
+          );
         if (escolhidos.length === 0)
           throw new HttpError(
             409,

@@ -97,6 +97,7 @@ export const labMotivosSemTeste = [
   "termo-pendente",
   "cadastro-incompleto",
   "sem-cenarios",
+  "todos-concluidos",
   "limite-diario",
   "teste-legado-em-andamento"
 ] as const;

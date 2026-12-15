@@ -66,17 +66,27 @@ describe("LabShell", () => {
     expect(within(caminho).getByText("MyFlux")).toBeTruthy();
   });
 
-  it("o menu da conta mostra quem está logado e oferece Parâmetros e Sair", async () => {
+  it("o menu da conta do COMUM mostra quem está logado e oferece só Sair", async () => {
     abrir();
     const usuario = userEvent.setup();
     await usuario.click(screen.getByRole("button", { name: "Menu da conta" }));
     const menu = screen.getByRole("menu");
     expect(within(menu).getByText("Ana Souza")).toBeTruthy();
     expect(within(menu).getByText("ana@exemplo.com")).toBeTruthy();
-    expect(within(menu).getByRole("menuitem", { name: "Parâmetros" }).getAttribute("href")).toBe(
-      "/parametros"
-    );
+    expect(within(menu).queryByRole("menuitem", { name: "Parâmetros" })).toBeNull();
     expect(within(menu).getByRole("menuitem", { name: "Sair" })).toBeTruthy();
+  });
+
+  it("quem pode abrir Parâmetros continua com o link no menu da conta", async () => {
+    usuarioAtual.data = { ...ana, role: "RH", menu: ["/lab/rh"], scopes: [] };
+    abrir();
+    const usuario = userEvent.setup();
+    await usuario.click(screen.getByRole("button", { name: "Menu da conta" }));
+    expect(
+      within(screen.getByRole("menu"))
+        .getByRole("menuitem", { name: "Parâmetros" })
+        .getAttribute("href")
+    ).toBe("/parametros");
   });
 
   it("no celular, o botão abre o menu lateral e Esc o fecha", async () => {

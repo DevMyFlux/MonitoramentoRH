@@ -490,5 +490,159 @@ export const mundosDosPerfis: readonly MundoDecl[] = [
         "O gestor vai ser surpreendido."
       ]
     ]
+  ),
+  // Os mundos genéricos de cada perfil: servem aos cenários das demais rodadas do teste (as chaves de
+  // efeito são as mesmas em todos os cenários do perfil, uma por decisão).
+  mundo(
+    "cons-generico",
+    "A mesa de um cliente da consultoria: registros, equipe, o responsável do cliente, o prazo e o plano de ação.",
+    [
+      [
+        "registro",
+        "documento",
+        "Registros",
+        "Os registros estão corretos e rastreáveis.",
+        "Os registros têm falhas."
+      ],
+      [
+        "equipe",
+        "pessoa",
+        "Equipe",
+        "A equipe está protegida e informada.",
+        "A equipe segue exposta ao risco."
+      ],
+      [
+        "cliente",
+        "pessoa",
+        "Cliente",
+        "O cliente entendeu o risco e vai agir.",
+        "O cliente não entendeu o risco."
+      ],
+      [
+        "prazo",
+        "relogio",
+        "Prazo",
+        "O prazo legal está sob controle.",
+        "O prazo legal está em risco."
+      ],
+      ["plano", "documento", "Plano", "Há plano de ação com dono e prazo.", "Não há plano de ação."]
+    ]
+  ),
+  mundo(
+    "dados-generico",
+    "A bancada de um analista de dados: a base, as fontes, a análise, o gestor que decide e o relatório.",
+    [
+      [
+        "base",
+        "tela",
+        "Dados",
+        "O dado foi conferido antes de usado.",
+        "O dado foi usado sem conferência."
+      ],
+      [
+        "fonte",
+        "documento",
+        "Fontes",
+        "As fontes foram cruzadas e a causa apareceu.",
+        "Há conclusão sem prova."
+      ],
+      [
+        "analise",
+        "tela",
+        "Análise",
+        "A análise é rastreável e repetível.",
+        "A análise não se sustenta."
+      ],
+      [
+        "gestor",
+        "pessoa",
+        "Gestor",
+        "Quem decide recebeu a informação certa.",
+        "O gestor vai decidir no escuro."
+      ],
+      [
+        "relatorio",
+        "documento",
+        "Relatório",
+        "O relatório diz o que se sabe e o que não.",
+        "O relatório esconde a dúvida."
+      ]
+    ]
+  ),
+  mundo(
+    "com-generico",
+    "A mesa de um representante de negócios: o cliente, a proposta, a conversa, o prazo e o registro no CRM.",
+    [
+      [
+        "cliente",
+        "pessoa",
+        "Cliente",
+        "O cliente se sente ouvido e confia.",
+        "O cliente se afastou."
+      ],
+      [
+        "proposta",
+        "documento",
+        "Proposta",
+        "A proposta responde ao que o cliente precisa.",
+        "A proposta não responde à necessidade."
+      ],
+      [
+        "conversa",
+        "balao",
+        "Conversa",
+        "A conversa avança com clareza.",
+        "A conversa travou ou se perdeu."
+      ],
+      [
+        "prazo",
+        "relogio",
+        "Prazo",
+        "O próximo passo tem data combinada.",
+        "Ninguém sabe qual é o próximo passo."
+      ],
+      [
+        "registro",
+        "tela",
+        "CRM",
+        "O registro está completo e honesto.",
+        "O registro está vazio ou distorcido."
+      ]
+    ]
+  ),
+  mundo(
+    "apoio-generico",
+    "A mesa de um auxiliar administrativo: o pedido, quem fornece, o prazo, o controle e o registro no sistema.",
+    [
+      [
+        "pedido",
+        "documento",
+        "Pedido",
+        "O pedido está claro e conferido.",
+        "O pedido segue com dúvida."
+      ],
+      [
+        "fornecedor",
+        "pessoa",
+        "Contato",
+        "Quem precisa saber está informado.",
+        "Alguém será pego de surpresa."
+      ],
+      ["prazo", "relogio", "Prazo", "O prazo está sob controle.", "O prazo está em risco."],
+      [
+        "controle",
+        "tela",
+        "Controle",
+        "O controle reflete a realidade.",
+        "O controle mostra o que não é verdade."
+      ],
+      [
+        "registro",
+        "documento",
+        "Registro",
+        "Fica registrado quem decidiu o quê.",
+        "Nada ficou registrado."
+      ]
+    ]
   )
 ];

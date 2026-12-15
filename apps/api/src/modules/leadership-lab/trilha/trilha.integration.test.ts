@@ -522,20 +522,45 @@ describe.skipIf(!integrationEnabled)("o teste do Lab por cenários (a trilha)", 
     ).toBe(1);
   });
 
-  it("não repete cenário enquanto houver inédito; só depois do ciclo recomeça pelos mais antigos", async () => {
+  it("o participante nunca repete cenário: usa os inéditos, termina com a trilha mais curta e depois é barrado", async () => {
     const gil = await pessoa("COMUM");
     const t1 = await jogarTrilha(gil);
     const t2 = await jogarTrilha(gil);
     const t3 = await jogarTrilha(gil);
     const nove = [...t1.slugs, ...t2.slugs, ...t3.slugs];
     expect(new Set(nove).size).toBe(9); // nenhum repetido nas três primeiras
+    // Sobra um só cenário inédito: a trilha sai com ele, sem completar com os já feitos.
     const t4 = await jogarTrilha(gil);
     const faltante = doPublico.map((c) => c.id).find((id) => !nove.includes(id))!;
-    expect(t4.slugs).toContain(faltante); // o único inédito entra
-    expect(new Set(t4.slugs).size).toBe(3); // e ninguém se repete na mesma trilha
-    // Os outros dois vêm do começo do ciclo (os mais antigos).
-    const outros = t4.slugs.filter((s) => s !== faltante);
-    for (const s of outros) expect(t1.slugs).toContain(s);
+    expect(t4.slugs).toEqual([faltante]);
+    // Acabaram: o teste não abre, avisa o motivo e não cria nada.
+    expect((await lab(gil, "GET", "/teste/proxima")).json().data).toMatchObject({
+      tipo: "sem-teste",
+      podeIniciar: false,
+      motivo: "todos-concluidos"
+    });
+    const antes = await sql(
+      `SELECT count(*)::int AS n FROM leadership_lab.sessao WHERE participante_id = $1`,
+      [gil.participanteId]
+    );
+    const r = await lab(gil, "POST", "/teste", {});
+    expect(r.statusCode).toBe(409);
+    expect(r.json().code).toBe("LAB_TODOS_CONCLUIDOS");
+    expect(
+      await sql(`SELECT count(*)::int AS n FROM leadership_lab.sessao WHERE participante_id = $1`, [
+        gil.participanteId
+      ])
+    ).toEqual(antes);
+  });
+
+  it("o teste interno da equipe (DEV) pode repetir cenários, para quem testa o sistema", async () => {
+    const dev = await pessoa("DEV");
+    const feitos: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const t = await jogarTrilha(dev, { publico: PUBLICO });
+      feitos.push(...t.slugs);
+    }
+    expect(feitos.length).toBe(12); // o 4º teste volta a usar cenários que já passaram
   });
 
   it("cenário que mudou de público: só vale a versão aprovada mais nova, e ela já não serve ao público antigo", async () => {

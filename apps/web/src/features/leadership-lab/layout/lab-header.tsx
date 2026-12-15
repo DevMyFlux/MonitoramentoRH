@@ -1,3 +1,4 @@
+import { podeAbrirRota } from "@my-flux/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import { LogOut, Menu, Settings, UserRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -105,12 +106,19 @@ export function LabHeader({ breadcrumbs, aoAbrirMenu }: LabHeaderProps) {
               )
             }
             itens={[
-              {
-                tipo: "link",
-                rotulo: "Parâmetros",
-                para: "/parametros",
-                icone: <Settings size={16} aria-hidden="true" className="text-lab-tinta-2" />
-              },
+              // Só para quem consegue abrir a página: para o COMUM o link só voltava ao início.
+              ...(usuario && podeAbrirRota(usuario.role, "/parametros")
+                ? [
+                    {
+                      tipo: "link" as const,
+                      rotulo: "Parâmetros",
+                      para: "/parametros",
+                      icone: (
+                        <Settings size={16} aria-hidden="true" className="text-lab-tinta-2" />
+                      )
+                    }
+                  ]
+                : []),
               {
                 tipo: "acao",
                 rotulo: "Sair",
