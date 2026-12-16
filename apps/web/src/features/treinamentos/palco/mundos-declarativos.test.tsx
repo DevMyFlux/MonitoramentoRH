@@ -24,7 +24,8 @@ const CLIMAS = ["calmo", "tenso", "critico"];
 describe("cenários ramificados (36 gerais + 12 por perfil)", () => {
   it("há 48 cenários e 48 mundos declarativos, um para cada", () => {
     expect(arquivos).toHaveLength(48);
-    expect(Object.keys(mundosDeclarativos)).toHaveLength(48);
+    // Os 48 mundos próprios mais os 4 genéricos dos perfis, que servem às rodadas seguintes.
+    expect(Object.keys(mundosDeclarativos)).toHaveLength(52);
   });
 
   describe.each(arquivos)("%s", (arquivo) => {
@@ -37,7 +38,12 @@ describe("cenários ramificados (36 gerais + 12 por perfil)", () => {
     });
 
     it("todo efeito usa só chaves e valores do vocabulário do mundo", () => {
-      const corpos = (conteudo.questions as { alternativas: { efeito?: Record<string, string> }[]; variantes?: Record<string, { alternativas: { efeito?: Record<string, string> }[] }> }[]).flatMap((q) => [q, ...Object.values(q.variantes ?? {})]);
+      const corpos = (
+        conteudo.questions as {
+          alternativas: { efeito?: Record<string, string> }[];
+          variantes?: Record<string, { alternativas: { efeito?: Record<string, string> }[] }>;
+        }[]
+      ).flatMap((q) => [q, ...Object.values(q.variantes ?? {})]);
       for (const corpo of corpos)
         for (const a of corpo.alternativas) {
           expect(a.efeito, "toda alternativa traz efeito").toBeDefined();
@@ -45,7 +51,10 @@ describe("cenários ramificados (36 gerais + 12 por perfil)", () => {
             if (chave === "clima") expect(CLIMAS).toContain(valor);
             else {
               expect(Object.keys(decl!.frases), `chave ${chave}`).toContain(chave);
-              expect(valor === "" || Object.keys(decl!.frases[chave]!).includes(valor), `${chave}=${valor}`).toBe(true);
+              expect(
+                valor === "" || Object.keys(decl!.frases[chave]!).includes(valor),
+                `${chave}=${valor}`
+              ).toBe(true);
             }
           }
         }
@@ -60,13 +69,49 @@ describe("cenários ramificados (36 gerais + 12 por perfil)", () => {
   });
 });
 
+const PASTA_DAS_RODADAS = resolve(PASTA, "../../cenarios-lab-perfis-rodadas");
+const rodadas = jsonDe(PASTA_DAS_RODADAS).flatMap((arquivo) =>
+  (JSON.parse(readFileSync(arquivo, "utf8")) as Record<string, unknown>[]).map(
+    (c) => [`${arquivo.split(/[\\/]/).pop()} · ${String(c.slug)}`, c] as const
+  )
+);
+
+// As rodadas 2 em diante (scripts/gerar-cenarios-perfis.mjs) usam o mundo genérico do perfil: uma peça por
+// decisão, sem variantes de rumo. Cada cenário precisa falar só o vocabulário desse mundo.
+describe("rodadas de cenários por perfil", () => {
+  it("há cenários nas rodadas, com slugs que não se repetem", () => {
+    expect(rodadas.length).toBeGreaterThan(0);
+    const slugs = rodadas.map(([, c]) => c.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(rodadas)("%s: cumpre o contrato e usa o vocabulário do mundo", (_nome, conteudo) => {
+    expect(validarCenarioV2(conteudo).ok).toBe(true);
+    const decl = mundosDeclarativos[String(conteudo.scenePack)];
+    expect(decl).toBeDefined();
+    const alternativas = (
+      conteudo.questions as { alternativas: { efeito?: Record<string, string> }[] }[]
+    ).flatMap((q) => q.alternativas);
+    for (const a of alternativas)
+      for (const [chave, valor] of Object.entries(a.efeito ?? {})) {
+        if (chave === "clima") expect(CLIMAS).toContain(valor);
+        else {
+          expect(Object.keys(decl!.frases), `chave ${chave}`).toContain(chave);
+          expect(Object.keys(decl!.frases[chave]!), `${chave}=${valor}`).toContain(valor);
+        }
+      }
+  });
+});
+
 describe("mundos declarativos", () => {
   describe.each(Object.keys(mundosDeclarativos))("%s", (id) => {
     const decl = mundosDeclarativos[id]!;
     const pacote = pacoteDeDecl(decl);
     const estados = [
       pacote.estadoInicial,
-      ...Object.entries(decl.frases).flatMap(([chave, porValor]) => Object.keys(porValor).map((v) => ({ ...pacote.estadoInicial, [chave]: v })))
+      ...Object.entries(decl.frases).flatMap(([chave, porValor]) =>
+        Object.keys(porValor).map((v) => ({ ...pacote.estadoInicial, [chave]: v }))
+      )
     ];
 
     it("desenha em todos os estados, com e sem movimento reduzido", () => {
@@ -78,7 +123,8 @@ describe("mundos declarativos", () => {
             </svg>
           );
           expect(container.querySelectorAll("[data-peca]").length).toBe(decl.pecas.length);
-          if (reduzido) expect(container.querySelectorAll("animate, animateTransform")).toHaveLength(0);
+          if (reduzido)
+            expect(container.querySelectorAll("animate, animateTransform")).toHaveLength(0);
           unmount();
         }
     });

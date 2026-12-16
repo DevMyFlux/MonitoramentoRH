@@ -72,6 +72,11 @@ export const motivoSemTeste: Record<string, { titulo: string; descricao: string 
     descricao:
       "Nenhum cenário aprovado atende ao seu público. Assim que houver, o teste é liberado."
   },
+  "todos-concluidos": {
+    titulo: "Você concluiu todos os cenários disponíveis",
+    descricao:
+      "Você já fez todos os cenários do seu perfil, e nenhum é repetido. Assim que houver cenários novos, o teste é liberado."
+  },
   "limite-diario": {
     titulo: "Limite de testes de hoje atingido",
     descricao: "Volte amanhã."

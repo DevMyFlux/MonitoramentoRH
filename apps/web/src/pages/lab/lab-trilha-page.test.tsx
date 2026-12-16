@@ -154,6 +154,7 @@ describe("antes de começar", () => {
     ["termo-pendente", /Aceite o termo/],
     ["cadastro-incompleto", /cadastro está incompleto/],
     ["sem-cenarios", /Ainda não há cenários/],
+    ["todos-concluidos", /concluiu todos os cenários/],
     ["limite-diario", /Limite de testes de hoje/]
   ] as const)(
     "sem poder iniciar (%s): explica o motivo e não oferece o botão",

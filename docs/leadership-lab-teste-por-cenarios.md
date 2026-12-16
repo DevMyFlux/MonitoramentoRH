@@ -73,8 +73,11 @@ atividades. Os textos são **exemplo** até a área responsável validar.
 
 ## Como o servidor monta e protege a trilha
 
-- Escolhe cenários **aprovados** do público, **sem repetir** os já feitos pela pessoa; só quando os
-  inéditos acabam, recomeça pelos feitos há mais tempo. Nunca repete um cenário na mesma trilha.
+- Escolhe cenários **aprovados** do público, **sem repetir** os já concluídos pela pessoa. Para o
+  participante (COMUM) isso é absoluto: se restam menos cenários inéditos que o tamanho do teste, a
+  trilha sai mais curta; se não resta nenhum, o teste não abre (`LAB_TODOS_CONCLUIDOS`, motivo
+  `todos-concluidos`) até haver conteúdo novo aprovado. Só o teste interno da equipe (DEV, ADMIN, RH)
+  recomeça pelos feitos há mais tempo. Nunca repete um cenário na mesma trilha.
 - **Nunca envia o gabarito** (`taken`, `beat`, regras, procedimentos). Cada resposta devolve só a reação
   da alternativa escolhida; o gabarito aparece no resultado, depois de concluir.
 - Uma trilha em andamento por pessoa (índice único parcial). Iniciar de novo retoma; recarregar a página
