@@ -5,9 +5,100 @@
     <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MY FLUX</title>
+    <script>
+      // Proteção contra tela branca. Fica aqui, em JavaScript simples, porque precisa funcionar
+      // justamente quando o pacote do sistema não carrega.
+      (function () {
+        var CHAVE = "myflux.recarregou";
+
+        function avisar(texto) {
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function () {
+              avisar(texto);
+            });
+            return;
+          }
+          // Se o sistema já abriu, o bloco de carregamento não existe mais e nada é feito.
+          var mensagem = document.getElementById("carregando-texto");
+          if (!mensagem) return;
+          mensagem.textContent = texto;
+          document.getElementById("carregando-botao").hidden = false;
+        }
+
+        function recarregarUmaVez() {
+          try {
+            if (Date.now() - Number(sessionStorage.getItem(CHAVE) || 0) < 60000) return false;
+            sessionStorage.setItem(CHAVE, String(Date.now()));
+          } catch (e) {
+            return false;
+          }
+          window.location.reload();
+          return true;
+        }
+
+        window.addEventListener(
+          "error",
+          function (evento) {
+            var alvo = evento.target;
+            if (alvo && alvo.tagName === "SCRIPT") {
+              if (!recarregarUmaVez()) avisar("Não foi possível carregar o sistema.");
+            } else if (alvo === window) {
+              avisar("Não foi possível abrir o sistema.");
+            }
+          },
+          true
+        );
+
+        setTimeout(function () {
+          avisar("Está demorando mais que o normal. Verifique a conexão.");
+        }, 15000);
+      })();
+    </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="margin: 0">
+    <div id="root">
+      <div
+        role="status"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          min-height: 100vh;
+          padding: 24px;
+          box-sizing: border-box;
+          background: #f1f5f9;
+          color: #334155;
+          font-family: system-ui, sans-serif;
+          text-align: center;
+        "
+      >
+        <strong style="font-size: 24px; color: #065f46">MyFlux</strong>
+        <span id="carregando-texto">Carregando...</span>
+        <button
+          id="carregando-botao"
+          type="button"
+          hidden
+          onclick="window.location.reload()"
+          style="
+            min-height: 44px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #065f46;
+            color: #fff;
+            font:
+              600 14px system-ui,
+              sans-serif;
+            cursor: pointer;
+          "
+        >
+          Recarregar
+        </button>
+        <noscript>Ative o JavaScript do navegador para usar o MyFlux.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

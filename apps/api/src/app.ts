@@ -3,13 +3,13 @@ import { fileURLToPath } from "node:url";
 import { registrarModulosOcultos } from "./_hidden/registrar.js";
 import { registerWorkspaceRoutes } from "./modules/operations/workspace-routes.js";
 import cors from "@fastify/cors";
-import fastifyStatic from "@fastify/static";
 import { apiPrefix } from "@my-flux/config";
 import type { ApiErrorShape, HealthStatus } from "@my-flux/types";
 import { healthStatusSchema } from "@my-flux/validation";
 import Fastify, { type FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import { HttpError } from "./lib/http-error.js";
+import { registrarSite } from "./lib/site-estatico.js";
 import { prisma } from "./lib/prisma.js";
 import { AptitudeRepository } from "./modules/aptitude/aptitude-repository.js";
 import { registerAptitudeRoutes } from "./modules/aptitude/aptitude-routes.js";
@@ -346,19 +346,7 @@ export async function buildApp(
   // there), so this whole block is a no-op outside a real deploy.
   const publicDir = fileURLToPath(new URL("./public/", import.meta.url));
   if (existsSync(publicDir)) {
-    await app.register(fastifyStatic, { root: publicDir });
-    app.setNotFoundHandler((request, reply) => {
-      if (request.raw.url?.startsWith(apiPrefix)) {
-        const payload: ApiErrorShape = {
-          code: "NOT_FOUND",
-          message: "Rota nao encontrada.",
-          details: {}
-        };
-        return reply.status(404).send(payload);
-      }
-      // Client-side routes (React Router) all resolve through index.html.
-      return reply.sendFile("index.html");
-    });
+    await registrarSite(app, publicDir);
   }
 
   return app;
