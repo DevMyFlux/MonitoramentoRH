@@ -2,7 +2,13 @@
 import React, { lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, Navigate, RouterProvider, Link } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Link,
+  Navigate,
+  RouterProvider,
+  type RouteObject
+} from "react-router-dom";
 import { App } from "./App";
 import { LoginPage } from "./pages/login-page";
 import { DashboardPage } from "./pages/dashboard-page";
@@ -14,6 +20,8 @@ import { UsersPage } from "./pages/users-page";
 import { AuditPage } from "./pages/audit-page";
 import { ImportsPage } from "./pages/imports-page";
 import { EmptyState } from "./components/ui";
+import { FalhaNaTela } from "./components/falha-na-tela";
+import { recarregarUmaVez } from "./lib/recarregar";
 import { EmployeesPage } from "./pages/employees-page";
 import { HomeRedirect } from "./pages/home-redirect";
 // Fontes auto-hospedadas (@fontsource, licença OFL): Inter no corpo, Bricolage Grotesque nos títulos
@@ -128,7 +136,7 @@ function Wrapped({ resourceKey }: { resourceKey: string }) {
     </App>
   );
 }
-const router = createBrowserRouter([
+const rotas: RouteObject[] = [
   { path: "/login", element: <LoginPage /> },
   // "/" leva ao login ou à inicial do perfil (HomeRedirect). O Dashboard está oculto, mas segue
   // acessível pela URL.
@@ -373,7 +381,11 @@ const router = createBrowserRouter([
       </App>
     )
   }
-]);
+];
+// Nenhuma falha de tela termina em branco: a rota raiz mostra o aviso com o botão de recarregar.
+const router = createBrowserRouter([{ errorElement: <FalhaNaTela />, children: rotas }]);
+// Depois de uma publicação, uma aba aberta pede arquivos que não existem mais: recarrega.
+window.addEventListener("vite:preloadError", () => recarregarUmaVez());
 const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
